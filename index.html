@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#101216);--ink:light-dark(#111318,#f2f3f6);--mute:light-dark(#555b66,#a9afbb);
 --blue:light-dark(#4535f0,#6a5cff);--onblue:#fff;--red:light-dark(#c63c1f,#ff8a70);--coral:#ff6a4d;--oncoral:#1b1446;
---card:light-dark(#ffffff,#1a1d24);--line:light-dark(#dfe3ea,#2c313b);--soft:light-dark(#eef1fb,#171b26);--bar:light-dark(#e6e9f2,#262b36)}
+--card:light-dark(#ffffff,#1a1d24);--line:light-dark(#dfe3ea,#2c313b);--soft:light-dark(#eef1fb,#171b26);--bar:light-dark(#e6e9f2,#262b36);--pick:light-dark(#eef0ff,#272c42);--pickcu:light-dark(#ffece7,#3a2622)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -29,7 +29,7 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:
 nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;color:var(--mute)}nav a:hover{color:var(--ink)}
 .lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:none;color:var(--ink);font:700 14px/1 inherit;padding:10px 14px;min-height:40px;cursor:pointer}
+.lang button{border:0;background:var(--pick);color:var(--ink);font:700 14px/1 inherit;padding:10px 14px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:700px){nav{display:none}.lang{margin-inline-start:auto}}
 button,input,select,textarea{font:inherit}
@@ -44,24 +44,28 @@ button,input,select,textarea{font:inherit}
 .who{margin-top:26px}
 .who p{margin:0 0 8px;font-weight:650}
 .where{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-weight:600;font-size:15px}
-.where select{font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;max-width:100%}
+.where select{font-size:16px;font-weight:600;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid #fff;background:#fff;color:#111318;max-width:100%;cursor:pointer}
 .where select option{color:#111318;background:#fff}
 .who p.hint{margin:8px 0 0;font-weight:400;font-size:14px;opacity:.9}
 .why{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px 28px;padding-block:26px 0}
 .why h3{font-size:17px;margin-bottom:4px}.why p{margin:0;color:var(--mute);font-size:15px}
 .custnote{margin-top:18px;background:rgb(255 255 255/.12);border-radius:12px;padding:12px 14px;font-weight:600}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:650;cursor:pointer}
-.seg button[aria-pressed=true]{background:#fff;color:#4535f0;border-color:#fff}
-.seg button[data-who=customer][aria-pressed=true]{background:var(--coral);color:var(--oncoral);border-color:var(--coral)}
+.seg button{border:3px solid transparent;border-radius:999px;padding:10px 18px;min-height:48px;font-weight:750;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0/.18)}
+.seg button[data-who=owner]{background:#fff;color:#4535f0}
+.seg button[data-who=customer]{background:var(--coral);color:var(--oncoral)}
+.seg button[aria-pressed=true]{border-color:#111318;box-shadow:0 0 0 3px #fff,0 4px 14px rgb(0 0 0/.25)}
+.seg button[aria-pressed=true]::before{content:"✓ ";font-weight:900}
+.seg:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.82}
 .poll{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 50px rgb(0 0 0/.22)}
 .poll .tag{display:inline-block;background:var(--coral);color:var(--oncoral);font-weight:700;font-size:13px;border-radius:6px;padding:3px 9px;margin-bottom:10px}
 .poll h3{font-size:clamp(21px,2.4vw,26px)}
 .opts{display:grid;gap:10px;margin:16px 0 8px}
-.opt{position:relative;display:block;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:50px;font-weight:650;cursor:pointer;overflow:hidden}
-.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt{position:relative;display:block;width:100%;text-align:start;border:2px solid light-dark(#cfd3f5,#3a4060);background:var(--pick);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:50px;font-weight:650;cursor:pointer;overflow:hidden}
+.opt:hover:not([disabled]){border-color:var(--blue);background:light-dark(#e2e5ff,#30365a)}
 .opt[disabled]{cursor:default}
-.opt.mine{border-color:var(--blue);background:var(--soft)}
+.opt.mine{border-color:var(--blue);border-width:3px;background:light-dark(#e2e5ff,#30365a)}
+.opt[disabled]:not(.mine){background:var(--card);border-color:var(--line)}
 .opt .row{position:relative;display:flex;align-items:center;gap:12px}
 .ltr{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#4535f0;color:#fff;font-weight:800;font-size:15px}
 .opt.mine .ltr{background:var(--coral);color:var(--oncoral)}
@@ -90,8 +94,8 @@ section{padding-block:clamp(44px,6vw,80px)}
 .rrow .track i{display:block;height:100%;border-radius:4px}
 .rrow .v{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
 .side .empty{font-size:14px;color:var(--mute)}
-.minis{position:relative;display:grid;gap:4px;margin-top:8px;font-size:13px;font-weight:600}
-.mini{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.8em;gap:8px;align-items:center}
+.minis{position:relative;display:grid;grid-template-columns:max-content minmax(0,1fr) 2.8em;column-gap:8px;gap:4px;margin-top:8px;font-size:13px;font-weight:600}
+.mini{display:grid;grid-column:1/-1;grid-template-columns:subgrid;gap:8px;align-items:center}
 .mini .track{background:var(--bar);height:9px;border-radius:3px;overflow:hidden}
 .mini .track i{display:block;height:100%;border-radius:3px;transition:width .6s}
 .mini .v{text-align:end;font-variant-numeric:tabular-nums}
@@ -134,11 +138,12 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 .dlgX{position:absolute;top:-14px;right:-6px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111318;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0/.25)}
 .dsides{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.dsides p{width:100%;margin:0;font-weight:650;font-size:15px}
 .dsides button{border-radius:999px;padding:9px 14px;min-height:42px;font-weight:700;cursor:pointer;border:2px solid;font:inherit;font-weight:700}
-.dsides [data-dside=owner]{border-color:var(--blue);color:var(--blue);background:none}.dsides [data-dside=customer]{border-color:var(--coral);color:var(--ink);background:none}
+.dsides [data-dside=owner]{border-color:var(--blue);color:var(--blue);background:var(--pick)}.dsides [data-dside=customer]{border-color:var(--coral);color:var(--ink);background:var(--pickcu)}
+.dsides [aria-pressed=true]::before{content:"✓ "}
 .dsides [aria-pressed=true][data-dside=owner]{background:var(--blue);color:#fff}.dsides [aria-pressed=true][data-dside=customer]{background:var(--coral);color:var(--oncoral)}
 .sgrp .star{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;display:block}
 /* side panel: polls grouped by side */
-.sideBtn{display:none;align-items:center;gap:8px;border:2px solid var(--ink);background:none;color:var(--ink);font:700 14px/1 inherit;padding:10px 14px;min-height:40px;border-radius:999px;cursor:pointer}
+.sideBtn{display:none;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--pick);color:var(--ink);font:700 14px/1 inherit;padding:10px 14px;min-height:40px;border-radius:999px;cursor:pointer}
 .sideBtn svg{flex:none}
 .spanel{position:fixed;z-index:20;top:61px;bottom:0;left:0;width:280px;background:var(--card);border-inline-end:1px solid var(--line);overflow-y:auto;padding:18px 16px 28px}
 .spanel h2{font-size:18px;margin:0 0 4px}.spanel .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
@@ -147,8 +152,11 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 .sgrp.ow h3{background:var(--blue);color:var(--onblue)}.sgrp.cu h3{background:var(--coral);color:var(--oncoral)}
 .sgrp.cur h3::after{content:attr(data-cur);margin-inline-start:auto;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;opacity:.9}
 .sgrp ul{list-style:none;margin:0;padding:0}
-.sgrp button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:start;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.35;padding:9px 10px;border-radius:8px;cursor:pointer}
-.sgrp button:hover{background:var(--soft)}
+.sgrp li+li{margin-top:6px}
+.sgrp button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:start;border:0;background:var(--pick);color:var(--ink);font:inherit;font-size:14px;line-height:1.35;padding:9px 10px;border-radius:8px;cursor:pointer}
+.sgrp.cu button{background:var(--pickcu)}
+.sgrp button:hover{outline:2px solid var(--blue)}.sgrp.cu button:hover{outline-color:var(--coral)}
+.sgrp .done{opacity:.75}
 .sgrp .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;border:2px solid currentColor}
 .sgrp.ow .dot{color:var(--blue)}.sgrp.cu .dot{color:var(--coral)}
 .sgrp .done .dot{background:currentColor}
@@ -159,6 +167,9 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 @media(min-width:1200px){body.hasSide{padding-inline-start:280px}.sideShade{display:none!important}.spanel[hidden]{display:block!important}.sideClose{display:none}}
 @media(max-width:1199px){.sideBtn{display:inline-flex}.spanel{top:0;width:min(320px,88vw);box-shadow:0 0 40px rgb(0 0 0/.25)}.spanel[hidden]{display:none}}
 .sideClose{float:right;border:0;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}
+.langSel{display:none;font:700 14px/1 inherit;min-height:40px;padding:6px 8px;border-radius:999px;border:2px solid var(--ink);background:var(--pick);color:var(--ink);cursor:pointer}
+@media(max-width:400px){.logo{font-size:0;gap:0}}
+@media(max-width:560px){.lang{display:none}.langSel{display:inline-block;width:auto;flex:none}header .wrap{flex-wrap:nowrap}header .wrap{gap:10px}.sideBtn{margin-inline-start:auto}.sideBtn+.lang+.langSel{margin-inline-start:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -178,7 +189,10 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" id="lang-es" aria-pressed="true">ES</button>
     <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    <button type="button" id="lang-ru" aria-pressed="false" lang="ru">RU</button>
+    <button type="button" id="lang-uk" aria-pressed="false" lang="uk">UK</button>
   </div>
+  <select class="langSel" id="langSel" aria-label="Idioma / Language"><option value="es">ES</option><option value="en">EN</option><option value="ru">RU</option><option value="uk">UK</option></select>
 </div></header>
 
 <aside class="spanel" id="side" hidden aria-labelledby="sideTitle"><button type="button" class="sideClose" id="sideClose" aria-label="×">×</button><h2 id="sideTitle" data-i18n="sideTitle"></h2><p class="sub" data-i18n="sideSub"></p><div id="sideList"></div></aside><div class="sideShade" id="sideShade" hidden></div>
@@ -388,15 +402,58 @@ blank:'to be completed'}
 const COUNTRIES=[['ES','España','Spain'],['PT','Portugal','Portugal'],['IT','Italia','Italy'],['IE','Irlanda','Ireland'],['MT','Malta','Malta'],['FR','Francia','France'],['DE','Alemania','Germany'],['XX','Otro país de la UE','Other EU country']];
 
 /* Built-in polls, used in preview mode and if the database has none. Same wording for both sides. */
+const plural=(l,n,f)=>f[{one:0,few:1}[new Intl.PluralRules(l).select(n)]??2];
+T.ru=Object.assign({},T.en,{demo:'Предпросмотр: голоса не сохраняются. Цифры примерные.',
+navPolls:'Опросы',navResults:'Результаты',navJoin:'Панель владельцев',navPrivacy:'Конфиденциальность',
+heroTitle:'Две стороны барной стойки. Одно место для данных.',
+heroLead:'Covoz задаёт одни и те же вопросы тем, кто управляет барами и ресторанами, и тем, кто в них ходит. Каждая сторона голосует отдельно, а результаты показываются рядом и открыты для всех.',
+dlgClose:'Закрыть',sideBtn:'Опросы',sideTitle:'Опросы',sideSub:'Выберите свою сторону и вопрос. У обеих сторон одни и те же вопросы, чтобы их можно было сравнить.',sideCur:'ваша сторона',sideDone:'голос учтён',
+whoQ:'Перед голосованием скажите, с какой вы стороны стойки:',whoOwner:'У меня бар или ресторан',whoCustomer:'Я клиент',
+whoHint:'Владельцы, совладельцы и управляющие выбирают «У меня бар или ресторан».',whereQ:'Откуда вы голосуете? (необязательно)',whereAny:'Предпочитаю не указывать',whereOut:'Не из Испании',
+f1:'стороны, считаются отдельно',f2:'на голос, без регистрации',f3:'личных данных для голосования',
+w1t:'Одни и те же вопросы',w1:'Владельцы и клиенты отвечают на одно и то же, поэтому видно, где они согласны, а где нет.',
+w2t:'Рядом, но никогда не вместе',w2:'У каждой стороны свой результат. Мы никогда не складываем голоса в общий итог.',
+w3t:'Независимо',w3:'Мы не принадлежим ни бренду, ни платформе, ни ассоциации. Это не владельцы против клиентов: мы слушаем обе стороны.',
+tag:'Вопрос недели',split:(a,b)=>`${a.toLocaleString('ru-RU')} ${plural('ru',a,['владелец','владельца','владельцев'])} · ${b.toLocaleString('ru-RU')} ${plural('ru',b,['клиент','клиента','клиентов'])}`,
+pickWho:'Сначала выберите свою сторону.',voted:'Спасибо! Вот как пока отвечает каждая сторона.',
+already:'Вы уже голосовали в этом опросе.',errVote:'Не удалось сохранить голос. Попробуйте ещё раз.',
+quickNote:'Открытый онлайн-опрос, не репрезентативный.',
+morePolls:'Другие вопросы',morePollsLead:'Каждый голос анонимен: для голосования мы не спрашиваем имя или email.',
+resTitle:'Результаты обеих сторон',resNote:'Владельцы и клиенты считаются отдельно и никогда не суммируются. Открытые онлайн-опросы, не репрезентативные.',
+sideOwners:'Владельцы',sideCustomers:'Клиенты',nOf:n=>`${n.toLocaleString('ru-RU')} ${plural('ru',n,['ответ','ответа','ответов'])}`,noVotes:'С этой стороны пока нет голосов.',
+foot2:'Независимо: без брендов и рекламы, для обеих сторон стойки.',blank:'будет заполнено'});
+T.uk=Object.assign({},T.en,{demo:'Попередній перегляд: голоси не зберігаються. Цифри наведено для прикладу.',
+navPolls:'Опитування',navResults:'Результати',navJoin:'Панель власників',navPrivacy:'Конфіденційність',
+heroTitle:'Два боки барної стійки. Одне місце для даних.',
+heroLead:'Covoz ставить однакові запитання тим, хто керує барами й ресторанами, і тим, хто до них ходить. Кожна сторона голосує окремо, а результати показуються поруч і відкриті для всіх.',
+dlgClose:'Закрити',sideBtn:'Опитування',sideTitle:'Опитування',sideSub:'Оберіть свою сторону й запитання. Обидві сторони мають однакові запитання, щоб їх можна було порівняти.',sideCur:'ваша сторона',sideDone:'голос враховано',
+whoQ:'Перед голосуванням скажіть, з якого ви боку стійки:',whoOwner:'У мене бар або ресторан',whoCustomer:'Я клієнт',
+whoHint:'Власники, співвласники й керівники обирають «У мене бар або ресторан».',whereQ:'Звідки ви голосуєте? (необов’язково)',whereAny:'Не хочу вказувати',whereOut:'Не з Іспанії',
+f1:'сторони, рахуються окремо',f2:'на голос, без реєстрації',f3:'особистих даних для голосування',
+w1t:'Однакові запитання',w1:'Власники й клієнти відповідають на те саме, тож видно, де вони згодні, а де ні.',
+w2t:'Поруч, але ніколи разом',w2:'Кожна сторона має свій результат. Ми ніколи не додаємо голоси в один підсумок.',
+w3t:'Незалежно',w3:'Ми не належимо жодному бренду, платформі чи асоціації. Це не власники проти клієнтів: ми слухаємо обидві сторони.',
+tag:'Питання тижня',split:(a,b)=>`${a.toLocaleString('uk-UA')} ${plural('uk',a,['власник','власники','власників'])} · ${b.toLocaleString('uk-UA')} ${plural('uk',b,['клієнт','клієнти','клієнтів'])}`,
+pickWho:'Спершу оберіть свою сторону.',voted:'Дякуємо! Ось як поки відповідає кожна сторона.',
+already:'Ви вже голосували в цьому опитуванні.',errVote:'Не вдалося зберегти голос. Спробуйте ще раз.',
+quickNote:'Відкрите онлайн-опитування, не репрезентативне.',
+morePolls:'Інші запитання',morePollsLead:'Кожен голос анонімний: для голосування ми не питаємо ім’я чи email.',
+resTitle:'Результати обох сторін',resNote:'Власники й клієнти рахуються окремо й ніколи не додаються. Відкриті онлайн-опитування, не репрезентативні.',
+sideOwners:'Власники',sideCustomers:'Клієнти',nOf:n=>`${n.toLocaleString('uk-UA')} ${plural('uk',n,['відповідь','відповіді','відповідей'])}`,noVotes:'З цього боку ще немає голосів.',
+foot2:'Незалежно: без брендів і реклами, для обох боків стійки.',blank:'буде заповнено'});
+const LANGS=['es','en','ru','uk'];
+/* poll text in the visitor's language; falls back to English, then Spanish, when a poll has no translation */
+const pq=p=>p['q_'+lang]||p.q_en||p.q_es, po=o=>o[lang]||o.en||o.es;
+
 const SAMPLE=[
- {id:'precios-2026',sort:1,q_es:'¿Han subido los precios de la carta este año?',q_en:'Have menu prices gone up this year?',
-  options:[{id:'mas5',es:'Sí, mucho (más de un 5 %)',en:'Yes, a lot (more than 5%)'},{id:'menos5',es:'Sí, un poco (hasta un 5 %)',en:'Yes, a little (up to 5%)'},{id:'no',es:'No',en:'No'},{id:'nose',es:'No lo sé',en:'Not sure'}]},
- {id:'volver',sort:2,q_es:'¿Qué hace que un cliente vuelva a un bar?',q_en:'What makes a customer come back to a bar?',
-  options:[{id:'trato',es:'El trato',en:'How they are treated'},{id:'calidad',es:'La calidad de comida y bebida',en:'Quality of food and drink'},{id:'precio',es:'El precio',en:'The price'},{id:'ambiente',es:'El ambiente y el sitio',en:'The atmosphere and location'}]},
- {id:'reservas',sort:3,q_es:'¿Cuál es la mejor forma de reservar mesa?',q_en:'What is the best way to book a table?',
-  options:[{id:'telefono',es:'Por teléfono',en:'By phone'},{id:'app',es:'App o web',en:'App or website'},{id:'mensaje',es:'WhatsApp o Instagram',en:'WhatsApp or Instagram'},{id:'sin',es:'Mejor sin reserva',en:'Better without booking'}]},
- {id:'propina',sort:4,q_es:'¿Cómo debería ser la propina?',q_en:'How should tipping work?',
-  options:[{id:'voluntaria',es:'Voluntaria, como ahora',en:'Optional, as now'},{id:'datafono',es:'Con opción en el datáfono',en:'A tip option on the card machine'},{id:'incluida',es:'Incluida en la cuenta',en:'Included in the bill'},{id:'nada',es:'No debería haber propina',en:'There should be no tipping'}]}
+ {id:'precios-2026',sort:1,q_es:'¿Han subido los precios de la carta este año?',q_en:'Have menu prices gone up this year?',q_ru:'Выросли ли цены в меню в этом году?',q_uk:'Чи зросли ціни в меню цього року?',
+  options:[{id:'mas5',es:'Sí, mucho (más de un 5 %)',en:'Yes, a lot (more than 5%)',ru:'Да, сильно (больше 5 %)',uk:'Так, сильно (понад 5 %)'},{id:'menos5',es:'Sí, un poco (hasta un 5 %)',en:'Yes, a little (up to 5%)',ru:'Да, немного (до 5 %)',uk:'Так, трохи (до 5 %)'},{id:'no',es:'No',en:'No',ru:'Нет',uk:'Ні'},{id:'nose',es:'No lo sé',en:'Not sure',ru:'Не знаю',uk:'Не знаю'}]},
+ {id:'volver',sort:2,q_es:'¿Qué hace que un cliente vuelva a un bar?',q_en:'What makes a customer come back to a bar?',q_ru:'Что заставляет клиента вернуться в бар?',q_uk:'Що змушує клієнта повернутися до бару?',
+  options:[{id:'trato',es:'El trato',en:'How they are treated',ru:'Отношение к гостю',uk:'Ставлення до гостя'},{id:'calidad',es:'La calidad de comida y bebida',en:'Quality of food and drink',ru:'Качество еды и напитков',uk:'Якість їжі та напоїв'},{id:'precio',es:'El precio',en:'The price',ru:'Цена',uk:'Ціна'},{id:'ambiente',es:'El ambiente y el sitio',en:'The atmosphere and location',ru:'Атмосфера и место',uk:'Атмосфера й місце'}]},
+ {id:'reservas',sort:3,q_es:'¿Cuál es la mejor forma de reservar mesa?',q_en:'What is the best way to book a table?',q_ru:'Как лучше всего бронировать столик?',q_uk:'Як найкраще бронювати столик?',
+  options:[{id:'telefono',es:'Por teléfono',en:'By phone',ru:'По телефону',uk:'Телефоном'},{id:'app',es:'App o web',en:'App or website',ru:'Через приложение или сайт',uk:'Через застосунок або сайт'},{id:'mensaje',es:'WhatsApp o Instagram',en:'WhatsApp or Instagram',ru:'Через WhatsApp или Instagram',uk:'Через WhatsApp або Instagram'},{id:'sin',es:'Mejor sin reserva',en:'Better without booking',ru:'Лучше без брони',uk:'Краще без бронювання'}]},
+ {id:'propina',sort:4,q_es:'¿Cómo debería ser la propina?',q_en:'How should tipping work?',q_ru:'Какими должны быть чаевые?',q_uk:'Якими мають бути чайові?',
+  options:[{id:'voluntaria',es:'Voluntaria, como ahora',en:'Optional, as now',ru:'Добровольными, как сейчас',uk:'Добровільними, як зараз'},{id:'datafono',es:'Con opción en el datáfono',en:'A tip option on the card machine',ru:'С опцией в платёжном терминале',uk:'З опцією в платіжному терміналі'},{id:'incluida',es:'Incluida en la cuenta',en:'Included in the bill',ru:'Включёнными в счёт',uk:'Включеними в рахунок'},{id:'nada',es:'No debería haber propina',en:'There should be no tipping',ru:'Чаевых быть не должно',uk:'Чайових не має бути'}]}
 ];
 const SIDES=['owner','customer'];
 const L='ABCDEFGH';
@@ -406,7 +463,7 @@ const DEMO={'precios-2026':{mas5:[38,61],menos5:[66,52],no:[27,9],nose:[4,23]},
  reservas:{telefono:[52,31],app:[33,48],mensaje:[21,29],sin:[14,37]},
  propina:{voluntaria:[58,77],datafono:[44,30],incluida:[17,6],nada:[3,19]}};
 
-let lang=store.get('lang',(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+let lang=store.get('lang','');if(!LANGS.includes(lang)){const n=(navigator.language||'es').toLowerCase().slice(0,2);lang=LANGS.includes(n)?n:'en'}
 let who=store.get('who','');if(!SIDES.includes(who))who='';
 const PROV=['A Coruña','Álava','Albacete','Alicante','Almería','Asturias','Ávila','Badajoz','Barcelona','Bizkaia','Burgos','Cáceres','Cádiz','Cantabria','Castellón','Ceuta','Ciudad Real','Córdoba','Cuenca','Gipuzkoa','Girona','Granada','Guadalajara','Huelva','Huesca','Illes Balears','Jaén','La Rioja','Las Palmas','León','Lleida','Lugo','Madrid','Málaga','Melilla','Murcia','Navarra','Ourense','Palencia','Pontevedra','Salamanca','Santa Cruz de Tenerife','Segovia','Sevilla','Soria','Tarragona','Teruel','Toledo','Valencia','Valladolid','Zamora','Zaragoza'];
 let region=store.get('region','');if(region!=='fuera'&&!PROV.includes(region))region='';
@@ -425,7 +482,7 @@ function demoCounts(){counts={};for(const[p,os]of Object.entries(DEMO))for(const
 async function load(){
   if(!LIVE){demoCounts();$('demoBanner').hidden=false;render();return}
   try{
-    const ps=await api('/rest/v1/polls?select=id,sort,q_es,q_en,options&active=is.true&order=sort.asc');
+    const ps=await api('/rest/v1/polls?select=*&active=is.true&order=sort.asc');
     if(Array.isArray(ps)&&ps.length)polls=ps;
     const rs=await api('/rest/v1/rpc/poll_results',{method:'POST',body:'{}'});
     counts={};(rs||[]).forEach(r=>setCount(r.poll_id,r.option_id,r.voter_type,Number(r.n)||0));
@@ -436,11 +493,11 @@ async function load(){
 function tally(p,side){const c=counts[p.id]||{};let tot=0;const v=p.options.map(o=>{const n=(c[o.id]||{})[side]||0;tot+=n;return n});return{v,tot,pct:i=>tot?Math.round(v[i]*100/tot):0}}
 
 function pollCard(p,featured){
-  const t=T[lang],q=lang==='es'?p.q_es:p.q_en,my=mine[p.id],done=!!my;
+  const t=T[lang],q=pq(p),my=mine[p.id],done=!!my;
   const ow=tally(p,'owner'),cu=tally(p,'customer');
   const mini=(cls,name,tl,i)=>`<span class="mini ${cls}"><span>${esc(name)}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span><span class="v">${tl.tot?tl.pct(i)+'%':'–'}</span></span>`;
   const opts=p.options.map((o,i)=>`<button type="button" class="opt${done&&my.o===o.id?' mine':''}" data-p="${esc(p.id)}" data-o="${esc(o.id)}"${done?' disabled':''}>
-      <span class="row"><span class="ltr" aria-hidden="true">${L[i]}</span><span>${esc(lang==='es'?o.es:o.en)}</span></span>${done?`<span class="minis">${mini('ow',t.sideOwners,ow,i)}${mini('cu',t.sideCustomers,cu,i)}</span>`:''}</button>`).join('');
+      <span class="row"><span class="ltr" aria-hidden="true">${L[i]}</span><span>${esc(po(o))}</span></span>${done?`<span class="minis">${mini('ow',t.sideOwners,ow,i)}${mini('cu',t.sideCustomers,cu,i)}</span>`:''}</button>`).join('');
   return `<div class="poll" id="poll-${esc(p.id)}">${featured?`<span class="tag">${esc(t.tag)}</span>`:''}
     <h3>${esc(q)}</h3><div class="opts">${opts}</div>
     <p class="msg" role="status">${done?esc(t.voted):''}</p>
@@ -449,9 +506,9 @@ function pollCard(p,featured){
 function results(){
   const t=T[lang];
   const side=(p,key,cls,name)=>{const tl=tally(p,key);
-    const rows=p.options.map((o,i)=>`<div class="rrow"><span><span class="ltr" aria-hidden="true">${L[i]}</span>${esc(lang==='es'?o.es:o.en)}</span><span class="v">${tl.pct(i)}%</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('');
+    const rows=p.options.map((o,i)=>`<div class="rrow"><span><span class="ltr" aria-hidden="true">${L[i]}</span>${esc(po(o))}</span><span class="v">${tl.pct(i)}%</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('');
     return `<div class="side ${cls}"><h4><i class="k ${cls}"></i>${esc(name)}</h4><p class="n">${esc(t.nOf(tl.tot))}</p>${tl.tot?rows:`<p class="empty">${esc(t.noVotes)}</p>`}</div>`};
-  return polls.map(p=>`<div class="rbox"><h3>${esc(lang==='es'?p.q_es:p.q_en)}</h3><div class="sides">${side(p,'owner','ow',t.sideOwners)}${side(p,'customer','cu',t.sideCustomers)}</div></div>`).join('');
+  return polls.map(p=>`<div class="rbox"><h3>${esc(pq(p))}</h3><div class="sides">${side(p,'owner','ow',t.sideOwners)}${side(p,'customer','cu',t.sideCustomers)}</div></div>`).join('');
 }
 function privacy(){
   if(!CFG.panel)return privacyPolls();
@@ -507,6 +564,26 @@ function privacyPolls(){
 <h3>Resultados</h3><p>Solo publicamos totales por respuesta y por lado. Nunca se venden ni se ceden datos.</p>
 <h3>Tus derechos</h3><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${e}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 <h3>Cambios</h3><p>Si en el futuro pedimos algún dato personal (por ejemplo, un panel con registro), actualizaremos antes esta política.</p>`;
+  if(lang==='ru')return `<h2>Политика конфиденциальности</h2>
+<p class="note">Версия ${esc(CFG.privacyVersion)}</p>
+<p>Covoz — независимый проект по сбору данных: без коммерческой деятельности, без доходов и без рекламы.</p>
+<h3>Ответственный и контакт</h3><p>Covoz · ${e}</p>
+<h3>Голосование</h3><p>Для голосования мы не спрашиваем имя, email или другие личные данные. Мы сохраняем только выбранный вариант, указанную вами сторону (владелец или клиент), дату и провинцию, если вы решите её указать. Мы не используем cookie для отслеживания и инструменты аналитики. Ваш браузер хранит в локальном хранилище язык, вашу сторону, провинцию и опросы, в которых вы голосовали, чтобы вы не проголосовали дважды; это можно удалить в настройках браузера.</p>
+<h3>Технические данные</h3><p>Как и на любом сайте, при посещении ваш браузер передаёт IP-адрес и технические данные (тип браузера, время) нашим поставщикам: Cloudflare (хостинг сайта) и Supabase (база данных в ЕС, Ирландия). Они могут недолго хранить их в журналах безопасности и работы. Мы не используем их, чтобы установить вашу личность, и не связываем с вашим голосом. Правовое основание: законный интерес в работающем и безопасном сайте (ст. 6(1)(f) GDPR). Доступ из-за пределов ЕЭЗ, если он есть, основан на стандартных договорных условиях или Рамочной программе защиты данных ЕС–США.</p>
+<h3>Результаты</h3><p>Мы публикуем только итоги по каждому ответу и по каждой стороне. Данные никогда не продаются и не передаются.</p>
+<h3>Ваши права</h3><p>Вы можете воспользоваться правами на доступ, исправление, удаление, возражение, ограничение и переносимость, написав на ${e}. Вы также можете подать жалобу в Испанское агентство по защите данных (aepd.es) или в орган вашей страны.</p>
+<h3>Изменения</h3><p>Если в будущем мы будем запрашивать личные данные (например, для панели с регистрацией), мы заранее обновим эту политику.</p>
+<p class="note">Юридически обязывающей является версия на испанском языке.</p>`;
+  if(lang==='uk')return `<h2>Політика конфіденційності</h2>
+<p class="note">Версія ${esc(CFG.privacyVersion)}</p>
+<p>Covoz — незалежний проєкт зі збору даних: без комерційної діяльності, без доходів і без реклами.</p>
+<h3>Відповідальна особа й контакт</h3><p>Covoz · ${e}</p>
+<h3>Голосування</h3><p>Для голосування ми не питаємо ім’я, email чи інші особисті дані. Ми зберігаємо лише обраний варіант, вказану вами сторону (власник або клієнт), дату й провінцію, якщо ви вирішите її вказати. Ми не використовуємо cookie для відстеження та інструменти аналітики. Ваш браузер зберігає в локальному сховищі мову, вашу сторону, провінцію й опитування, у яких ви голосували, щоб ви не проголосували двічі; це можна видалити в налаштуваннях браузера.</p>
+<h3>Технічні дані</h3><p>Як і на будь-якому сайті, під час відвідування ваш браузер передає IP-адресу й технічні дані (тип браузера, час) нашим постачальникам: Cloudflare (хостинг сайту) і Supabase (база даних в ЄС, Ірландія). Вони можуть недовго зберігати їх у журналах безпеки й роботи. Ми не використовуємо їх, щоб встановити вашу особу, і не пов’язуємо з вашим голосом. Правова підстава: законний інтерес у працюючому й безпечному сайті (ст. 6(1)(f) GDPR). Доступ з-поза меж ЄЕЗ, якщо він є, ґрунтується на стандартних договірних умовах або Рамковій програмі захисту даних ЄС–США.</p>
+<h3>Результати</h3><p>Ми публікуємо лише підсумки за кожною відповіддю й кожною стороною. Дані ніколи не продаються й не передаються.</p>
+<h3>Ваші права</h3><p>Ви можете скористатися правами на доступ, виправлення, видалення, заперечення, обмеження й перенесення, написавши на ${e}. Ви також можете подати скаргу до Іспанського агентства із захисту даних (aepd.es) або до органу вашої країни.</p>
+<h3>Зміни</h3><p>Якщо в майбутньому ми проситимемо особисті дані (наприклад, для панелі з реєстрацією), ми заздалегідь оновимо цю політику.</p>
+<p class="note">Юридично обов’язковою є версія іспанською мовою.</p>`;
   return `<h2>Privacy notice</h2>
 <p class="note">Version ${esc(CFG.privacyVersion)}</p>
 <p>Covoz is an independent data project: no commercial activity, no revenue and no advertising.</p>
@@ -526,7 +603,7 @@ function layer1(){
 function render(){
   const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n,v=t[k];if(typeof v!=='string')return;if(k==='cB')e.innerHTML=v;else e.textContent=v});
-  $('lang-es').setAttribute('aria-pressed',lang==='es');$('lang-en').setAttribute('aria-pressed',lang==='en');
+  LANGS.forEach(l=>$('lang-'+l).setAttribute('aria-pressed',lang===l));$('langSel').value=lang;
   document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));
   const cs=$('country'),cv=cs.value||'ES';cs.innerHTML=COUNTRIES.map(c=>`<option value="${c[0]}">${esc(lang==='es'?c[1]:c[2])}</option>`).join('');cs.value=cv;
   $('featured').innerHTML=polls[0]?pollCard(polls[0],true):'';
@@ -546,7 +623,7 @@ function sidePanel(){
   const t=T[lang];
   const grp=(side,cls,name)=>{const list=polls.slice(1).filter(p=>!p.audience||p.audience==='both'||p.audience===side);
     const items=list.map(p=>{const my=mine[p.id],done=my&&my.w===side;
-      return `<li><button type="button" class="${done?'done':''}" data-side="${side}" data-goto="${esc(p.id)}"><span class="dot" aria-hidden="true"></span><span>${esc(lang==='es'?p.q_es:p.q_en)}</span>${done?`<span class="chk">✓ ${esc(t.sideDone)}</span>`:''}</button></li>`}).join('');
+      return `<li><button type="button" class="${done?'done':''}" data-side="${side}" data-goto="${esc(p.id)}"><span class="dot" aria-hidden="true"></span><span>${esc(pq(p))}</span>${done?`<span class="chk">✓ ${esc(t.sideDone)}</span>`:''}</button></li>`}).join('');
     return `<div class="sgrp ${cls}${who===side?' cur':''}"><h3 data-cur="${esc(t.sideCur)}">${esc(name)}</h3><ul>${items}</ul></div>`};
   $('sideList').innerHTML=grp('owner','ow',t.whoOwner)+grp('customer','cu',t.whoCustomer);
 }
@@ -600,8 +677,8 @@ document.addEventListener('click',e=>{
   const w=e.target.closest('#who button');if(w){who=w.dataset.who;store.set('who',who);render();return}
   });
 $('region').addEventListener('change',e=>{region=e.target.value;store.set('region',region)});
-$('lang-es').addEventListener('click',()=>{lang='es';store.set('lang',lang);render()});
-$('lang-en').addEventListener('click',()=>{lang='en';store.set('lang',lang);render()});
+LANGS.forEach(l=>$('lang-'+l).addEventListener('click',()=>{lang=l;store.set('lang',lang);render()}));
+$('langSel').addEventListener('change',e=>{lang=e.target.value;store.set('lang',lang);render()});
 
 const FIELDS=['venue_name','venue_type','country','city','postcode','venue_link','venue_phone','n_venues','staff','years_open','person_name','role','email','mobile','source'];
 $('joinForm').addEventListener('submit',async e=>{

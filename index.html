@@ -127,6 +127,38 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 .banner{background:var(--red);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+/* poll dialog for the polls in the side panel */
+.pdlg{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%;max-height:92vh;overflow:visible}
+.pdlg::backdrop{background:rgb(10 12 30/.55)}
+.pdlg .poll{max-height:92vh;overflow-y:auto}
+.dlgX{position:absolute;top:-14px;right:-6px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111318;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+.dsides{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.dsides p{width:100%;margin:0;font-weight:650;font-size:15px}
+.dsides button{border-radius:999px;padding:9px 14px;min-height:42px;font-weight:700;cursor:pointer;border:2px solid;font:inherit;font-weight:700}
+.dsides [data-dside=owner]{border-color:var(--blue);color:var(--blue);background:none}.dsides [data-dside=customer]{border-color:var(--coral);color:var(--ink);background:none}
+.dsides [aria-pressed=true][data-dside=owner]{background:var(--blue);color:#fff}.dsides [aria-pressed=true][data-dside=customer]{background:var(--coral);color:var(--oncoral)}
+.sgrp .star{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;display:block}
+/* side panel: polls grouped by side */
+.sideBtn{display:none;align-items:center;gap:8px;border:2px solid var(--ink);background:none;color:var(--ink);font:700 14px/1 inherit;padding:10px 14px;min-height:40px;border-radius:999px;cursor:pointer}
+.sideBtn svg{flex:none}
+.spanel{position:fixed;z-index:20;top:61px;bottom:0;left:0;width:280px;background:var(--card);border-inline-end:1px solid var(--line);overflow-y:auto;padding:18px 16px 28px}
+.spanel h2{font-size:18px;margin:0 0 4px}.spanel .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
+.sgrp{margin:0 0 18px}
+.sgrp h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 0 6px;padding:8px 10px;border-radius:10px}
+.sgrp.ow h3{background:var(--blue);color:var(--onblue)}.sgrp.cu h3{background:var(--coral);color:var(--oncoral)}
+.sgrp.cur h3::after{content:attr(data-cur);margin-inline-start:auto;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+.sgrp ul{list-style:none;margin:0;padding:0}
+.sgrp button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:start;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.35;padding:9px 10px;border-radius:8px;cursor:pointer}
+.sgrp button:hover{background:var(--soft)}
+.sgrp .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;border:2px solid currentColor}
+.sgrp.ow .dot{color:var(--blue)}.sgrp.cu .dot{color:var(--coral)}
+.sgrp .done .dot{background:currentColor}
+.sgrp .done{color:var(--mute)}
+.sgrp .chk{margin-inline-start:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.sideShade{position:fixed;inset:0;z-index:19;background:rgb(0 0 0/.4)}
+.poll.flash{outline:3px solid var(--coral);outline-offset:4px;transition:outline-color .6s}
+@media(min-width:1200px){body.hasSide{padding-inline-start:280px}.sideShade{display:none!important}.spanel[hidden]{display:block!important}.sideClose{display:none}}
+@media(max-width:1199px){.sideBtn{display:inline-flex}.spanel{top:0;width:min(320px,88vw);box-shadow:0 0 40px rgb(0 0 0/.25)}.spanel[hidden]{display:none}}
+.sideClose{float:right;border:0;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -137,17 +169,20 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#4535f0"/><path d="M11 13h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2l-5 2 1.6-2.6A3 3 0 0 1 8 22v-6a3 3 0 0 1 3-3z" fill="#ff6a4d"/><path d="M21 7h2a3 3 0 0 1 3 3v12a3 3 0 0 1-1.6 2.4L26 27l-5-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="20.3" cy="10.6" r=".9" fill="#4535f0"/><circle cx="22" cy="10.6" r=".9" fill="#4535f0"/><circle cx="23.7" cy="10.6" r=".9" fill="#4535f0"/></svg>
     covoz</a>
   <nav>
-    <a href="#encuestas" data-i18n="navPolls"></a>
+    <a href="#" id="navPolls" data-i18n="navPolls"></a>
     <a href="#resultados" data-i18n="navResults"></a>
     <a href="#unete" id="navJoin" data-i18n="navJoin"></a>
     <a href="#privacidad" data-i18n="navPrivacy"></a>
   </nav>
+  <button type="button" class="sideBtn" id="sideBtn" aria-controls="side" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="sideBtn"></span></button>
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" id="lang-es" aria-pressed="true">ES</button>
     <button type="button" id="lang-en" aria-pressed="false">EN</button>
   </div>
 </div></header>
 
+<aside class="spanel" id="side" hidden aria-labelledby="sideTitle"><button type="button" class="sideClose" id="sideClose" aria-label="×">×</button><h2 id="sideTitle" data-i18n="sideTitle"></h2><p class="sub" data-i18n="sideSub"></p><div id="sideList"></div></aside><div class="sideShade" id="sideShade" hidden></div>
+<dialog class="pdlg" id="pollDlg" aria-labelledby="dlgQ"><button type="button" class="dlgX" id="dlgX">×</button><div id="dlgBody"></div></dialog>
 <main id="top">
 <div class="hero"><div class="wrap">
   <div>
@@ -177,11 +212,6 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
   <div><h3 data-i18n="w3t"></h3><p data-i18n="w3"></p></div>
 </div>
 
-<section id="encuestas"><div class="wrap">
-  <h2 data-i18n="morePolls"></h2>
-  <p data-i18n="morePollsLead"></p>
-  <div class="grid" id="pollGrid"></div>
-</div></section>
 
 <section class="results" id="resultados"><div class="wrap">
   <div class="rhead">
@@ -269,6 +299,7 @@ es:{demo:'Vista previa: los votos y las altas no se guardan. Las cifras son de e
 navPolls:'Encuestas',navResults:'Resultados',navJoin:'Panel de dueños',navPrivacy:'Privacidad',
 heroTitle:'Dos lados de la barra. Un solo sitio para los datos.',
 heroLead:'Covoz hace las mismas preguntas a quienes llevan bares y restaurantes y a quienes los visitan. Cada lado vota por separado y los resultados se ven lado a lado, abiertos para todos.',
+dlgClose:'Cerrar',sideBtn:'Encuestas',sideTitle:'Encuestas',sideSub:'Elige tu lado y la pregunta. Las mismas preguntas para los dos lados, para comparar.',sideCur:'tu lado',sideDone:'votado',
 whoQ:'Antes de votar, dinos de qué lado de la barra estás:',whoOwner:'Llevo un bar o restaurante',whoCustomer:'Soy cliente',
 whoHint:'Dueño/a, socio/a o gerente cuenta como «llevo un bar o restaurante».',whereQ:'¿Desde dónde votas? (opcional)',whereAny:'Prefiero no decirlo',whereOut:'Fuera de España',
 f1:'lados, contados por separado',f2:'para votar, sin registro',f3:'datos personales para votar',
@@ -276,7 +307,7 @@ w1t:'Las mismas preguntas',w1:'Dueños y clientes responden exactamente lo mismo
 w2t:'Lado a lado, nunca sumados',w2:'Cada lado tiene su propio resultado. No mezclamos los votos en un total.',
 w3t:'Independiente',w3:'No somos de ninguna marca, plataforma ni asociación. No es dueños contra clientes: es escuchar a los dos.',
 tag:'Pregunta de la semana',split:(a,b)=>`${a.toLocaleString('es-ES')} ${a===1?'dueño':'dueños'} · ${b.toLocaleString('es-ES')} ${b===1?'cliente':'clientes'}`,
-pickWho:'Primero elige arriba de qué lado estás.',voted:'¡Gracias! Así va cada lado hasta ahora.',
+pickWho:'Primero elige de qué lado estás.',voted:'¡Gracias! Así va cada lado hasta ahora.',
 already:'Ya has votado en esta encuesta.',errVote:'No se ha podido guardar tu voto. Inténtalo de nuevo.',
 quickNote:'Encuesta online abierta, no representativa.',
 morePolls:'Más preguntas',morePollsLead:'Cada voto es anónimo: no pedimos nombre ni email para votar.',
@@ -312,6 +343,7 @@ en:{demo:'Preview: votes and sign-ups are not saved. Figures are sample data.',
 navPolls:'Polls',navResults:'Results',navJoin:'Owners’ panel',navPrivacy:'Privacy',
 heroTitle:'Two sides of the bar. One place for the data.',
 heroLead:'Covoz asks the same questions to the people who run bars and restaurants and to the people who go to them. Each side votes separately and the results are shown side by side, open to everyone.',
+dlgClose:'Close',sideBtn:'Polls',sideTitle:'Polls',sideSub:'Pick your side and a question. Both sides get the same questions, so they can be compared.',sideCur:'your side',sideDone:'voted',
 whoQ:'Before you vote, tell us which side of the bar you are on:',whoOwner:'I run a bar or restaurant',whoCustomer:'I’m a customer',
 whoHint:'Owners, partners and managers count as “I run a bar or restaurant”.',whereQ:'Where are you voting from? (optional)',whereAny:'Prefer not to say',whereOut:'Outside Spain',
 f1:'sides, counted separately',f2:'to vote, no sign-up',f3:'personal data to vote',
@@ -319,7 +351,7 @@ w1t:'The same questions',w1:'Owners and customers answer exactly the same thing,
 w2t:'Side by side, never added up',w2:'Each side has its own result. We never mix the votes into one total.',
 w3t:'Independent',w3:'We belong to no brand, platform or association. It is not owners against customers: it is listening to both.',
 tag:'Question of the week',split:(a,b)=>`${a.toLocaleString('en-GB')} ${a===1?'owner':'owners'} · ${b.toLocaleString('en-GB')} ${b===1?'customer':'customers'}`,
-pickWho:'First choose your side above.',voted:'Thanks! Here is how each side is answering so far.',
+pickWho:'First choose your side.',voted:'Thanks! Here is how each side is answering so far.',
 already:'You have already voted in this poll.',errVote:'Your vote could not be saved. Please try again.',
 quickNote:'Open online poll, not representative.',
 morePolls:'More questions',morePollsLead:'Every vote is anonymous: we don’t ask for a name or email to vote.',
@@ -498,8 +530,9 @@ function render(){
   document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));
   const cs=$('country'),cv=cs.value||'ES';cs.innerHTML=COUNTRIES.map(c=>`<option value="${c[0]}">${esc(lang==='es'?c[1]:c[2])}</option>`).join('');cs.value=cv;
   $('featured').innerHTML=polls[0]?pollCard(polls[0],true):'';
-  $('pollGrid').innerHTML=polls.slice(1).map(p=>pollCard(p,false)).join('');
+  if($('pollDlg').open&&openPid)fillDlg();
   $('rlist').innerHTML=results();
+  sidePanel();
   $('privacyText').innerHTML=privacy();
   $('layer1').innerHTML=layer1();
   {const rs=$('region');rs.innerHTML=`<option value="">${esc(t.whereAny)}</option>`+PROV.map(x=>`<option>${esc(x)}</option>`).join('')+`<option value="fuera">${esc(t.whereOut)}</option>`;rs.value=region;}
@@ -508,10 +541,53 @@ function render(){
   if($('sendBtn').disabled)$('sendBtn').textContent=t.sending;
 }
 
+/* Side panel. A poll can later carry audience 'owner' or 'customer' to show on one side only; default is both. */
+function sidePanel(){
+  const t=T[lang];
+  const grp=(side,cls,name)=>{const list=polls.slice(1).filter(p=>!p.audience||p.audience==='both'||p.audience===side);
+    const items=list.map(p=>{const my=mine[p.id],done=my&&my.w===side;
+      return `<li><button type="button" class="${done?'done':''}" data-side="${side}" data-goto="${esc(p.id)}"><span class="dot" aria-hidden="true"></span><span>${esc(lang==='es'?p.q_es:p.q_en)}</span>${done?`<span class="chk">✓ ${esc(t.sideDone)}</span>`:''}</button></li>`}).join('');
+    return `<div class="sgrp ${cls}${who===side?' cur':''}"><h3 data-cur="${esc(t.sideCur)}">${esc(name)}</h3><ul>${items}</ul></div>`};
+  $('sideList').innerHTML=grp('owner','ow',t.whoOwner)+grp('customer','cu',t.whoCustomer);
+}
+const wide=matchMedia('(min-width:1200px)');
+function sideOpen(open){$('side').hidden=!open;$('sideShade').hidden=!open;$('sideBtn').setAttribute('aria-expanded',open);if(open)$('sideClose').focus()}
+document.body.classList.add('hasSide');
+$('sideBtn').addEventListener('click',()=>sideOpen($('side').hidden));
+$('sideClose').addEventListener('click',()=>{sideOpen(false);$('sideBtn').focus()});
+$('sideShade').addEventListener('click',()=>sideOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wide.matches&&!$('side').hidden){sideOpen(false);$('sideBtn').focus()}});
+$('sideList').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(!b)return;
+  const pid=b.dataset.goto,my=mine[pid];
+  if(!my){who=b.dataset.side;store.set('who',who);render()}
+  if(!wide.matches)sideOpen(false);
+  openPoll(pid);
+});
+/* the main poll stays on the page; the others open one at a time in a dialog.
+   #<poll id> in the address opens that poll directly (for links in posts). */
+let openPid='';
+function showMain(){const card=$('poll-'+polls[0].id);if(!card)return;history.replaceState(null,'',location.pathname+location.search);
+  card.scrollIntoView({block:'center'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1600);
+  const f=card.querySelector('.opt:not([disabled])');if(f)f.focus({preventScroll:true})}
+function fillDlg(){const t=T[lang],p=polls.find(x=>x.id===openPid);if(!p)return;const done=!!mine[p.id];
+  const chooser=done?'':`<div class="dsides"><p>${esc(t.whoQ)}</p>${SIDES.map(sd=>`<button type="button" data-dside="${sd}" aria-pressed="${who===sd}">${esc(sd==='owner'?t.whoOwner:t.whoCustomer)}</button>`).join('')}</div>`;
+  $('dlgBody').innerHTML=pollCard(p,false).replace('<h3>','<h3 id="dlgQ">').replace('<div class="opts">',chooser+'<div class="opts">');
+  $('dlgX').setAttribute('aria-label',t.dlgClose)}
+function openPoll(pid){const i=polls.findIndex(x=>x.id===pid);if(i<0)return;if(i===0){showMain();return}
+  openPid=pid;fillDlg();if(!$('pollDlg').open)$('pollDlg').showModal();
+  history.replaceState(null,'','#'+pid);const f=$('dlgBody').querySelector('.opt:not([disabled])');if(f)f.focus()}
+$('dlgX').addEventListener('click',()=>$('pollDlg').close());
+$('pollDlg').addEventListener('click',e=>{if(e.target===$('pollDlg'))$('pollDlg').close();
+  const d=e.target.closest('[data-dside]');if(d){who=d.dataset.dside;store.set('who',who);render()}});
+$('pollDlg').addEventListener('close',()=>{openPid='';history.replaceState(null,'',location.pathname+location.search)});
+$('navPolls').addEventListener('click',e=>{e.preventDefault();if(wide.matches){const g=document.querySelector('.sgrp');if(g)g.querySelector('button').focus()}else sideOpen(true)});
+function fromHash(){const id=decodeURIComponent(location.hash.slice(1));if(id&&polls.some(x=>x.id===id))openPoll(id)}
+window.addEventListener('hashchange',fromHash);
+
 async function vote(pid,oid,btn){
   const t=T[lang],card=btn.closest('.poll'),msg=card.querySelector('.msg');
   if(mine[pid]){msg.textContent=t.already;return}
-  if(!who){msg.textContent=t.pickWho;$('who').querySelector('button').focus();return}
+  if(!who){msg.textContent=t.pickWho;const d=card.querySelector('.dsides button');(d||$('who').querySelector('button')).focus();return}
   card.querySelectorAll('.opt').forEach(b=>b.disabled=true);
   try{
     if(LIVE)await api('/rest/v1/votes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({poll_id:pid,option_id:oid,voter_type:who,region:region||null})});
@@ -549,7 +625,7 @@ $('joinForm').addEventListener('submit',async e=>{
   finally{btn.disabled=false;btn.textContent=t.send;render()}
 });
 
-render();load();
+render();load().then(fromHash);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#joinForm input,#joinForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

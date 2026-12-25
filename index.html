@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Covoz · Dos lados de la barra</title>
+<meta name="claude:search" content="Covoz, a bilingual Spanish and English poll site where bar and restaurant owners and their customers answer the same short questions. Results show both sides side by side, never as one total. Owners can join a verified panel through a sign-up form with GDPR consent boxes and a full privacy notice. Bold indigo and white design with coral accents and a two speech-bubble logo.">
+<meta name="description" content="Covoz: dos lados de la barra. Dueños de bares y restaurantes y sus clientes responden las mismas preguntas y ven los datos lado a lado. The same short polls for bar owners and their customers, results side by side.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101216);--ink:light-dark(#111318,#f2f3f6);--mute:light-dark(#555b66,#a9afbb);
+--blue:light-dark(#4535f0,#6a5cff);--onblue:#fff;--red:light-dark(#c63c1f,#ff8a70);--coral:#ff6a4d;--oncoral:#1b1446;
+--card:light-dark(#ffffff,#1a1d24);--line:light-dark(#dfe3ea,#2c313b);--soft:light-dark(#eef1fb,#171b26);--bar:light-dark(#e6e9f2,#262b36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:850}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:820}
+h3{font-size:19px;font-weight:750}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;color:var(--mute)}nav a:hover{color:var(--ink)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);font:700 14px/1 inherit;padding:10px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){nav{display:none}.lang{margin-inline-start:auto}}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:#4535f0;color:var(--onblue)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,72px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.facts b{display:block;font-size:34px;font-weight:850;line-height:1}
+.facts span{font-size:14px;opacity:.9}
+.who{margin-top:26px}
+.who p{margin:0 0 8px;font-weight:650}
+.where{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-weight:600;font-size:15px}
+.where select{font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;max-width:100%}
+.where select option{color:#111318;background:#fff}
+.who p.hint{margin:8px 0 0;font-weight:400;font-size:14px;opacity:.9}
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px 28px;padding-block:26px 0}
+.why h3{font-size:17px;margin-bottom:4px}.why p{margin:0;color:var(--mute);font-size:15px}
+.custnote{margin-top:18px;background:rgb(255 255 255/.12);border-radius:12px;padding:12px 14px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:650;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#4535f0;border-color:#fff}
+.seg button[data-who=customer][aria-pressed=true]{background:var(--coral);color:var(--oncoral);border-color:var(--coral)}
+.poll{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 50px rgb(0 0 0/.22)}
+.poll .tag{display:inline-block;background:var(--coral);color:var(--oncoral);font-weight:700;font-size:13px;border-radius:6px;padding:3px 9px;margin-bottom:10px}
+.poll h3{font-size:clamp(21px,2.4vw,26px)}
+.opts{display:grid;gap:10px;margin:16px 0 8px}
+.opt{position:relative;display:block;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:50px;font-weight:650;cursor:pointer;overflow:hidden}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt[disabled]{cursor:default}
+.opt.mine{border-color:var(--blue);background:var(--soft)}
+.opt .row{position:relative;display:flex;align-items:center;gap:12px}
+.ltr{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#4535f0;color:#fff;font-weight:800;font-size:15px}
+.opt.mine .ltr{background:var(--coral);color:var(--oncoral)}
+.rrow .ltr{width:22px;height:22px;font-size:12px;margin-inline-end:6px;vertical-align:-5px;background:var(--bar);color:var(--ink)}
+.opt .pct{font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.msg{font-weight:650;color:var(--red);min-height:1.4em;margin:6px 0 0;font-size:15px}
+section{padding-block:clamp(44px,6vw,80px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;margin-top:24px}
+.grid .poll{box-shadow:none;border:1px solid var(--line)}
+.results{background:var(--soft)}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+.legend>span{display:flex;align-items:center;gap:8px}
+.k{display:inline-block;width:14px;height:14px;border-radius:4px}
+.k.ow,.side.ow i,.mini.ow i{background:var(--blue)}
+.k.cu,.side.cu i,.mini.cu i{background:var(--coral)}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:28px 40px;margin-top:28px}
+.rbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.rbox h3{font-size:18px;margin-bottom:14px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(14px,3vw,28px)}
+.side h4{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:7px}
+.side .n{font-size:13px;color:var(--mute);margin:0 0 8px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:2px 8px;align-items:center;margin:0 0 9px;font-size:14px}
+.rrow .track{grid-column:1/-1;grid-row:2;background:var(--bar);height:14px;border-radius:4px;overflow:hidden}
+.rrow .track i{display:block;height:100%;border-radius:4px}
+.rrow .v{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.side .empty{font-size:14px;color:var(--mute)}
+.minis{position:relative;display:grid;gap:4px;margin-top:8px;font-size:13px;font-weight:600}
+.mini{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.8em;gap:8px;align-items:center}
+.mini .track{background:var(--bar);height:9px;border-radius:3px;overflow:hidden}
+.mini .track i{display:block;height:100%;border-radius:3px;transition:width .6s}
+.mini .v{text-align:end;font-variant-numeric:tabular-nums}
+.join{background:#4535f0;color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+.join ul{padding-inline-start:1.2em}.join li{margin:6px 0}
+form.card{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:800;font-size:19px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.f{grid-template-columns:minmax(0,1fr)}}
+.f .w{grid-column:1/-1}
+label{display:block;font-weight:650;font-size:15px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],input[type=url],select{display:block;width:100%;margin-top:5px;font-size:16px;padding:11px 12px;min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{border-color:var(--blue)}
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-weight:500;margin:10px 0}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.req{color:var(--red)}
+.layer{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.btn{display:inline-block;background:var(--coral);color:var(--oncoral);border:0;border-radius:12px;padding:14px 24px;min-height:50px;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{background:var(--soft);border-radius:12px;padding:16px;font-weight:600}
+.privacy{max-width:860px}
+.privacy h3{margin-top:1.4em}
+.privacy table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+.privacy td,.privacy th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+.blank{background:light-dark(#fff2b8,#4a3d00);padding:0 4px;border-radius:4px}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}
+.banner{background:var(--red);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="banner" id="demoBanner" hidden data-i18n="demo"></div>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Covoz">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#4535f0"/><path d="M11 13h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2l-5 2 1.6-2.6A3 3 0 0 1 8 22v-6a3 3 0 0 1 3-3z" fill="#ff6a4d"/><path d="M21 7h2a3 3 0 0 1 3 3v12a3 3 0 0 1-1.6 2.4L26 27l-5-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="20.3" cy="10.6" r=".9" fill="#4535f0"/><circle cx="22" cy="10.6" r=".9" fill="#4535f0"/><circle cx="23.7" cy="10.6" r=".9" fill="#4535f0"/></svg>
+    covoz</a>
+  <nav>
+    <a href="#encuestas" data-i18n="navPolls"></a>
+    <a href="#resultados" data-i18n="navResults"></a>
+    <a href="#unete" id="navJoin" data-i18n="navJoin"></a>
+    <a href="#privacidad" data-i18n="navPrivacy"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" id="lang-es" aria-pressed="true">ES</button>
+    <button type="button" id="lang-en" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1 data-i18n="heroTitle"></h1>
+    <p class="lead" data-i18n="heroLead"></p>
+    <div class="who">
+      <p data-i18n="whoQ"></p>
+      <div class="seg" id="who">
+        <button type="button" data-who="owner" aria-pressed="false" data-i18n="whoOwner"></button>
+        <button type="button" data-who="customer" aria-pressed="false" data-i18n="whoCustomer"></button>
+      </div>
+      <p class="hint" data-i18n="whoHint"></p>
+      <label class="where"><span data-i18n="whereQ"></span> <select id="region"></select></label>
+    </div>
+    <div class="facts">
+      <div><b>2</b><span data-i18n="f1"></span></div>
+      <div><b>10 s</b><span data-i18n="f2"></span></div>
+      <div><b>0</b><span data-i18n="f3"></span></div>
+    </div>
+  </div>
+  <div id="featured"></div>
+</div></div>
+
+<div class="wrap why">
+  <div><h3 data-i18n="w1t"></h3><p data-i18n="w1"></p></div>
+  <div><h3 data-i18n="w2t"></h3><p data-i18n="w2"></p></div>
+  <div><h3 data-i18n="w3t"></h3><p data-i18n="w3"></p></div>
+</div>
+
+<section id="encuestas"><div class="wrap">
+  <h2 data-i18n="morePolls"></h2>
+  <p data-i18n="morePollsLead"></p>
+  <div class="grid" id="pollGrid"></div>
+</div></section>
+
+<section class="results" id="resultados"><div class="wrap">
+  <div class="rhead">
+    <div><h2 data-i18n="resTitle"></h2><p class="note" data-i18n="resNote"></p></div>
+    <div class="legend" aria-hidden="true"><span><i class="k ow"></i><span data-i18n="sideOwners"></span></span><span><i class="k cu"></i><span data-i18n="sideCustomers"></span></span></div>
+  </div>
+  <div class="rlist" id="rlist"></div>
+</div></section>
+
+<section class="join" id="unete"><div class="wrap">
+  <div>
+    <h2 data-i18n="joinTitle"></h2>
+    <p data-i18n="joinLead"></p>
+    <ul>
+      <li data-i18n="j1"></li><li data-i18n="j2"></li><li data-i18n="j3"></li><li data-i18n="j4"></li>
+    </ul>
+    <p class="custnote" data-i18n="joinCust"></p>
+  </div>
+  <form class="card" id="joinForm" novalidate>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" id="hp_site" tabindex="-1" autocomplete="off"></label></div>
+    <fieldset><legend data-i18n="s1"></legend><div class="f">
+      <label class="w"><span data-i18n="venue"></span> <span class="req">*</span><input type="text" id="venue_name" required maxlength="120" autocomplete="organization"></label>
+      <label><span data-i18n="vtype"></span> <span class="req">*</span><select id="venue_type" required><option value=""></option><option value="bar" data-i18n="vt1"></option><option value="cafe" data-i18n="vt2"></option><option value="restaurant" data-i18n="vt3"></option><option value="nightbar" data-i18n="vt4"></option><option value="other" data-i18n="vt5"></option></select></label>
+      <label><span data-i18n="country"></span> <span class="req">*</span><select id="country" required></select></label>
+      <label><span data-i18n="city"></span> <span class="req">*</span><input type="text" id="city" required maxlength="80" autocomplete="address-level2"></label>
+      <label><span data-i18n="postcode"></span> <span class="req">*</span><input type="text" id="postcode" required maxlength="12" autocomplete="postal-code"></label>
+      <label class="w"><span data-i18n="vlink"></span> <span class="req">*</span> <small data-i18n="vlinkHint"></small><input type="url" id="venue_link" required maxlength="300" placeholder="https://"></label>
+      <label class="w"><span data-i18n="vphone"></span> <span class="req">*</span> <small data-i18n="vphoneHint"></small><input type="tel" id="venue_phone" required maxlength="30"></label>
+      <label><span data-i18n="nvenues"></span><select id="n_venues"><option value=""></option><option>1</option><option>2–3</option><option data-i18n="n4"></option></select></label>
+      <label><span data-i18n="staff"></span><select id="staff"><option value=""></option><option>0–2</option><option>3–9</option><option>10–49</option><option data-i18n="s50"></option></select></label>
+      <label><span data-i18n="years"></span><select id="years_open"><option value=""></option><option data-i18n="y1"></option><option data-i18n="y2"></option><option data-i18n="y3"></option><option data-i18n="y4"></option></select></label>
+    </div></fieldset>
+    <fieldset><legend data-i18n="s2"></legend><div class="f">
+      <label><span data-i18n="pname"></span> <span class="req">*</span><input type="text" id="person_name" required maxlength="100" autocomplete="name"></label>
+      <label><span data-i18n="role"></span> <span class="req">*</span><select id="role" required><option value=""></option><option value="owner" data-i18n="r1"></option><option value="partner" data-i18n="r2"></option><option value="manager" data-i18n="r3"></option><option value="other" data-i18n="r4"></option></select></label>
+      <label><span data-i18n="email"></span> <span class="req">*</span><input type="email" id="email" required maxlength="160" autocomplete="email"></label>
+      <label><span data-i18n="mobile"></span> <small data-i18n="mobileHint"></small><input type="tel" id="mobile" maxlength="30" autocomplete="tel"></label>
+      <label><span data-i18n="source"></span><select id="source"><option value=""></option><option value="instagram">Instagram</option><option value="x">X</option><option value="owner" data-i18n="so1"></option><option value="visit" data-i18n="so2"></option><option value="group" data-i18n="so3"></option><option value="other" data-i18n="so4"></option></select></label>
+    </div></fieldset>
+    <fieldset><legend data-i18n="s3"></legend>
+      <label class="chk"><input type="checkbox" id="consent_a" required><span><span data-i18n="cA"></span> <span class="req">*</span></span></label>
+      <label class="chk"><input type="checkbox" id="consent_b" required><span><span data-i18n="cB"></span> <span class="req">*</span></span></label>
+      <label class="chk"><input type="checkbox" id="consent_c"><span data-i18n="cC"></span></label>
+      <label class="chk"><input type="checkbox" id="consent_d"><span data-i18n="cD"></span></label>
+      <label class="chk"><input type="checkbox" id="consent_e"><span data-i18n="cE"></span></label>
+      <p class="layer" id="layer1"></p>
+    </fieldset>
+    <button class="btn" type="submit" id="sendBtn" data-i18n="send"></button>
+    <p class="msg" id="formMsg" role="status"></p>
+    <div class="done" id="formDone" hidden role="status"></div>
+  </form>
+</div></section>
+
+<section id="privacidad"><div class="wrap privacy" id="privacyText"></div></section>
+</main>
+
+<footer><div class="wrap">
+  <span id="footCtrl"></span>
+  <span data-i18n="foot2"></span>
+  <a href="#privacidad" data-i18n="navPrivacy"></a>
+</div></footer>
+
+<script>
+{
+/* ============ SETTINGS: fill these in before going live ============ */
+const CFG={
+  supabaseUrl:'https://uwmhiutbgvurpcgqwtwy.supabase.co',        // e.g. https://abcd1234.supabase.co  (EU region)
+  supabaseKey:'sb_publishable_E6FIjA2OTzjOHVyVYrGE0A_QJrNeBjB',        // the project's publishable / anon key (safe to publish)
+  controllerName:'',     // full name of the data controller (your partner)
+  contactEmail:'covoz.eu@gmail.com',       // the page's own email, e.g. hola@covoz.eu
+  postalAddress:'',      // optional: apartado de correos, never your home; leave empty to hide
+  panel:false,           // true shows the owners' panel sign-up (needs name of controller + full privacy notice)
+  hosting:'Cloudflare Pages (Cloudflare, Inc.)',
+  privacyVersion:'2026-12-25'
+};
+/* =================================================================== */
+
+const LIVE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('cv_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('cv_'+k,JSON.stringify(v))}catch{}}};
+
+const T={
+es:{demo:'Vista previa: los votos y las altas no se guardan. Las cifras son de ejemplo.',
+navPolls:'Encuestas',navResults:'Resultados',navJoin:'Panel de dueños',navPrivacy:'Privacidad',
+heroTitle:'Dos lados de la barra. Un solo sitio para los datos.',
+heroLead:'Covoz hace las mismas preguntas a quienes llevan bares y restaurantes y a quienes los visitan. Cada lado vota por separado y los resultados se ven lado a lado, abiertos para todos.',
+whoQ:'Antes de votar, dinos de qué lado de la barra estás:',whoOwner:'Llevo un bar o restaurante',whoCustomer:'Soy cliente',
+whoHint:'Dueño/a, socio/a o gerente cuenta como «llevo un bar o restaurante».',whereQ:'¿Desde dónde votas? (opcional)',whereAny:'Prefiero no decirlo',whereOut:'Fuera de España',
+f1:'lados, contados por separado',f2:'para votar, sin registro',f3:'datos personales para votar',
+w1t:'Las mismas preguntas',w1:'Dueños y clientes responden exactamente lo mismo, para ver dónde coinciden y dónde no.',
+w2t:'Lado a lado, nunca sumados',w2:'Cada lado tiene su propio resultado. No mezclamos los votos en un total.',
+w3t:'Independiente',w3:'No somos de ninguna marca, plataforma ni asociación. No es dueños contra clientes: es escuchar a los dos.',
+tag:'Pregunta de la semana',split:(a,b)=>`${a.toLocaleString('es-ES')} ${a===1?'dueño':'dueños'} · ${b.toLocaleString('es-ES')} ${b===1?'cliente':'clientes'}`,
+pickWho:'Primero elige arriba de qué lado estás.',voted:'¡Gracias! Así va cada lado hasta ahora.',
+already:'Ya has votado en esta encuesta.',errVote:'No se ha podido guardar tu voto. Inténtalo de nuevo.',
+quickNote:'Encuesta online abierta, no representativa.',
+morePolls:'Más preguntas',morePollsLead:'Cada voto es anónimo: no pedimos nombre ni email para votar.',
+resTitle:'Resultados, lado a lado',resNote:'Dueños y clientes se cuentan por separado y nunca se suman. Encuestas online abiertas, no representativas.',
+sideOwners:'Dueños',sideCustomers:'Clientes',nOf:n=>`${n.toLocaleString('es-ES')} ${n===1?'respuesta':'respuestas'}`,noVotes:'Aún no hay votos de este lado.',
+joinTitle:'Panel de dueños Covoz',
+joinLead:'Para dueños, socios y gerentes de bares, cafeterías y restaurantes. Una encuesta al mes, y te devolvemos cómo está tu local frente a los de tu ciudad y qué opinan los clientes.',
+j1:'Una encuesta de 5 minutos al mes.',j2:'Tu comparativa con locales de tu ciudad y tipo, y la opinión de los clientes sobre los mismos temas.',j3:'Tus datos nunca se pasan a marcas: solo resultados agregados y anónimos.',j4:'Te llamamos 2 minutos al local para comprobar que eres dueño/a. Te das de baja cuando quieras.',
+joinCust:'¿Eres cliente? Tu voz ya cuenta en las encuestas abiertas, sin registrarte.',
+s1:'Tu local',venue:'Nombre comercial del local',vtype:'Tipo de local',vt1:'Bar',vt2:'Cafetería',vt3:'Restaurante',vt4:'Bar de copas',vt5:'Otro',
+country:'País',city:'Municipio',postcode:'Código postal',vlink:'Enlace al local',vlinkHint:'(Google Maps o Instagram, para comprobar que existe)',
+vphone:'Teléfono del local',vphoneHint:'(para una llamada de verificación de 2 minutos)',
+nvenues:'¿Cuántos locales gestionas?',n4:'4 o más',staff:'Personas en plantilla',s50:'50 o más',
+years:'Años abierto',y1:'Menos de 2',y2:'2–5',y3:'6–10',y4:'Más de 10',ticket:'Ticket medio por persona',t1:'Menos de 10 €',t4:'Más de 50 €',
+s2:'Tú',pname:'Nombre',role:'Tu papel en el local',r1:'Dueño/a',r2:'Socio/a',r3:'Gerente',r4:'Otro',
+legal:'Forma jurídica',l1:'Autónomo',l2:'Sociedad (SL, SA)',l3:'Otra',email:'Email',mobile:'Móvil',mobileHint:'(opcional, para avisos por WhatsApp)',
+source:'¿Cómo nos has conocido?',so1:'Otro hostelero',so2:'Visita al local',so3:'Asociación o grupo',so4:'Otro',
+s3:'Consentimiento',
+cA:'Soy mayor de edad y soy dueño/a, socio/a o gerente del local indicado.',
+cB:'He leído la <a href="#privacidad">política de privacidad</a> y acepto que Covoz trate mis datos para gestionar mi participación en el panel, enviarme encuestas y usar mis respuestas, siempre agregadas y anónimas, para publicar resultados abiertos del sector.',
+cC:'Acepto recibir avisos de encuestas por WhatsApp. (opcional)',
+cD:'Acepto recibir por email resultados y novedades del panel. (opcional)',
+cE:'Si lo pido, acepto que se mencione mi local en las redes de Covoz. (opcional)',
+send:'Unirme al panel',sending:'Enviando…',
+errReq:'Revisa los campos marcados con * y las casillas obligatorias.',errEmail:'Revisa el email.',errLink:'El enlace debe empezar por https://',
+errSend:'No se ha podido enviar. Inténtalo de nuevo en un momento.',
+doneOk:'¡Gracias! Hemos recibido tu solicitud. Te llamaremos al local en los próximos días para verificarla y después te enviaremos la primera encuesta.',
+doneDemo:'Vista previa: el formulario funciona, pero no se ha guardado nada.',
+doneOther:'¡Gracias por tu interés! De momento el panel es solo para dueños, socios y gerentes. Puedes seguir votando en las encuestas abiertas.',
+foot2:'Independiente: sin marcas, sin publicidad, para los dos lados de la barra.',
+blank:'pendiente de completar'},
+en:{demo:'Preview: votes and sign-ups are not saved. Figures are sample data.',
+navPolls:'Polls',navResults:'Results',navJoin:'Owners’ panel',navPrivacy:'Privacy',
+heroTitle:'Two sides of the bar. One place for the data.',
+heroLead:'Covoz asks the same questions to the people who run bars and restaurants and to the people who go to them. Each side votes separately and the results are shown side by side, open to everyone.',
+whoQ:'Before you vote, tell us which side of the bar you are on:',whoOwner:'I run a bar or restaurant',whoCustomer:'I’m a customer',
+whoHint:'Owners, partners and managers count as “I run a bar or restaurant”.',whereQ:'Where are you voting from? (optional)',whereAny:'Prefer not to say',whereOut:'Outside Spain',
+f1:'sides, counted separately',f2:'to vote, no sign-up',f3:'personal data to vote',
+w1t:'The same questions',w1:'Owners and customers answer exactly the same thing, so you can see where they agree and where they don’t.',
+w2t:'Side by side, never added up',w2:'Each side has its own result. We never mix the votes into one total.',
+w3t:'Independent',w3:'We belong to no brand, platform or association. It is not owners against customers: it is listening to both.',
+tag:'Question of the week',split:(a,b)=>`${a.toLocaleString('en-GB')} ${a===1?'owner':'owners'} · ${b.toLocaleString('en-GB')} ${b===1?'customer':'customers'}`,
+pickWho:'First choose your side above.',voted:'Thanks! Here is how each side is answering so far.',
+already:'You have already voted in this poll.',errVote:'Your vote could not be saved. Please try again.',
+quickNote:'Open online poll, not representative.',
+morePolls:'More questions',morePollsLead:'Every vote is anonymous: we don’t ask for a name or email to vote.',
+resTitle:'Results, side by side',resNote:'Owners and customers are counted separately and never added together. Open online polls, not representative.',
+sideOwners:'Owners',sideCustomers:'Customers',nOf:n=>`${n.toLocaleString('en-GB')} ${n===1?'answer':'answers'}`,noVotes:'No votes from this side yet.',
+joinTitle:'The Covoz owners’ panel',
+joinLead:'For owners, partners and managers of bars, cafés and restaurants. One survey a month, and we send back how your venue compares with others in your city and what customers think.',
+j1:'One 5-minute survey a month.',j2:'Your benchmark against venues of your city and type, plus what customers say on the same topics.',j3:'Your data is never passed to brands: only aggregated, anonymous results.',j4:'We call the venue for 2 minutes to confirm you are the owner. Leave whenever you like.',
+joinCust:'Are you a customer? Your voice already counts in the open polls, no sign-up needed.',
+s1:'Your venue',venue:'Venue trading name',vtype:'Type of venue',vt1:'Bar',vt2:'Café',vt3:'Restaurant',vt4:'Cocktail or night bar',vt5:'Other',
+country:'Country',city:'Town or city',postcode:'Postcode',vlink:'Link to the venue',vlinkHint:'(Google Maps or Instagram, to check it exists)',
+vphone:'Venue phone',vphoneHint:'(for a 2-minute verification call)',
+nvenues:'How many venues do you run?',n4:'4 or more',staff:'Staff',s50:'50 or more',
+years:'Years open',y1:'Under 2',y2:'2–5',y3:'6–10',y4:'Over 10',ticket:'Average spend per person',t1:'Under €10',t4:'Over €50',
+s2:'You',pname:'Name',role:'Your role at the venue',r1:'Owner',r2:'Partner',r3:'Manager',r4:'Other',
+legal:'Legal form',l1:'Sole trader',l2:'Company',l3:'Other',email:'Email',mobile:'Mobile',mobileHint:'(optional, for WhatsApp reminders)',
+source:'How did you hear about us?',so1:'Another owner',so2:'Visit to my venue',so3:'Association or group',so4:'Other',
+s3:'Consent',
+cA:'I am over 18 and I am the owner, partner or manager of the venue above.',
+cB:'I have read the <a href="#privacidad">privacy notice</a> and agree that Covoz processes my data to manage my panel membership, send me surveys and use my answers, always aggregated and anonymous, to publish open results about the sector.',
+cC:'I agree to receive survey reminders by WhatsApp. (optional)',
+cD:'I agree to receive results and panel news by email. (optional)',
+cE:'If I ask for it, I agree that my venue may be mentioned on Covoz’s social media. (optional)',
+send:'Join the panel',sending:'Sending…',
+errReq:'Please check the fields marked * and the required boxes.',errEmail:'Please check the email.',errLink:'The link must start with https://',
+errSend:'It could not be sent. Please try again in a moment.',
+doneOk:'Thank you! We have your request. We will call your venue in the next few days to verify it, then send you the first survey.',
+doneDemo:'Preview: the form works, but nothing was saved.',
+doneOther:'Thanks for your interest! For now the panel is only for owners, partners and managers. You can keep voting in the open polls.',
+foot2:'Independent: no brands, no ads, for both sides of the bar.',
+blank:'to be completed'}
+};
+
+const COUNTRIES=[['ES','España','Spain'],['PT','Portugal','Portugal'],['IT','Italia','Italy'],['IE','Irlanda','Ireland'],['MT','Malta','Malta'],['FR','Francia','France'],['DE','Alemania','Germany'],['XX','Otro país de la UE','Other EU country']];
+
+/* Built-in polls, used in preview mode and if the database has none. Same wording for both sides. */
+const SAMPLE=[
+ {id:'precios-2026',sort:1,q_es:'¿Han subido los precios de la carta este año?',q_en:'Have menu prices gone up this year?',
+  options:[{id:'mas5',es:'Sí, mucho (más de un 5 %)',en:'Yes, a lot (more than 5%)'},{id:'menos5',es:'Sí, un poco (hasta un 5 %)',en:'Yes, a little (up to 5%)'},{id:'no',es:'No',en:'No'},{id:'nose',es:'No lo sé',en:'Not sure'}]},
+ {id:'volver',sort:2,q_es:'¿Qué hace que un cliente vuelva a un bar?',q_en:'What makes a customer come back to a bar?',
+  options:[{id:'trato',es:'El trato',en:'How they are treated'},{id:'calidad',es:'La calidad de comida y bebida',en:'Quality of food and drink'},{id:'precio',es:'El precio',en:'The price'},{id:'ambiente',es:'El ambiente y el sitio',en:'The atmosphere and location'}]},
+ {id:'reservas',sort:3,q_es:'¿Cuál es la mejor forma de reservar mesa?',q_en:'What is the best way to book a table?',
+  options:[{id:'telefono',es:'Por teléfono',en:'By phone'},{id:'app',es:'App o web',en:'App or website'},{id:'mensaje',es:'WhatsApp o Instagram',en:'WhatsApp or Instagram'},{id:'sin',es:'Mejor sin reserva',en:'Better without booking'}]},
+ {id:'propina',sort:4,q_es:'¿Cómo debería ser la propina?',q_en:'How should tipping work?',
+  options:[{id:'voluntaria',es:'Voluntaria, como ahora',en:'Optional, as now'},{id:'datafono',es:'Con opción en el datáfono',en:'A tip option on the card machine'},{id:'incluida',es:'Incluida en la cuenta',en:'Included in the bill'},{id:'nada',es:'No debería haber propina',en:'There should be no tipping'}]}
+];
+const SIDES=['owner','customer'];
+const L='ABCDEFGH';
+/* Sample counts for the preview only: poll -> option -> [owners, customers] */
+const DEMO={'precios-2026':{mas5:[38,61],menos5:[66,52],no:[27,9],nose:[4,23]},
+ volver:{trato:[71,58],calidad:[49,64],precio:[12,41],ambiente:[19,22]},
+ reservas:{telefono:[52,31],app:[33,48],mensaje:[21,29],sin:[14,37]},
+ propina:{voluntaria:[58,77],datafono:[44,30],incluida:[17,6],nada:[3,19]}};
+
+let lang=store.get('lang',(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+let who=store.get('who','');if(!SIDES.includes(who))who='';
+const PROV=['A Coruña','Álava','Albacete','Alicante','Almería','Asturias','Ávila','Badajoz','Barcelona','Bizkaia','Burgos','Cáceres','Cádiz','Cantabria','Castellón','Ceuta','Ciudad Real','Córdoba','Cuenca','Gipuzkoa','Girona','Granada','Guadalajara','Huelva','Huesca','Illes Balears','Jaén','La Rioja','Las Palmas','León','Lleida','Lugo','Madrid','Málaga','Melilla','Murcia','Navarra','Ourense','Palencia','Pontevedra','Salamanca','Santa Cruz de Tenerife','Segovia','Sevilla','Soria','Tarragona','Teruel','Toledo','Valencia','Valladolid','Zamora','Zaragoza'];
+let region=store.get('region','');if(region!=='fuera'&&!PROV.includes(region))region='';
+let mine=store.get('votes',{});
+let polls=SAMPLE;
+let counts={}; // poll -> option -> {owner,customer}
+
+function api(path,opts={}){
+  const h={'apikey':CFG.supabaseKey,'Content-Type':'application/json'};
+  if(CFG.supabaseKey.startsWith('eyJ'))h.Authorization='Bearer '+CFG.supabaseKey;
+  return fetch(CFG.supabaseUrl.replace(/\/$/,'')+path,{...opts,headers:{...h,...(opts.headers||{})}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204||r.status===201?null:r.json()});
+}
+function setCount(p,o,w,n){if(!SIDES.includes(w))return;counts[p]??={};counts[p][o]??={owner:0,customer:0};counts[p][o][w]+=n}
+function demoCounts(){counts={};for(const[p,os]of Object.entries(DEMO))for(const[o,a]of Object.entries(os))SIDES.forEach((w,i)=>setCount(p,o,w,a[i]));
+  for(const[p,v]of Object.entries(mine))if(v&&v.o)setCount(p,v.o,v.w,1)}
+async function load(){
+  if(!LIVE){demoCounts();$('demoBanner').hidden=false;render();return}
+  try{
+    const ps=await api('/rest/v1/polls?select=id,sort,q_es,q_en,options&active=is.true&order=sort.asc');
+    if(Array.isArray(ps)&&ps.length)polls=ps;
+    const rs=await api('/rest/v1/rpc/poll_results',{method:'POST',body:'{}'});
+    counts={};(rs||[]).forEach(r=>setCount(r.poll_id,r.option_id,r.voter_type,Number(r.n)||0));
+  }catch(e){console.warn('load failed',e)}
+  render();
+}
+/* One side at a time: the two sides are never added together */
+function tally(p,side){const c=counts[p.id]||{};let tot=0;const v=p.options.map(o=>{const n=(c[o.id]||{})[side]||0;tot+=n;return n});return{v,tot,pct:i=>tot?Math.round(v[i]*100/tot):0}}
+
+function pollCard(p,featured){
+  const t=T[lang],q=lang==='es'?p.q_es:p.q_en,my=mine[p.id],done=!!my;
+  const ow=tally(p,'owner'),cu=tally(p,'customer');
+  const mini=(cls,name,tl,i)=>`<span class="mini ${cls}"><span>${esc(name)}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span><span class="v">${tl.tot?tl.pct(i)+'%':'–'}</span></span>`;
+  const opts=p.options.map((o,i)=>`<button type="button" class="opt${done&&my.o===o.id?' mine':''}" data-p="${esc(p.id)}" data-o="${esc(o.id)}"${done?' disabled':''}>
+      <span class="row"><span class="ltr" aria-hidden="true">${L[i]}</span><span>${esc(lang==='es'?o.es:o.en)}</span></span>${done?`<span class="minis">${mini('ow',t.sideOwners,ow,i)}${mini('cu',t.sideCustomers,cu,i)}</span>`:''}</button>`).join('');
+  return `<div class="poll" id="poll-${esc(p.id)}">${featured?`<span class="tag">${esc(t.tag)}</span>`:''}
+    <h3>${esc(q)}</h3><div class="opts">${opts}</div>
+    <p class="msg" role="status">${done?esc(t.voted):''}</p>
+    <p class="note">${done?esc(t.split(ow.tot,cu.tot))+' · ':''}${esc(t.quickNote)}</p></div>`;
+}
+function results(){
+  const t=T[lang];
+  const side=(p,key,cls,name)=>{const tl=tally(p,key);
+    const rows=p.options.map((o,i)=>`<div class="rrow"><span><span class="ltr" aria-hidden="true">${L[i]}</span>${esc(lang==='es'?o.es:o.en)}</span><span class="v">${tl.pct(i)}%</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('');
+    return `<div class="side ${cls}"><h4><i class="k ${cls}"></i>${esc(name)}</h4><p class="n">${esc(t.nOf(tl.tot))}</p>${tl.tot?rows:`<p class="empty">${esc(t.noVotes)}</p>`}</div>`};
+  return polls.map(p=>`<div class="rbox"><h3>${esc(lang==='es'?p.q_es:p.q_en)}</h3><div class="sides">${side(p,'owner','ow',t.sideOwners)}${side(p,'customer','cu',t.sideCustomers)}</div></div>`).join('');
+}
+function privacy(){
+  if(!CFG.panel)return privacyPolls();
+  const b=v=>v?esc(v):`<span class="blank">[${esc(T[lang].blank)}]</span>`;
+  const c={n:b(CFG.controllerName),e:b(CFG.contactEmail),a:esc(CFG.postalAddress)};
+  if(lang==='es')return `<h2>Política de privacidad</h2>
+<p class="note">Versión ${esc(CFG.privacyVersion)}</p>
+<p>Covoz es un proyecto independiente de datos: sin actividad comercial, sin ingresos y sin publicidad. Esta política explica qué datos tratamos cuando votas en una encuesta o te unes al panel de dueños.</p>
+<h3>Quién es el responsable</h3>
+<p>${c.n}. Email: ${c.e}.${c.a?` Dirección postal: ${c.a}.`:''}</p>
+<h3>Encuestas abiertas (votar)</h3>
+<p>Para votar no pedimos nombre, email ni ningún otro dato personal. Guardamos solo la opción elegida, el lado que indicas (dueño/a, socio/a o gerente de un local, o cliente) y la fecha. No guardamos tu dirección IP en nuestra base de datos ni usamos cookies de seguimiento. Tu navegador recuerda en su almacenamiento local en qué encuestas has votado y el idioma, para no repetir el voto; puedes borrarlo desde tu navegador.</p>
+<h3>Panel de dueños (unirte)</h3>
+<table class="stack"><thead><tr><th>Qué</th><th>Detalle</th></tr></thead><tbody>
+<tr><td>Datos</td><td>Datos del local (nombre, tipo, país, municipio, código postal, enlace público y teléfono del local, tamaño, años abierto) y tuyos (nombre, papel, email, móvil si lo das, cómo nos conociste) y las casillas que marcas.</td></tr>
+<tr><td>Finalidades</td><td>Verificar que eres dueño/a, socio/a o gerente; gestionar tu participación; enviarte encuestas; publicar resultados abiertos, siempre agregados y anónimos; y, solo si lo aceptas, avisos por WhatsApp, emails con resultados y mención de tu local en redes.</td></tr>
+<tr><td>Base legal</td><td>Tu consentimiento (art. 6.1.a RGPD). Puedes retirarlo cuando quieras escribiendo a ${c.e}, sin que afecte a lo hecho antes.</td></tr>
+<tr><td>Destinatarios</td><td>Nadie. Tus datos no se venden ni se ceden. Solo se publican resultados agregados y anónimos, nunca nombres, locales ni datos de contacto.</td></tr>
+<tr><td>Encargados</td><td>Supabase Inc. (base de datos alojada en la UE, Irlanda) y ${esc(CFG.hosting)} (alojamiento web), con contrato de encargo del tratamiento. Si hubiera acceso desde fuera del EEE, se ampara en las cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.</td></tr>
+<tr><td>Conservación</td><td>Mientras seas miembro. Si no participas en 24 meses o pides la baja, borramos tus datos; guardamos solo la prueba de tu consentimiento el tiempo necesario para atender posibles reclamaciones.</td></tr>
+<tr><td>Tus derechos</td><td>Acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a ${c.e}. Respondemos en un mes. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</td></tr>
+</tbody></table>
+<h3>Decisiones automatizadas</h3><p>No tomamos decisiones automatizadas ni hacemos perfiles con efectos sobre ti.</p>
+<h3>Cambios</h3><p>Si cambia el responsable o esta política, lo publicaremos aquí y te avisaremos por email.</p>`;
+  return `<h2>Privacy notice</h2>
+<p class="note">Version ${esc(CFG.privacyVersion)}</p>
+<p>Covoz is an independent data project: no commercial activity, no revenue and no advertising. This notice explains what data we process when you vote in a poll or join the owners’ panel.</p>
+<h3>Who the controller is</h3>
+<p>${c.n}. Email: ${c.e}.${c.a?` Postal address: ${c.a}.`:''}</p>
+<h3>Open polls (voting)</h3>
+<p>To vote we ask for no name, email or other personal data. We store only the option chosen, the side you pick (owner, partner or manager of a venue, or customer) and the date. We do not store your IP address in our database or use tracking cookies. Your browser remembers in its local storage which polls you voted in and your language, so you don’t vote twice; you can clear it in your browser.</p>
+<h3>Owners’ panel (joining)</h3>
+<table class="stack"><thead><tr><th>What</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Data</td><td>Venue details (name, type, country, town, postcode, public link and phone of the venue, size, years open) and yours (name, role, email, mobile if given, how you heard of us) and the boxes you tick.</td></tr>
+<tr><td>Purposes</td><td>Verify that you are an owner, partner or manager; manage your membership; send you surveys; publish open results, always aggregated and anonymous; and, only if you agree, WhatsApp reminders, results emails and a mention of your venue on social media.</td></tr>
+<tr><td>Legal basis</td><td>Your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time by writing to ${c.e}, without affecting what was done before.</td></tr>
+<tr><td>Recipients</td><td>Nobody. Your data is never sold or shared. Only aggregated, anonymous results are published, never names, venues or contact details.</td></tr>
+<tr><td>Processors</td><td>Supabase Inc. (database hosted in the EU, Ireland) and ${esc(CFG.hosting)} (web hosting), under data processing agreements. Any access from outside the EEA relies on standard contractual clauses or the EU-US Data Privacy Framework.</td></tr>
+<tr><td>Retention</td><td>While you are a member. If you don’t take part for 24 months or ask to leave, we delete your data; we keep only the record of your consent for as long as needed to handle possible claims.</td></tr>
+<tr><td>Your rights</td><td>Access, rectification, erasure, objection, restriction and portability, by writing to ${c.e}. We reply within one month. You can also complain to the Spanish Data Protection Agency (aepd.es) or the authority in your country.</td></tr>
+</tbody></table>
+<h3>Automated decisions</h3><p>We make no automated decisions or profiling with effects on you.</p>
+<h3>Changes</h3><p>If the controller or this notice changes, we will publish it here and tell you by email.</p>`;
+}
+function privacyPolls(){
+  const e=CFG.contactEmail?esc(CFG.contactEmail):`<span class="blank">[${esc(T[lang].blank)}]</span>`;
+  if(lang==='es')return `<h2>Política de privacidad</h2>
+<p class="note">Versión ${esc(CFG.privacyVersion)}</p>
+<p>Covoz es un proyecto independiente de datos: sin actividad comercial, sin ingresos y sin publicidad.</p>
+<h3>Responsable y contacto</h3><p>Covoz · ${e}</p>
+<h3>Votar</h3><p>Para votar no pedimos nombre, email ni ningún otro dato personal. Guardamos solo la opción elegida, el lado que indicas (dueño/a o cliente), la fecha y la provincia si decides indicarla. No usamos cookies de seguimiento ni herramientas de analítica. Tu navegador guarda en su almacenamiento local el idioma, tu lado, tu provincia y en qué encuestas has votado, para que no votes dos veces; puedes borrarlo desde tu navegador.</p>
+<h3>Datos técnicos</h3><p>Como en cualquier web, al visitarla tu navegador envía tu dirección IP y datos técnicos (tipo de navegador, hora) a nuestros proveedores: Cloudflare (alojamiento web) y Supabase (base de datos alojada en la UE, Irlanda). Pueden guardarlos durante un tiempo breve en sus registros de seguridad y funcionamiento. No los usamos para identificarte ni los unimos a tu voto. Base legal: interés legítimo en que la web funcione y sea segura (art. 6.1.f RGPD). Si hubiera acceso desde fuera del EEE, se ampara en las cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.</p>
+<h3>Resultados</h3><p>Solo publicamos totales por respuesta y por lado. Nunca se venden ni se ceden datos.</p>
+<h3>Tus derechos</h3><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${e}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<h3>Cambios</h3><p>Si en el futuro pedimos algún dato personal (por ejemplo, un panel con registro), actualizaremos antes esta política.</p>`;
+  return `<h2>Privacy notice</h2>
+<p class="note">Version ${esc(CFG.privacyVersion)}</p>
+<p>Covoz is an independent data project: no commercial activity, no revenue and no advertising.</p>
+<h3>Controller and contact</h3><p>Covoz · ${e}</p>
+<h3>Voting</h3><p>To vote we ask for no name, email or other personal data. We store only the option chosen, the side you pick (owner or customer), the date, and your province if you choose to give it. We use no tracking cookies or analytics tools. Your browser keeps your language, side, province and the polls you voted in in its local storage, so you don’t vote twice; you can clear it in your browser.</p>
+<h3>Technical data</h3><p>As with any website, your browser sends your IP address and technical data (browser type, time) to our providers: Cloudflare (web hosting) and Supabase (database hosted in the EU, Ireland). They may keep it briefly in their security and operations logs. We do not use it to identify you or link it to your vote. Legal basis: legitimate interest in a working, secure website (Art. 6(1)(f) GDPR). Any access from outside the EEA relies on standard contractual clauses or the EU-US Data Privacy Framework.</p>
+<h3>Results</h3><p>We only publish totals per answer and per side. Data is never sold or shared.</p>
+<h3>Your rights</h3><p>You can exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to ${e}. You can also complain to the Spanish Data Protection Agency (aepd.es) or the authority in your country.</p>
+<h3>Changes</h3><p>If we ever ask for any personal data (for example, a panel with sign-up), we will update this notice first.</p>`;
+}
+function layer1(){
+  const b=v=>v?esc(v):`[${esc(T[lang].blank)}]`;
+  return lang==='es'
+   ?`<b>Información básica.</b> Responsable: ${b(CFG.controllerName)}, ${b(CFG.contactEmail)}. Finalidad: gestionar el panel, enviarte encuestas, publicar resultados abiertos agregados y, si lo aceptas, enviarte avisos y resultados. Base legal: tu consentimiento, que puedes retirar cuando quieras. Destinatarios: nadie; tus datos no se venden ni se ceden. Encargados: Supabase (UE) y alojamiento web. Derechos: acceso, rectificación, supresión, oposición y portabilidad; también puedes reclamar ante la AEPD. <a href="#privacidad">Política completa</a>.`
+   :`<b>Basic information.</b> Controller: ${b(CFG.controllerName)}, ${b(CFG.contactEmail)}. Purpose: run the panel, send you surveys, publish open aggregated results and, if you agree, send you reminders and results. Legal basis: your consent, which you can withdraw at any time. Recipients: nobody; your data is never sold or shared. Processors: Supabase (EU) and web hosting. Rights: access, rectification, erasure, objection and portability; you can also complain to the AEPD. <a href="#privacidad">Full notice</a>.`;
+}
+function render(){
+  const t=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n,v=t[k];if(typeof v!=='string')return;if(k==='cB')e.innerHTML=v;else e.textContent=v});
+  $('lang-es').setAttribute('aria-pressed',lang==='es');$('lang-en').setAttribute('aria-pressed',lang==='en');
+  document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));
+  const cs=$('country'),cv=cs.value||'ES';cs.innerHTML=COUNTRIES.map(c=>`<option value="${c[0]}">${esc(lang==='es'?c[1]:c[2])}</option>`).join('');cs.value=cv;
+  $('featured').innerHTML=polls[0]?pollCard(polls[0],true):'';
+  $('pollGrid').innerHTML=polls.slice(1).map(p=>pollCard(p,false)).join('');
+  $('rlist').innerHTML=results();
+  $('privacyText').innerHTML=privacy();
+  $('layer1').innerHTML=layer1();
+  {const rs=$('region');rs.innerHTML=`<option value="">${esc(t.whereAny)}</option>`+PROV.map(x=>`<option>${esc(x)}</option>`).join('')+`<option value="fuera">${esc(t.whereOut)}</option>`;rs.value=region;}
+  $('unete').hidden=!CFG.panel;$('navJoin').hidden=!CFG.panel;
+  $('footCtrl').textContent='© 2026 Covoz'+(CFG.contactEmail?' · '+CFG.contactEmail:'');
+  if($('sendBtn').disabled)$('sendBtn').textContent=t.sending;
+}
+
+async function vote(pid,oid,btn){
+  const t=T[lang],card=btn.closest('.poll'),msg=card.querySelector('.msg');
+  if(mine[pid]){msg.textContent=t.already;return}
+  if(!who){msg.textContent=t.pickWho;$('who').querySelector('button').focus();return}
+  card.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  try{
+    if(LIVE)await api('/rest/v1/votes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({poll_id:pid,option_id:oid,voter_type:who,region:region||null})});
+    mine[pid]={o:oid,w:who};store.set('votes',mine);setCount(pid,oid,who,1);render();
+  }catch(e){card.querySelectorAll('.opt').forEach(b=>b.disabled=false);msg.textContent=t.errVote}
+}
+
+document.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(o&&!o.disabled){vote(o.dataset.p,o.dataset.o,o);return}
+  const w=e.target.closest('#who button');if(w){who=w.dataset.who;store.set('who',who);render();return}
+  });
+$('region').addEventListener('change',e=>{region=e.target.value;store.set('region',region)});
+$('lang-es').addEventListener('click',()=>{lang='es';store.set('lang',lang);render()});
+$('lang-en').addEventListener('click',()=>{lang='en';store.set('lang',lang);render()});
+
+const FIELDS=['venue_name','venue_type','country','city','postcode','venue_link','venue_phone','n_venues','staff','years_open','person_name','role','email','mobile','source'];
+$('joinForm').addEventListener('submit',async e=>{
+  e.preventDefault();const t=T[lang],m=$('formMsg'),d=$('formDone');m.textContent='';d.hidden=true;
+  if($('hp_site').value)return;
+  const req=[...e.target.querySelectorAll('[required]')];
+  const bad=req.filter(x=>x.type==='checkbox'?!x.checked:!x.value.trim());
+  req.forEach(x=>x.setAttribute('aria-invalid',bad.includes(x)));
+  if(bad.length){m.textContent=t.errReq;bad[0].focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())){m.textContent=t.errEmail;$('email').focus();return}
+  if(!/^https:\/\/\S+$/i.test($('venue_link').value.trim())){m.textContent=t.errLink;$('venue_link').focus();return}
+  if($('role').value==='other'){d.textContent=t.doneOther;d.hidden=false;e.target.reset();render();return}
+  const row={};FIELDS.forEach(k=>{const v=$(k).value.trim();row[k]=v||null});
+  ['a','b','c','d','e'].forEach(k=>row['consent_'+k]=$('consent_'+k).checked);
+  row.lang=lang;row.privacy_version=CFG.privacyVersion;
+  const btn=$('sendBtn');btn.disabled=true;btn.textContent=t.sending;
+  try{
+    if(LIVE)await api('/rest/v1/members',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)});
+    d.textContent=LIVE?t.doneOk:t.doneDemo;d.hidden=false;e.target.reset();
+  }catch(err){m.textContent=t.errSend}
+  finally{btn.disabled=false;btn.textContent=t.send;render()}
+});
+
+render();load();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#joinForm input,#joinForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

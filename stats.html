@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Covoz · Estadísticas</title>
+<meta name="claude:search" content="Private statistics page for the Covoz poll site. After signing in, the site's owners see votes per poll split into owners and customers side by side, a bar chart of votes per day, and can download all anonymous votes as a CSV spreadsheet. Indigo and coral design with a two speech-bubble logo, like a small admin dashboard.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6fb,#101216);--card:light-dark(#fff,#1a1d24);--ink:light-dark(#141428,#f2f3f6);--mute:light-dark(#5a5f6e,#a9afbb);--line:light-dark(#e2e3ee,#2c313b);--bar:light-dark(#e8e9f3,#262b36);--ind:light-dark(#4535f0,#6a5cff);--coral:#ff6a4d;--red:light-dark(#c63c1f,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:#4535f0;color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px}
+header .who{margin-inline-start:auto;font-size:14px;opacity:.9;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button,input{font:inherit}
+.btn{background:var(--coral);color:#1b1446;border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:800;cursor:pointer}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:28px 0 6px}
+h2{font-size:20px;margin:0 0 12px}
+.note{color:var(--mute);font-size:14px;margin:0}
+.banner{background:var(--red);color:#fff;text-align:center;font-weight:600;font-size:14px;padding:8px 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;margin:22px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:36px;line-height:1.05;font-weight:850;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.ow b{color:var(--ind)}.kpi.cu b{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px);margin-bottom:20px}
+.days{display:flex;align-items:flex-end;gap:4px;height:170px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
+.day{flex:1 0 18px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.day i{display:block;width:100%}
+.day i.ow{background:var(--ind)}.day i.cu{background:var(--coral)}
+.day i:first-child{border-radius:4px 4px 0 0}
+.dlab{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+.legend{display:flex;gap:16px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.k{width:12px;height:12px;border-radius:3px;display:inline-block}.k.ow{background:var(--ind)}.k.cu{background:var(--coral)}
+.polls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:20px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.side h3{font-size:15px;margin:0;display:flex;gap:6px;align-items:center}
+.side .n{color:var(--mute);font-size:13px;margin:0 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:14px;margin-bottom:8px}
+.row .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:end}
+.row .t{grid-column:1/-1;background:var(--bar);height:12px;border-radius:3px;overflow:hidden}
+.row .t i{display:block;height:100%}
+.ow .t i{background:var(--ind)}.cu .t i{background:var(--coral)}
+.gap{margin-top:10px;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.login{max-width:420px;margin:60px auto}
+.login label{display:block;font-weight:650;margin:14px 0 4px}
+.login input{width:100%;font-size:16px;padding:11px 12px;min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.msg{color:var(--red);font-weight:650;min-height:1.4em}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+[hidden]{display:none!important}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.phead select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.provs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;margin-top:10px}.provs div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0;font-size:14px}.provs b{font-weight:600}
+.lang{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden;margin-inline-start:auto}.lang button{border:0;background:none;color:#fff;font:700 14px/1 inherit;padding:9px 13px;min-height:40px;cursor:pointer}.lang button[aria-pressed=true]{background:#fff;color:var(--ind)}
+header .wrap{gap:12px}.who{margin-inline-start:auto}.who+.lang{margin-inline-start:0}
+@media(max-width:560px){#whoMail{display:none}}
+</style>
+</head>
+<body>
+<div class="banner" id="demo" hidden data-i18n="demo"></div>
+<header><div class="wrap">
+  <span class="logo"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#fff" fill-opacity=".14"/><path d="M11 13h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2l-5 2 1.6-2.6A3 3 0 0 1 8 22v-6a3 3 0 0 1 3-3z" fill="#ff6a4d"/><path d="M21 7h2a3 3 0 0 1 3 3v12a3 3 0 0 1-1.6 2.4L26 27l-5-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#fff"/></svg>covoz · <span data-i18n="brand"></span></span>
+  <span class="who" id="who" hidden><span id="whoMail"></span><button class="ghost" id="logout" type="button" data-i18n="logout"></button></span>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="lang-es" aria-pressed="true">ES</button><button type="button" id="lang-en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<main class="wrap">
+  <form class="login card" id="loginForm" hidden>
+    <h2 data-i18n="loginH"></h2>
+    <p class="note" data-i18n="loginP"></p>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw" data-i18n="pw"></label><input id="pw" type="password" autocomplete="current-password" required>
+    <p class="msg" id="loginMsg" role="status"></p>
+    <button class="btn" type="submit" id="loginBtn" data-i18n="enter"></button>
+  </form>
+
+  <section id="dash" hidden>
+    <div class="tools">
+      <div><h1 id="title" data-i18n="brandH"></h1><p class="note" id="updated"></p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="ghost" id="refresh" type="button" style="color:var(--ind)" data-i18n="refresh"></button>
+        <button class="btn" id="csv" type="button" data-i18n="csv"></button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <div class="tools"><h2 data-i18n="perDay"></h2><div class="legend"><span><i class="k ow"></i><span data-i18n="owners"></span></span><span><i class="k cu"></i><span data-i18n="customers"></span></span></div></div>
+      <div class="days" id="days"></div>
+      <div class="dlab"><span id="d0"></span><span id="d1"></span></div>
+    </div>
+    <div class="card"><div class="phead"><h2 data-i18n="byProv"></h2><label class="note"><span data-i18n="filter"></span> <select id="prov"></select></label></div><p class="note" data-i18n="provNote"></p><div class="provs" id="provs"></div></div>
+    <div class="polls" id="polls"></div>
+    <p class="note" style="margin:10px 0 40px" data-i18n="foot"></p>
+  </section>
+</main>
+
+<script>
+{
+/* ===== SETTINGS: same values as index.html ===== */
+const CFG={supabaseUrl:'https://uwmhiutbgvurpcgqwtwy.supabase.co',supabaseKey:''};
+/* =============================================== */
+const LIVE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCDEFGH',SIDES=['owner','customer'];
+const fmt=n=>Number(n).toLocaleString(lang==='en'?'en-GB':'es-ES');
+const dkey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+let session=null,polls=[],allVotes=[],votes=[];
+const T={es:{demo:'Vista previa con datos de ejemplo. En la web real hace falta iniciar sesión.',brand:'estadísticas',brandH:'Estadísticas',logout:'Salir',loginH:'Acceso privado',loginP:'Solo para las cuentas de Covoz. No hay registro abierto.',pw:'Contraseña',enter:'Entrar',refresh:'Actualizar',csv:'Descargar CSV',perDay:'Votos por día (últimos 30 días)',owners:'Dueños',customers:'Clientes',byProv:'Por provincia',filter:'Filtrar todo:',all:'Todas',provNote:'Solo visible aquí. Con pocos votos en una provincia no lo publiques: se podría adivinar quién respondió.',foot:'Datos anónimos: solo opción, lado, fecha y provincia si se indicó. Esta página no muestra ni guarda nada sobre quién votó.',
+ kOw:'votos de dueños',kCu:'votos de clientes',k7:'votos en los últimos 7 días',kT:'votos hoy',votes:'votos',dayTip:(k,o,c)=>`${k}: ${o} dueños, ${c} clientes`,noVotes:'Aún no hay votos.',gap:(o,x,y)=>`Mayor diferencia: <b>${o}</b>, ${x}% de dueños frente a ${y}% de clientes.`,
+ updated:'Actualizado',inTotal:'en total',inP:'en',out:'Fuera de España',none:'Sin indicar',loadErr:'No se han podido cargar los datos. Vuelve a iniciar sesión.',badLogin:'Email o contraseña incorrectos.',
+ csvH:['fecha','pregunta','respuesta','lado','provincia'],ow1:'dueño',cu1:'cliente',file:'covoz-votos-',loc:'es-ES'},
+en:{demo:'Preview with sample data. The real site needs you to sign in.',brand:'statistics',brandH:'Statistics',logout:'Sign out',loginH:'Private access',loginP:'Only for Covoz accounts. There is no open sign-up.',pw:'Password',enter:'Sign in',refresh:'Refresh',csv:'Download CSV',perDay:'Votes per day (last 30 days)',owners:'Owners',customers:'Customers',byProv:'By province',filter:'Filter everything:',all:'All',provNote:'Only visible here. Don\'t publish a province with few votes: people could guess who answered.',foot:'Anonymous data: only the option, side, date and province if given. This page shows and keeps nothing about who voted.',
+ kOw:'owner votes',kCu:'customer votes',k7:'votes in the last 7 days',kT:'votes today',votes:'votes',dayTip:(k,o,c)=>`${k}: ${o} owners, ${c} customers`,noVotes:'No votes yet.',gap:(o,x,y)=>`Biggest gap: <b>${o}</b>, ${x}% of owners against ${y}% of customers.`,
+ updated:'Updated',inTotal:'in total',inP:'in',out:'Outside Spain',none:'Not given',loadErr:'The data could not be loaded. Please sign in again.',badLogin:'Wrong email or password.',
+ csvH:['date','question','answer','side','province'],ow1:'owner',cu1:'customer',file:'covoz-votes-',loc:'en-GB'}};
+let lang=(()=>{try{return localStorage.getItem('cv_lang')||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en')}catch{return 'es'}})();
+const tt=()=>T[lang];
+const Q=p=>lang==='en'&&p.q_en?p.q_en:p.q_es, O=o=>lang==='en'&&o.en?o.en:o.es;
+function applyLang(){const t=tt();document.documentElement.lang=lang;document.title='Covoz · '+t.brandH;document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t[e.dataset.i18n]);
+ $('lang-es').setAttribute('aria-pressed',lang==='es');$('lang-en').setAttribute('aria-pressed',lang==='en');if(polls.length&&!$('dash').hidden)render()}
+const PNAME=r=>r==='fuera'?tt().out:r||tt().none;
+
+/* sample data for the preview */
+const SAMPLE_POLLS=[
+ {id:'precios-2026',q_es:'¿Han subido los precios de la carta este año?',q_en:'Have menu prices gone up this year?',options:[{id:'mas5',es:'Sí, mucho (más de un 5 %)',en:'Yes, a lot (more than 5%)'},{id:'menos5',es:'Sí, un poco (hasta un 5 %)',en:'Yes, a little (up to 5%)'},{id:'no',es:'No',en:'No'},{id:'nose',es:'No lo sé',en:'Not sure'}]},
+ {id:'volver',q_es:'¿Qué hace que un cliente vuelva a un bar?',q_en:'What makes a customer come back to a bar?',options:[{id:'trato',es:'El trato',en:'How they treat you'},{id:'calidad',es:'La calidad de comida y bebida',en:'Quality of food and drink'},{id:'precio',es:'El precio',en:'The price'},{id:'ambiente',es:'El ambiente y el sitio',en:'The atmosphere and place'}]},
+ {id:'reservas',q_es:'¿Cuál es la mejor forma de reservar mesa?',q_en:'What is the best way to book a table?',options:[{id:'telefono',es:'Por teléfono',en:'By phone'},{id:'app',es:'App o web',en:'App or website'},{id:'mensaje',es:'WhatsApp o Instagram',en:'WhatsApp or Instagram'},{id:'sin',es:'Mejor sin reserva',en:'Better without booking'}]},
+ {id:'propina',q_es:'¿Cómo debería ser la propina?',q_en:'How should tipping work?',options:[{id:'voluntaria',es:'Voluntaria, como ahora',en:'Voluntary, as now'},{id:'datafono',es:'Con opción en el datáfono',en:'As an option on the card machine'},{id:'incluida',es:'Incluida en la cuenta',en:'Included in the bill'},{id:'nada',es:'No debería haber propina',en:'There should be no tip'}]}];
+function sampleVotes(){let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const out=[];const now=Date.now();
+ const w={'precios-2026':[[3,5,2,.3],[5,4,1,2]],volver:[[6,4,1,2],[4,5,3,2]],reservas:[[5,3,2,1],[3,4,3,4]],propina:[[5,4,1,.3],[6,2,.5,2]]};
+ for(let d=29;d>=0;d--){const k=Math.round((d<10?14:6)*(0.6+rnd()));for(let i=0;i<k;i++){const p=SAMPLE_POLLS[Math.floor(rnd()*4)];const s=rnd()<.42?0:1;const rr=rnd();const reg=rr<.35?null:rr<.6?'Madrid':rr<.75?'Barcelona':rr<.85?'Sevilla':rr<.93?'Valencia':'fuera';const ws=w[p.id][s];const tot=ws.reduce((a,b)=>a+b);let r=rnd()*tot,j=0;while(r>ws[j]){r-=ws[j];j++}
+  out.push({poll_id:p.id,option_id:p.options[j].id,voter_type:SIDES[s],region:reg,created_at:new Date(now-d*864e5-rnd()*8e7).toISOString()})}}return out}
+
+async function api(path,opts={}){
+  const h={apikey:CFG.supabaseKey,'Content-Type':'application/json',...(opts.headers||{})};
+  if(session)h.Authorization='Bearer '+session.access_token;
+  const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+path,{...opts,headers:h});
+  if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));
+  return r.status===204?null:r.json();
+}
+function saveSession(s){session=s;try{s?sessionStorage.setItem('cv_admin',JSON.stringify(s)):sessionStorage.removeItem('cv_admin')}catch{}}
+async function restore(){try{const s=JSON.parse(sessionStorage.getItem('cv_admin')||'null');if(!s)return;
+  if(s.expires_at&&s.expires_at*1000<Date.now()+60000){session=null;const n=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:s.refresh_token})});saveSession(n)}else session=s}catch{saveSession(null)}}
+
+async function loadData(){
+  if(!LIVE){polls=SAMPLE_POLLS;allVotes=sampleVotes();return}
+  polls=await api('/rest/v1/polls?select=id,sort,q_es,q_en,options&order=sort.asc');
+  allVotes=[];for(let from=0;;from+=1000){const part=await api('/rest/v1/votes?select=poll_id,option_id,voter_type,created_at,region&order=id.asc',{headers:{Range:`${from}-${from+999}`}});allVotes.push(...part);if(part.length<1000)break}
+}
+
+function render(){
+  const ps=$('prov'),cur=ps.value;const counts={};allVotes.forEach(v=>{const k=v.region||'';(counts[k]=counts[k]||{o:0,c:0})[v.voter_type==='owner'?'o':'c']++});
+  const keys=Object.keys(counts).sort((a,b)=>(counts[b].o+counts[b].c)-(counts[a].o+counts[a].c));
+  ps.innerHTML=`<option value="">${esc(tt().all)}</option>`+keys.map(k=>`<option value="${esc(k||'-')}">${esc(PNAME(k))}</option>`).join('');ps.value=[...ps.options].some(o=>o.value===cur)?cur:'';
+  $('provs').innerHTML=keys.length?keys.map(k=>`<div><span>${esc(PNAME(k))}</span><span><b style="color:var(--ind)">${fmt(counts[k].o)}</b> ${tt().owners.toLowerCase()} · <b style="color:var(--coral)">${fmt(counts[k].c)}</b> ${tt().customers.toLowerCase()}</span></div>`).join(''):`<p class="note">${tt().noVotes}</p>`;
+  const sel=ps.value;votes=sel===''?allVotes:allVotes.filter(v=>sel==='-'?!v.region:v.region===sel);
+  const by={owner:0,customer:0};votes.forEach(v=>by[v.voter_type]=(by[v.voter_type]||0)+1);
+  const today=dkey(Date.now()),week=Date.now()-7*864e5;
+  const t=votes.filter(v=>dkey(v.created_at)===today).length,w=votes.filter(v=>new Date(v.created_at)>week).length;
+  const tx=tt();$('kpis').innerHTML=[['ow',by.owner,tx.kOw],['cu',by.customer,tx.kCu],['',w,tx.k7],['',t,tx.kT]].map(([c,n,l])=>`<div class="kpi ${c}"><b>${fmt(n)}</b><span>${l}</span></div>`).join('');
+  const days=[];for(let d=29;d>=0;d--){const k=dkey(Date.now()-d*864e5);days.push({k,o:0,c:0})}
+  const idx=Object.fromEntries(days.map((d,i)=>[d.k,i]));
+  votes.forEach(v=>{const i=idx[dkey(v.created_at)];if(i!=null)v.voter_type==='owner'?days[i].o++:days[i].c++});
+  const mx=Math.max(1,...days.map(d=>d.o+d.c));
+  $('days').innerHTML=days.map(d=>`<div class="day" title="${tx.dayTip(d.k,d.o,d.c)}"><i class="cu" style="height:${d.c*100/mx}%"></i><i class="ow" style="height:${d.o*100/mx}%"></i></div>`).join('');
+  const f=k=>new Date(k+'T12:00').toLocaleDateString(tx.loc,{day:'numeric',month:'short'});
+  $('d0').textContent=f(days[0].k);$('d1').textContent=f(days[29].k);
+  $('polls').innerHTML=polls.map(p=>{
+    const side=(s,cls,name)=>{const vs=votes.filter(v=>v.poll_id===p.id&&v.voter_type===s);const n=vs.length;
+      const rows=p.options.map((o,i)=>{const c=vs.filter(v=>v.option_id===o.id).length,pc=n?Math.round(c*100/n):0;
+        return `<div class="row"><span>${L[i]} · ${esc(O(o))}</span><span class="v">${pc}% <span class="note">(${fmt(c)})</span></span><span class="t"><i style="width:${pc}%"></i></span></div>`}).join('');
+      return {html:`<div class="side ${cls}"><h3><i class="k ${cls}"></i>${name}</h3><p class="n">${fmt(n)} ${tx.votes}</p>${rows}</div>`,n,vs}};
+    const a=side('owner','ow',tx.owners),b=side('customer','cu',tx.customers);
+    let gap='';if(a.n&&b.n){let best=null;p.options.forEach((o,i)=>{const x=a.vs.filter(v=>v.option_id===o.id).length*100/a.n,y=b.vs.filter(v=>v.option_id===o.id).length*100/b.n;if(!best||Math.abs(x-y)>best.d)best={d:Math.abs(x-y),i,o,x,y}});
+      gap=`<p class="gap">${tx.gap(L[best.i]+' · '+esc(O(best.o)),Math.round(best.x),Math.round(best.y))}</p>`}
+    return `<div class="card"><h2>${esc(Q(p))}</h2><div class="sides">${a.html}${b.html}</div>${gap}</div>`}).join('');
+  $('updated').textContent=tx.updated+': '+new Date().toLocaleString(tx.loc,{dateStyle:'medium',timeStyle:'short'})+' · '+fmt(votes.length)+' '+tx.votes+' '+(ps.value?'· '+PNAME(ps.value==='-'?'':ps.value):tx.inTotal);
+}
+
+function show(view){$('loginForm').hidden=view!=='login';$('dash').hidden=view!=='dash';$('who').hidden=!(LIVE&&view==='dash');if(session)$('whoMail').textContent=session.user?.email||''}
+async function openDash(){try{await loadData();render();show('dash')}catch(e){console.warn(e);saveSession(null);show('login');$('loginMsg').textContent=tt().loadErr}}
+
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('loginMsg'),b=$('loginBtn');m.textContent='';b.disabled=true;
+  try{const s=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})});saveSession(s);$('pw').value='';await openDash()}
+  catch(err){m.textContent=tt().badLogin}finally{b.disabled=false}});
+$('logout').addEventListener('click',async()=>{try{await api('/auth/v1/logout',{method:'POST'})}catch{}saveSession(null);allVotes=votes=[];show('login')});
+$('prov').addEventListener('change',render);
+for(const l of ['es','en'])$('lang-'+l).addEventListener('click',()=>{lang=l;try{localStorage.setItem('cv_lang',l)}catch{}applyLang()});
+applyLang();
+$('refresh').addEventListener("click",openDash);
+$('csv').addEventListener('click',()=>{
+  const q=Object.fromEntries(polls.map(p=>[p.id,p]));
+  const cell=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const tx=tt();const lines=[tx.csvH.map(cell).join(',')].concat(votes.map(v=>{const p=q[v.poll_id];const o=p?.options.find(x=>x.id===v.option_id);
+    return [v.created_at.slice(0,10),p?Q(p):v.poll_id,o?O(o):v.option_id,v.voter_type==='owner'?tx.ow1:tx.cu1,PNAME(v.region)].map(cell).join(',')}));
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=tx.file+dkey(Date.now())+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+
+(async()=>{if(!LIVE){$('demo').hidden=false;await openDash();return}await restore();if(session)await openDash();else show('login')})();
+}
+</script>
+</body>
+</html>

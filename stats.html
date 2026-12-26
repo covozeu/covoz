@@ -175,11 +175,11 @@ function render(){
   $('d0').textContent=f(days[0].k);$('d1').textContent=f(days[29].k);
   $('polls').innerHTML=polls.map(p=>{
     const side=(s,cls,name)=>{const vs=votes.filter(v=>v.poll_id===p.id&&v.voter_type===s);const n=vs.length;
-      const rows=p.options.map((o,i)=>{const c=vs.filter(v=>v.option_id===o.id).length,pc=n?Math.round(c*100/n):0;
+      const rows=p.options.filter(o=>!o.side||o.side===s).map((o,i)=>{const c=vs.filter(v=>v.option_id===o.id).length,pc=n?Math.round(c*100/n):0;
         return `<div class="row"><span>${L[i]} · ${esc(O(o))}</span><span class="v">${pc}% <span class="note">(${fmt(c)})</span></span><span class="t"><i style="width:${pc}%"></i></span></div>`}).join('');
       return {html:`<div class="side ${cls}"><h3><i class="k ${cls}"></i>${name}</h3><p class="n">${fmt(n)} ${tx.votes}</p>${rows}</div>`,n,vs}};
     const a=side('owner','ow',tx.owners),b=side('customer','cu',tx.customers);
-    let gap='';if(a.n&&b.n){let best=null;p.options.forEach((o,i)=>{const x=a.vs.filter(v=>v.option_id===o.id).length*100/a.n,y=b.vs.filter(v=>v.option_id===o.id).length*100/b.n;if(!best||Math.abs(x-y)>best.d)best={d:Math.abs(x-y),i,o,x,y}});
+    let gap='';const both=p.options.filter(o=>!o.side);if(a.n&&b.n&&both.length){let best=null;both.forEach((o,i)=>{const x=a.vs.filter(v=>v.option_id===o.id).length*100/a.n,y=b.vs.filter(v=>v.option_id===o.id).length*100/b.n;if(!best||Math.abs(x-y)>best.d)best={d:Math.abs(x-y),i,o,x,y}});
       gap=`<p class="gap">${tx.gap(L[best.i]+' · '+esc(O(best.o)),Math.round(best.x),Math.round(best.y))}</p>`}
     return `<div class="card"><h2>${esc(Q(p))}</h2><div class="sides">${a.html}${b.html}</div>${gap}</div>`}).join('');
   $('updated').textContent=tx.updated+': '+new Date().toLocaleString(tx.loc,{dateStyle:'medium',timeStyle:'short'})+' · '+fmt(votes.length)+' '+tx.votes+' '+(ps.value?'· '+PNAME(ps.value==='-'?'':ps.value):tx.inTotal);

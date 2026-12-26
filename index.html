@@ -491,14 +491,17 @@ async function load(){
   render();
 }
 /* One side at a time: the two sides are never added together */
-function tally(p,side){const c=counts[p.id]||{};let tot=0;const v=p.options.map(o=>{const n=(c[o.id]||{})[side]||0;tot+=n;return n});return{v,tot,pct:i=>tot?Math.round(v[i]*100/tot):0}}
+/* An option can carry side 'owner' or 'customer' to show to that side only; no side = both */
+function optsFor(p,side){return side?p.options.filter(o=>!o.side||o.side===side):p.options}
+function tally(p,side){const c=counts[p.id]||{};let tot=0;const v=optsFor(p,side).map(o=>{const n=(c[o.id]||{})[side]||0;tot+=n;return n});return{v,tot,pct:i=>tot?Math.round(v[i]*100/tot):0}}
 
 function pollCard(p,featured){
   const t=T[lang],q=pq(p),my=mine[p.id],done=!!my;
+  const sd=done?my.w:who,list=optsFor(p,sd),ix=(s2,o)=>optsFor(p,s2).indexOf(o);
   const ow=tally(p,'owner'),cu=tally(p,'customer');
-  const mini=(cls,name,tl,i)=>`<span class="mini ${cls}"><span>${esc(name)}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span><span class="v">${tl.tot?tl.pct(i)+'%':'–'}</span></span>`;
-  const opts=p.options.map((o,i)=>`<button type="button" class="opt${done&&my.o===o.id?' mine':''}" data-p="${esc(p.id)}" data-o="${esc(o.id)}"${done?' disabled':''}>
-      <span class="row"><span class="ltr" aria-hidden="true">${L[i]}</span><span>${esc(po(o))}</span></span>${done?`<span class="minis">${mini('ow',t.sideOwners,ow,i)}${mini('cu',t.sideCustomers,cu,i)}</span>`:''}</button>`).join('');
+  const mini=(cls,name,tl,i)=>i<0?'':`<span class="mini ${cls}"><span>${esc(name)}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span><span class="v">${tl.tot?tl.pct(i)+'%':'–'}</span></span>`;
+  const opts=list.map((o,i)=>`<button type="button" class="opt${done&&my.o===o.id?' mine':''}" data-p="${esc(p.id)}" data-o="${esc(o.id)}"${done?' disabled':''}>
+      <span class="row"><span class="ltr" aria-hidden="true">${L[i]}</span><span>${esc(po(o))}</span></span>${done?`<span class="minis">${mini('ow',t.sideOwners,ow,ix('owner',o))}${mini('cu',t.sideCustomers,cu,ix('customer',o))}</span>`:''}</button>`).join('');
   return `<div class="poll" id="poll-${esc(p.id)}">${featured?`<span class="tag">${esc(t.tag)}</span>`:''}
     <h3>${esc(q)}</h3><div class="opts">${opts}</div>
     <p class="msg" role="status">${done?esc(t.voted):''}</p>
@@ -507,7 +510,7 @@ function pollCard(p,featured){
 function results(){
   const t=T[lang];
   const side=(p,key,cls,name)=>{const tl=tally(p,key);
-    const rows=p.options.map((o,i)=>`<div class="rrow"><span><span class="ltr" aria-hidden="true">${L[i]}</span>${esc(po(o))}</span><span class="v">${tl.pct(i)}%</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('');
+    const rows=optsFor(p,key).map((o,i)=>`<div class="rrow"><span><span class="ltr" aria-hidden="true">${L[i]}</span>${esc(po(o))}</span><span class="v">${tl.pct(i)}%</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('');
     return `<div class="side ${cls}"><h4><i class="k ${cls}"></i>${esc(name)}</h4><p class="n">${esc(t.nOf(tl.tot))}</p>${tl.tot?rows:`<p class="empty">${esc(t.noVotes)}</p>`}</div>`};
   return polls.map(p=>`<div class="rbox"><h3>${esc(pq(p))}</h3><div class="sides">${side(p,'owner','ow',t.sideOwners)}${side(p,'customer','cu',t.sideCustomers)}</div></div>`).join('');
 }

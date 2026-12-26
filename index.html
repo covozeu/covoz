@@ -622,10 +622,11 @@ function render(){
   if($('sendBtn').disabled)$('sendBtn').textContent=t.sending;
 }
 
+/* Side panel: the 3 polls after the main one (by sort). Other active polls stay open through their own links (#id). */
 /* Side panel. A poll can later carry audience 'owner' or 'customer' to show on one side only; default is both. */
 function sidePanel(){
   const t=T[lang];
-  const grp=(side,cls,name)=>{const list=polls.slice(1).filter(p=>!p.audience||p.audience==='both'||p.audience===side);
+  const grp=(side,cls,name)=>{const list=polls.slice(1,4).filter(p=>!p.audience||p.audience==='both'||p.audience===side);
     const items=list.map(p=>{const my=mine[p.id],done=my&&my.w===side;
       return `<li><button type="button" class="${done?'done':''}" data-side="${side}" data-goto="${esc(p.id)}"><span class="dot" aria-hidden="true"></span><span>${esc(pq(p))}</span>${done?`<span class="chk">✓ ${esc(t.sideDone)}</span>`:''}</button></li>`}).join('');
     return `<div class="sgrp ${cls}${who===side?' cur':''}"><h3 data-cur="${esc(t.sideCur)}">${esc(name)}</h3><ul>${items}</ul></div>`};

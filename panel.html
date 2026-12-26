@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Covoz workspace</title>
+<meta name="claude:search" content="Private workspace for running the Covoz poll site, behind a sign-in screen. It shows vote statistics split into owners and customers, a poll editor, a day-by-day plan of social posts, and a list of bars and contacts with follow-up dates. Indigo sidebar, coral buttons and a two speech-bubble logo, like a small CRM or admin dashboard.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111019);--soft:light-dark(#f1f0fd,#1c1a2b);--ink:light-dark(#17142e,#f3f2fb);--mute:light-dark(#5b5874,#aeabc6);--line:light-dark(#dddbef,#322f48);--ind:light-dark(#4535f0,#9187ff);--fill:light-dark(#4535f0,#6a5cff);--coral:#ff6a4d;--red:light-dark(#b8341a,#ff9a82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#demo:not([hidden])~#app aside{height:calc(100vh - 37px)}
+.demo{background:var(--coral);color:#1b1446;font-weight:650;font-size:14px;padding:8px 16px;text-align:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:#fff}
+.btn,.ghost{border-radius:10px;padding:9px 16px;min-height:44px;font-weight:750}
+.btn{background:var(--coral);color:#1b1446;border:0}
+.ghost{background:none;border:2px solid var(--line)}
+.ghost:hover{border-color:var(--ind)}
+.link{background:none;border:0;padding:4px 0;min-height:44px;font-weight:700;color:var(--ind);text-align:start}
+.danger{color:var(--red)}
+.note{color:var(--mute);font-size:14px;margin:0}
+.lang{display:inline-flex;border:2px solid #ffffff80;border-radius:10px;overflow:hidden;color:#fff}
+.lang button{border:0;background:none;min-height:40px;min-width:46px;font-weight:700;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:#4535f0}
+
+/* sign-in */
+#login{min-height:100vh;background:#4535f0;display:grid;place-items:center;padding:24px 16px}
+#login>div{width:min(100%,400px)}
+#login .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+#login form{background:var(--bg);border-radius:18px;padding:26px}
+#login h1{font-size:30px;line-height:1.1;margin:0 0 6px}
+#login .btn{width:100%;margin-top:18px}
+.msg{color:var(--red);font-weight:650;margin:10px 0 0}
+label{display:block;font-weight:650;font-size:14px;margin-top:14px}
+input,select,textarea{width:100%;font-weight:400;font-size:16px;padding:9px 11px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);margin-top:4px}
+textarea{resize:vertical;line-height:1.45}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--fill);flex:none}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+
+/* shell */
+#app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{background:#4535f0;color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+aside .logo{padding-inline:10px}
+nav{display:grid;gap:4px}
+nav a{color:#fff;text-decoration:none;font-weight:650;padding:10px 12px;min-height:44px;border-radius:10px;display:flex;justify-content:space-between;gap:8px}
+nav a:hover{background:#ffffff1f}
+nav a[aria-current]{background:#fff;color:#4535f0}
+nav b{background:var(--coral);color:#1b1446;border-radius:9px;padding:0 7px;font-size:13px;line-height:22px;height:22px}
+.me{margin-top:auto;padding-inline:10px;display:grid;gap:10px;justify-items:start;font-size:14px;overflow-wrap:anywhere}
+.me .ghost{border-color:#ffffff80}
+main{padding:30px clamp(16px,3.4vw,44px) 60px;max-width:1240px;width:100%}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:34px;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.25;margin:0 0 10px}
+h3{font-size:16px;margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border-radius:16px;margin-bottom:28px}
+.figs div{padding:18px 20px}
+.figs b{display:block;font-size:38px;line-height:1.05;font-weight:850;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px 40px}
+section.blk{margin-bottom:32px}
+ul.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:8px 16px;align-items:flex-start}
+.rows .grow{flex:1}
+.when{flex:none;width:62px;font-weight:750;font-variant-numeric:tabular-nums}
+.body{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:7px;padding:1px 8px;background:var(--soft);color:var(--ind)}
+.tag.hot{background:var(--coral);color:#1b1446}
+.tag.off{color:var(--mute)}
+.meta{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}
+
+.days{display:flex;align-items:flex-end;gap:3px;height:180px}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.days i{display:block}.o{background:var(--fill)}.c{background:var(--coral)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.key{display:flex;gap:16px;font-size:14px;font-weight:700}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px}
+.pollres{border-top:1px solid var(--line);padding:22px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;margin-top:9px}
+.bar b{font-variant-numeric:tabular-nums}
+.bar u{grid-column:1/-1;height:10px;background:var(--soft);border-radius:3px;overflow:hidden}.bar u i{display:block;height:100%}
+.provs{columns:3 220px;column-gap:32px}.provs p{margin:0;padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:14px;break-inside:avoid}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters label{margin:0;flex:1 1 150px;max-width:260px}
+.day{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 20px;margin-bottom:24px}
+.day h2{padding-top:11px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:14px;color:var(--mute);font-weight:650;padding:8px 12px 8px 0;border-bottom:2px solid var(--line)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:nth-child(2){overflow-wrap:anywhere}td .tag,td .link{white-space:nowrap}
+.warn{background:var(--soft);border-radius:14px;padding:14px 18px;margin-bottom:20px;font-size:15px}
+.warn summary{font-weight:700;cursor:pointer;min-height:28px}
+.empty{background:var(--soft);border-radius:16px;padding:32px 24px;text-align:center}
+
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(100% - 24px,680px);max-height:calc(100dvh - 24px);padding:24px;overflow-y:auto}
+dialog::backdrop{background:#17142eb0}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:750;padding:0}
+.opt{background:var(--soft);border-radius:12px;padding:12px;margin-top:10px}
+.opt label{margin-top:6px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.foot .sp{flex:1}
+#toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;font-weight:650;z-index:9}
+
+@media(max-width:860px){
+ #app{display:block}
+ aside,#demo:not([hidden])~#app aside{position:static;height:auto;padding:12px 16px 8px;gap:8px;display:grid;grid-template-columns:1fr auto}
+ aside .logo{padding:0}.me{margin:0;padding:0;display:flex;align-items:center}.me #mail{display:none}
+ nav{grid-column:1/-1;order:3;display:flex;overflow-x:auto;gap:2px;margin-inline:-6px}nav a{flex:none;white-space:nowrap;padding-inline:11px}
+ .me .ghost{min-height:44px;padding:6px 12px}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}td{display:block;border:0;padding:2px 0}td:empty{display:none}
+}
+@media(max-width:600px){
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{padding:14px 16px}.figs b{font-size:32px}
+ .two,.f2,.day{grid-template-columns:minmax(0,1fr)}
+ .rows li.wrap{flex-wrap:wrap}h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden data-t="demo"></div>
+
+<div id="login" hidden><div>
+  <div class="top"><span class="logo" data-logo>covoz</span><span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></span></div>
+  <form id="loginForm">
+    <h1 data-t="loginH"></h1><p class="note" data-t="loginP"></p>
+    <div id="creds">
+      <label for="em" data-t="email"></label><input id="em" type="email" autocomplete="username">
+      <label for="pw" data-t="pw"></label><input id="pw" type="password" autocomplete="current-password">
+    </div>
+    <p class="msg" id="loginMsg" role="status"></p>
+    <button class="btn" id="enter" data-t="enter"></button>
+  </form>
+</div></div>
+
+<div id="app" hidden>
+  <aside>
+    <span class="logo" data-logo>covoz</span>
+    <nav id="nav" aria-label="Covoz"></nav>
+    <div class="me"><span id="mail"></span><span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></span><button class="ghost" type="button" id="logout" data-t="logout"></button></div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="dlg" aria-labelledby="dlgH"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+/* ===== SETTINGS: same public values as index.html. Never put a secret key here. ===== */
+const CFG={supabaseUrl:'https://uwmhiutbgvurpcgqwtwy.supabase.co',supabaseKey:'sb_publishable_E6FIjA2OTzjOHVyVYrGE0A_QJrNeBjB'};
+/* Sample data is only added to the preview copy; the real page has none. */
+const DEMO=null;
+/* ==================================================================================== */
+const LIVE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,s=localStorage){try{return s.getItem(k)}catch{return null}},set(k,v,s=localStorage){try{v==null?s.removeItem(k):s.setItem(k,v)}catch{}}};
+
+const T={es:{
+ demo:'Vista previa con votos y contactos inventados. Nada de lo que cambies aquí se guarda.',
+ loginH:'Tu espacio de trabajo',loginP:'Solo para las cuentas de Covoz.',email:'Email',pw:'Contraseña',enter:'Entrar',enterDemo:'Abrir la vista previa',logout:'Salir',
+ badLogin:'Email o contraseña incorrectos.',noAdmin:'Esta cuenta no tiene acceso al espacio de trabajo.',netErr:'No se ha podido conectar. Inténtalo de nuevo.',ended:'La sesión ha caducado. Vuelve a entrar.',setup:'Falta preparar la base de datos: hay que ejecutar panel-setup.sql en Supabase.',
+ nav:{today:'Hoy',stats:'Estadísticas',polls:'Encuestas',posts:'Publicaciones',contacts:'Bares y contactos'},
+ refresh:'Actualizar',owners:'Dueños',customers:'Clientes',votes:'votos',
+ kO:'votos de dueños',kC:'votos de clientes',k7:'votos en 7 días',kT:'votos hoy',
+ next:'Próximas publicaciones',noNext:'No hay publicaciones previstas.',seeAll:'Ver todas',follow:'Contactos por seguir',noFollow:'Nadie pendiente en los próximos 7 días.',main:'Pregunta de la semana',noMain:'No hay ninguna encuesta visible.',late:'Atrasado',today:'Hoy',tomorrow:'Mañana',
+ perDay:'Votos por día, últimos 30 días',prov:'Por provincia',all:'Todas',allS:'Todos',filter:'Provincia',provNote:'No publiques una provincia con pocos votos: se podría adivinar quién respondió.',none:'Sin indicar',out:'Fuera de España',noVotes:'Aún no hay votos.',csv:'Descargar CSV',gap:(o,x,y)=>`Mayor diferencia: <b>${o}</b>, ${x} % de dueños frente a ${y} % de clientes.`,
+ newPoll:'Nueva encuesta',edit:'Editar',visible:'Visible en la web',hidden:'Oculta',makeMain:'Poner como pregunta de la semana',missing:'Falta traducción',
+ pollH:'Encuesta',q:'Pregunta',slug:'Nombre corto para el enlace',slugP:'Minúsculas, números y guiones. No se puede cambiar después.',options:'Respuestas',answer:'Respuesta',addOpt:'Añadir respuesta',rmOpt:'Quitar',votedOpt:'Ya tiene votos: puedes corregir el texto, pero no quitarla ni cambiar su sentido.',liveNow:'Se guarda y cambia en la web al momento.',
+ show:'Visible en la web',badSlug:'Ese nombre corto ya existe o tiene caracteres no válidos.',twoOpts:'Hacen falta al menos dos respuestas en español e inglés.',
+ newPost:'Nueva publicación',postH:'Publicación',postNote:'Este plan no publica nada: la publicación sigue saliendo desde Buffer.',channel:'Red',status:'Estado',date:'Fecha y hora',text:'Texto',poll:'Encuesta relacionada',noPoll:'Ninguna',copy:'Copiar texto',copied:'Texto copiado',noDate:'Sin fecha',noPosts:'No hay publicaciones con este filtro.',chars:(n,m)=>`${n} de ${m} caracteres`,past:'Mostrar anteriores',
+ ps:{idea:'Idea',draft:'Borrador',approved:'Aprobada',scheduled:'Programada',published:'Publicada'},
+ newC:'Nuevo contacto',cH:'Contacto',search:'Buscar',venue:'Local u organización',kind:'Tipo',city:'Ciudad',person:'Persona',ig:'Instagram',phone:'Teléfono',origin:'¿De dónde salen los datos?',may:'¿Acepta que le escribamos?',last:'Último contacto',nextD:'Próximo paso, fecha',nextS:'Próximo paso',notes:'Notas',noC:'Aún no hay contactos. Añade el primero.',noMatch:'Ningún contacto con este filtro.',
+ ks:{bar:'Bar',restaurant:'Restaurante',cafe:'Cafetería',association:'Asociación',press:'Prensa',other:'Otro'},
+ cs:{new:'Nuevo',contacted:'Contactado',talking:'En conversación',collaborating:'Colabora',stopped:'No seguir'},
+ os:{wrote_us:'Nos escribió',visit:'Visita al local',public:'Perfil o web pública',other:'Otro'},ms:{not_asked:'Sin preguntar',yes:'Sí',no:'No'},
+ privH:'Antes de añadir personas reales',priv:'Los nombres, emails y teléfonos son datos personales. Primero hay que actualizar el aviso de privacidad. Guarda solo lo necesario, sin opiniones sobre la persona, y borra el contacto si lo pide.',
+ save:'Guardar',cancel:'Cancelar',del:'Borrar',delSure:'Sí, borrar',saved:'Guardado',deleted:'Borrado',saveErr:'No se ha guardado: ',req:'Rellena los campos obligatorios.',choose:'Elige',
+ csvV:['fecha','pregunta','respuesta','lado','provincia'],o1:'dueño',c1:'cliente',loc:'es-ES'},
+en:{
+ demo:'Preview with invented votes and contacts. Nothing you change here is kept.',
+ loginH:'Your workspace',loginP:'Only for Covoz accounts.',email:'Email',pw:'Password',enter:'Sign in',enterDemo:'Open the preview',logout:'Sign out',
+ badLogin:'Wrong email or password.',noAdmin:'This account has no access to the workspace.',netErr:'Could not connect. Please try again.',ended:'Your session has ended. Please sign in again.',setup:'The database is not ready: panel-setup.sql has to be run in Supabase.',
+ nav:{today:'Today',stats:'Statistics',polls:'Polls',posts:'Posts',contacts:'Bars and contacts'},
+ refresh:'Refresh',owners:'Owners',customers:'Customers',votes:'votes',
+ kO:'owner votes',kC:'customer votes',k7:'votes in 7 days',kT:'votes today',
+ next:'Next posts',noNext:'No posts planned.',seeAll:'See all',follow:'Contacts to follow up',noFollow:'Nobody due in the next 7 days.',main:'Question of the week',noMain:'No poll is visible.',late:'Late',today:'Today',tomorrow:'Tomorrow',
+ perDay:'Votes per day, last 30 days',prov:'By province',all:'All',allS:'All',filter:'Province',provNote:"Don't publish a province with few votes: people could guess who answered.",none:'Not given',out:'Outside Spain',noVotes:'No votes yet.',csv:'Download CSV',gap:(o,x,y)=>`Biggest gap: <b>${o}</b>, ${x}% of owners against ${y}% of customers.`,
+ newPoll:'New poll',edit:'Edit',visible:'Visible on the site',hidden:'Hidden',makeMain:'Make question of the week',missing:'Missing translation',
+ pollH:'Poll',q:'Question',slug:'Short name for the link',slugP:'Lowercase letters, numbers and hyphens. It cannot be changed later.',options:'Answers',answer:'Answer',addOpt:'Add answer',rmOpt:'Remove',votedOpt:'Already has votes: you can fix the wording, but not remove it or change its meaning.',liveNow:'Saving changes the site straight away.',
+ show:'Visible on the site',badSlug:'That short name already exists or has characters that are not allowed.',twoOpts:'At least two answers are needed, in Spanish and English.',
+ newPost:'New post',postH:'Post',postNote:'This plan publishes nothing: posts still go out from Buffer.',channel:'Network',status:'Status',date:'Date and time',text:'Text',poll:'Related poll',noPoll:'None',copy:'Copy text',copied:'Text copied',noDate:'No date',noPosts:'No posts match this filter.',chars:(n,m)=>`${n} of ${m} characters`,past:'Show earlier',
+ ps:{idea:'Idea',draft:'Draft',approved:'Approved',scheduled:'Scheduled',published:'Published'},
+ newC:'New contact',cH:'Contact',search:'Search',venue:'Venue or organisation',kind:'Type',city:'City',person:'Person',ig:'Instagram',phone:'Phone',origin:'Where do the details come from?',may:'Do they agree to be contacted?',last:'Last contact',nextD:'Next step, date',nextS:'Next step',notes:'Notes',noC:'No contacts yet. Add the first one.',noMatch:'No contacts match this filter.',
+ ks:{bar:'Bar',restaurant:'Restaurant',cafe:'Café',association:'Association',press:'Press',other:'Other'},
+ cs:{new:'New',contacted:'Contacted',talking:'In conversation',collaborating:'Collaborating',stopped:'Do not pursue'},
+ os:{wrote_us:'They wrote to us',visit:'Visit to the venue',public:'Public profile or website',other:'Other'},ms:{not_asked:'Not asked',yes:'Yes',no:'No'},
+ privH:'Before you add real people',priv:'Names, emails and phone numbers are personal data. The privacy notice has to be updated first. Keep only what you need, no opinions about the person, and delete the contact if they ask.',
+ save:'Save',cancel:'Cancel',del:'Delete',delSure:'Yes, delete',saved:'Saved',deleted:'Deleted',saveErr:'Not saved: ',req:'Fill in the required fields.',choose:'Choose',
+ csvV:['date','question','answer','side','province'],o1:'owner',c1:'customer',loc:'en-GB'}};
+let lang=store.get('cv_lang');if(!T[lang])lang=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
+const t=()=>T[lang];
+const CH={x:['X',280],instagram:['Instagram',2200],threads:['Threads',500]};
+const LANGS=[['es','ES'],['en','EN'],['ru','RU'],['uk','UK']];
+const L='ABCDEFGH';
+
+const D={polls:[],votes:[],posts:[],contacts:[]};
+let session=null,view='today',F={prov:'',ch:'',ps:'',past:false,q:'',cs:''},opener=null;
+
+/* ---------- dates (local time) ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>{d=new Date(d);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const addDays=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return dkey(d)};
+const hm=d=>{d=new Date(d);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const dname=(k,long)=>k===addDays(0)?t().today:k===addDays(1)?t().tomorrow:new Date(k+'T12:00').toLocaleDateString(t().loc,long?{weekday:'long',day:'numeric',month:'short'}:{day:'numeric',month:'short'});
+const num=n=>Number(n).toLocaleString(t().loc);
+
+/* ---------- data ---------- */
+let refreshing=null;
+async function raw(path,opts={}){
+  const h={apikey:CFG.supabaseKey,'Content-Type':'application/json',...opts.headers};
+  if(session)h.Authorization='Bearer '+session.access_token;
+  return fetch(CFG.supabaseUrl.replace(/\/$/,'')+path,{...opts,headers:h});
+}
+function setSession(s){session=s;store.set('cv_admin',s?JSON.stringify(s):null,sessionStorage)}
+function renew(){return refreshing||=(async()=>{const tok=session?.refresh_token;session=null;
+  const r=await raw('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:tok})});
+  if(!r.ok){setSession(null);throw Object.assign(new Error('ended'),{status:401})}setSession(await r.json())})().finally(()=>refreshing=null)}
+async function api(path,opts){
+  if(session?.expires_at&&session.expires_at*1000<Date.now()+60000)await renew();
+  let r=await raw(path,opts);
+  if(r.status===401&&session){await renew();r=await raw(path,opts)}
+  if(!r.ok){const b=await r.json().catch(()=>({}));throw Object.assign(new Error(b.message||b.msg||r.status),{status:r.status,code:b.code})}
+  return r.status===204?null:r.json();
+}
+async function pages(path){const out=[];for(let a=0;;a+=1000){const p=await api(path,{headers:{Range:`${a}-${a+999}`}});out.push(...p);if(p.length<1000)return out}}
+const TABLE={polls:'polls',posts:'planned_posts',contacts:'contacts'};
+async function load(){
+  if(!LIVE){if(!D.polls.length&&DEMO)Object.assign(D,DEMO());return}
+  if(!await api('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}))throw Object.assign(new Error('noAdmin'),{noAdmin:true});
+  const [a,b,c,d]=await Promise.all([api('/rest/v1/polls?select=*&order=sort.asc,id.asc'),pages('/rest/v1/votes?select=poll_id,option_id,voter_type,created_at,region&order=id.asc'),pages('/rest/v1/planned_posts?select=*&order=id.asc'),pages('/rest/v1/contacts?select=*&order=id.asc')]);
+  Object.assign(D,{polls:a,votes:b,posts:c,contacts:d});
+}
+async function save(kind,row,id){
+  let out;
+  if(!LIVE)out={...(D[kind].find(r=>r.id===id)||{}),...row,id:id??row.id??Date.now()};
+  else{const res=await api('/rest/v1/'+TABLE[kind]+(id!=null?'?id=eq.'+encodeURIComponent(id):''),{method:id!=null?'PATCH':'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});out=res[0];if(!out)throw new Error('0')}
+  const i=D[kind].findIndex(r=>r.id===out.id);i<0?D[kind].push(out):D[kind][i]=out;
+  if(kind==='polls')D.polls.sort((a,b)=>a.sort-b.sort||(a.id<b.id?-1:1));
+}
+async function remove(kind,id){
+  if(LIVE){const res=await api('/rest/v1/'+TABLE[kind]+'?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=representation'}});if(!res.length)throw new Error('0')}
+  D[kind]=D[kind].filter(r=>r.id!==id);
+}
+
+/* ---------- shared bits ---------- */
+const Q=p=>(lang==='en'&&p.q_en)||p.q_es,O=o=>(lang==='en'&&o.en)||o.es;
+const prov=r=>r==='fuera'?t().out:r||t().none;
+const mainPoll=()=>D.polls.find(p=>p.active);
+const opts=(o,sel,first)=>(first!=null?`<option value="">${esc(first)}</option>`:'')+Object.entries(o).map(([k,v])=>`<option value="${esc(k)}"${k===sel?' selected':''}>${esc(v)}</option>`).join('');
+const chNames=()=>Object.fromEntries(Object.entries(CH).map(([k,v])=>[k,v[0]]));
+const missing=p=>LANGS.filter(([l])=>!p['q_'+l]||p.options.some(o=>!o[l])).map(x=>x[1]);
+const due=()=>D.contacts.filter(c=>c.next_date&&c.status!=='stopped'&&c.next_date<=addDays(7)).sort((a,b)=>a.next_date<b.next_date?-1:1);
+const upcoming=()=>D.posts.filter(p=>p.due_at&&new Date(p.due_at)>=new Date()&&p.status!=='published').sort((a,b)=>new Date(a.due_at)-new Date(b.due_at));
+const head=(title,acts='')=>`<div class="head"><h1>${esc(title)}</h1><div class="acts">${acts}</div></div>`;
+const figs=v=>{const n=s=>v.filter(x=>x.voter_type===s).length,wk=Date.now()-7*864e5,td=addDays(0);
+  return `<div class="figs">${[[n('owner'),t().kO],[n('customer'),t().kC],[v.filter(x=>new Date(x.created_at)>wk).length,t().k7],[v.filter(x=>dkey(x.created_at)===td).length,t().kT]].map(([a,b])=>`<div><b>${num(a)}</b><span>${b}</span></div>`).join('')}</div>`};
+const key=()=>`<div class="key"><span><i class="o"></i>${t().owners}</span><span><i class="c"></i>${t().customers}</span></div>`;
+function result(p,votes){
+  const vs=votes.filter(v=>v.poll_id===p.id),sides=[['owner','o',t().owners],['customer','c',t().customers]].map(([s,c,n])=>{const a=vs.filter(v=>v.voter_type===s);return{c,n,k:a.length,pc:p.options.map(o=>a.length?a.filter(v=>v.option_id===o.id).length*100/a.length:0)}});
+  let gap='';if(sides[0].k&&sides[1].k){const d=p.options.map((_,i)=>Math.abs(sides[0].pc[i]-sides[1].pc[i])),i=d.indexOf(Math.max(...d));if(d[i]>0)gap=`<p>${t().gap(esc(L[i]+' · '+O(p.options[i])),Math.round(sides[0].pc[i]),Math.round(sides[1].pc[i]))}</p>`}
+  return `<div class="two">${sides.map(s=>`<div><h3>${s.n} <span class="note">${num(s.k)} ${t().votes}</span></h3>${p.options.map((o,i)=>`<div class="bar"><span>${L[i]} · ${esc(O(o))}</span><b>${Math.round(s.pc[i])}%</b><u><i class="${s.c}" style="width:${s.pc[i]}%"></i></u></div>`).join('')}</div>`).join('')}</div>${gap}`;
+}
+const postRow=(p,clip)=>`<li><span class="when">${p.due_at?hm(p.due_at):''}</span><div class="grow"><div class="meta"><b style="color:var(--ink)">${esc(CH[p.channel]?.[0]||p.channel)}</b><span class="tag">${esc(t().ps[p.status]||p.status)}</span>${p.poll_id?`<span>#${esc(p.poll_id)}</span>`:''}</div><p class="body${clip?' clip':''}">${esc(p.body)}</p></div>${clip?'':`<button class="link" data-act="post" data-id="${esc(p.id)}">${t().edit}</button>`}</li>`;
+const dueTag=c=>c.next_date?`<span class="tag${c.next_date<=addDays(0)?' hot':''}">${c.next_date<addDays(0)?t().late+' · ':''}${esc(dname(c.next_date))}</span>`:'';
+
+/* ---------- views ---------- */
+const V={
+ today(){
+  const m=mainPoll(),up=upcoming(),d=due();let last='';
+  return head(t().nav.today,`<button class="ghost" data-act="refresh">${t().refresh}</button>`)+figs(D.votes)+`<div class="cols"><section class="blk"><h2>${t().next}</h2>${up.length?`<ul class="rows">${up.slice(0,6).map(p=>{const k=dkey(p.due_at),h=k===last?'':`<li><h3>${esc(dname(k,true))}</h3></li>`;last=k;return h+postRow(p,true)}).join('')}</ul>`:`<p class="note">${t().noNext}</p>`}<a class="link" href="#posts">${t().seeAll}</a></section>
+  <div><section class="blk"><h2>${t().follow}</h2>${d.length?`<ul class="rows">${d.slice(0,6).map(c=>`<li><div class="grow"><b>${esc(c.venue)}</b><p class="body">${esc(c.next_step)}</p></div>${dueTag(c)}</li>`).join('')}</ul>`:`<p class="note">${t().noFollow}</p>`}<a class="link" href="#contacts">${t().seeAll}</a></section></div></div>
+  <section class="blk"><h2>${t().main}</h2>${m?`<p style="font-size:20px;margin:0 0 14px">${esc(Q(m))}</p>${result(m,D.votes)}`:`<p class="note">${t().noMain}</p>`}</section>`},
+ stats(){
+  const cnt={};D.votes.forEach(v=>{const k=v.region||'-';(cnt[k]||={o:0,c:0})[v.voter_type==='owner'?'o':'c']++});
+  const ks=Object.keys(cnt).sort((a,b)=>cnt[b].o+cnt[b].c-cnt[a].o-cnt[a].c);if(F.prov&&!cnt[F.prov])F.prov='';
+  const votes=F.prov?D.votes.filter(v=>(v.region||'-')===F.prov):D.votes,pn=k=>prov(k==='-'?'':k);
+  const days=Array.from({length:30},(_,i)=>({k:addDays(i-29),o:0,c:0})),ix=Object.fromEntries(days.map(d=>[d.k,d]));
+  votes.forEach(v=>{const d=ix[dkey(v.created_at)];if(d)d[v.voter_type==='owner'?'o':'c']++});const mx=Math.max(1,...days.map(d=>d.o+d.c));
+  return head(t().nav.stats,`<button class="ghost" data-act="refresh">${t().refresh}</button>${LIVE?`<button class="btn" data-act="csv">${t().csv}</button>`:''}`)
+  +`<div class="filters"><label>${t().filter}<select id="f-prov" data-f="prov">${opts(Object.fromEntries(ks.map(k=>[k,pn(k)])),F.prov,t().all)}</select></label></div>`+figs(votes)
+  +`<section class="blk"><div class="head" style="margin-bottom:12px"><h2 style="margin:0">${t().perDay}</h2>${key()}</div><div class="days">${days.map(d=>`<div title="${esc(dname(d.k))}: ${d.o} / ${d.c}"><i class="c" style="height:${d.c*100/mx}%"></i><i class="o" style="height:${d.o*100/mx}%"></i></div>`).join('')}</div><div class="axis"><span>${esc(dname(days[0].k))}</span><span>${esc(dname(days[29].k))}</span></div></section>`
+  +D.polls.map(p=>`<section class="pollres"><h2>${esc(Q(p))}</h2>${result(p,votes)}</section>`).join('')
+  +`<section class="pollres"><h2>${t().prov}</h2>${ks.length?`<div class="provs">${ks.map(k=>`<p><span>${esc(pn(k))}</span><span>${t().owners} <b>${num(cnt[k].o)}</b> · ${t().customers} <b>${num(cnt[k].c)}</b></span></p>`).join('')}</div>`:`<p>${t().noVotes}</p>`}<p class="note" style="margin-top:12px">${t().provNote}</p></section>`},
+ polls(){
+  const m=mainPoll();
+  return head(t().nav.polls,`<button class="btn" data-act="poll">${t().newPoll}</button>`)+`<ul class="rows">${D.polls.map(p=>{const n=D.votes.filter(v=>v.poll_id===p.id).length,x=missing(p);
+   return `<li class="wrap"><div class="grow" style="flex-basis:260px"><b>${esc(Q(p))}</b><div class="meta" style="margin-top:4px">${p===m?`<span class="tag hot">${t().main}</span>`:''}<span class="tag${p.active?'':' off'}">${p.active?t().visible:t().hidden}</span><span>#${esc(p.id)}</span><span>${num(n)} ${t().votes}</span>${x.length?`<span class="danger">${t().missing}: ${x.join(', ')}</span>`:''}</div></div><div class="acts">${p.active&&p!==m?`<button class="link" data-act="main" data-id="${esc(p.id)}">${t().makeMain}</button>`:''}<button class="link" data-act="poll" data-id="${esc(p.id)}">${t().edit}</button></div></li>`}).join('')}</ul>`},
+ posts(){
+  const td=addDays(0),list=D.posts.filter(p=>(!F.ch||p.channel===F.ch)&&(!F.ps||p.status===F.ps)&&(F.past||!p.due_at||dkey(p.due_at)>=td)).sort((a,b)=>(a.due_at?new Date(a.due_at):9e15)-(b.due_at?new Date(b.due_at):9e15));
+  const g=new Map;list.forEach(p=>{const k=p.due_at?dkey(p.due_at):'';g.has(k)||g.set(k,[]);g.get(k).push(p)});
+  return head(t().nav.posts,`<button class="btn" data-act="post">${t().newPost}</button>`)+`<div class="filters"><label>${t().channel}<select id="f-ch" data-f="ch">${opts(chNames(),F.ch,t().all)}</select></label><label>${t().status}<select id="f-ps" data-f="ps">${opts(t().ps,F.ps,t().allS)}</select></label><label class="check" style="align-self:end"><input type="checkbox" id="f-past" data-f="past"${F.past?' checked':''}>${t().past}</label></div><p class="note" style="margin-bottom:18px">${t().postNote}</p>`
+  +([...g].map(([k,a])=>`<section class="day"><h2>${k?esc(dname(k,true)):t().noDate}</h2><ul class="rows">${a.map(p=>postRow(p)).join('')}</ul></section>`).join('')||`<p class="empty">${t().noPosts}</p>`)},
+ contacts(){
+  return head(t().nav.contacts,`<button class="btn" data-act="contact">${t().newC}</button>`)+`<details class="warn"><summary>${t().privH}</summary><p style="margin:8px 0 0">${t().priv}</p></details><div class="filters"><label>${t().search}<input id="f-q" type="search" data-f="q" value="${esc(F.q)}"></label><label>${t().status}<select id="f-cs" data-f="cs">${opts(t().cs,F.cs,t().allS)}</select></label></div><div id="clist">${clist()}</div>`}
+};
+function clist(){
+  if(!D.contacts.length)return `<p class="empty">${t().noC}</p>`;
+  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=norm(F.q.trim());
+  const a=D.contacts.filter(c=>(!F.cs||c.status===F.cs)&&(!q||norm([c.venue,c.city,c.person,c.instagram,c.email,c.notes].join(' ')).includes(q))).sort((x,y)=>(x.next_date||'9')<(y.next_date||'9')?-1:1);
+  if(!a.length)return `<p class="empty">${t().noMatch}</p>`;
+  return `<table><thead><tr><th>${t().venue}</th><th>${t().person}</th><th>${t().status}</th><th>${t().nextS}</th><th></th></tr></thead><tbody>${a.map(c=>`<tr><td><b>${esc(c.venue)}</b><br><span class="note">${esc([t().ks[c.kind],c.city].filter(Boolean).join(' · '))}</span></td><td>${[c.person,c.instagram&&'@'+c.instagram.replace(/^@/,''),c.email,c.phone].filter(Boolean).map(esc).join('<br>')}</td><td><span class="tag${c.status==='stopped'?' off':''}">${esc(t().cs[c.status])}</span></td><td>${dueTag(c)} ${esc(c.next_step)}</td><td><button class="link" data-act="contact" data-id="${esc(c.id)}">${t().edit}</button></td></tr>`).join('')}</tbody></table>`;
+}
+function render(){
+  const v=location.hash.slice(1);view=V[v]?v:'today';
+  document.documentElement.lang=lang;document.title='Covoz · '+t().nav[view];
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t()[e.dataset.t]);if(!LIVE)$('enter').textContent=t().enterDemo;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  if($('app').hidden)return;
+  const n=due().filter(c=>c.next_date<=addDays(0)).length;
+  $('nav').innerHTML=Object.entries(t().nav).map(([k,x])=>`<a href="#${k}"${k===view?' aria-current="page"':''}>${x}${k==='contacts'&&n?` <b>${n}</b>`:''}</a>`).join('');
+  const cur=$('nav').querySelector('[aria-current]');$('nav').scrollLeft=cur.offsetLeft-$('nav').offsetLeft-60;
+  $('main').innerHTML=V[view]();
+}
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)}
+
+/* ---------- forms ---------- */
+const fld=(id,label,val,x='')=>`<label for="${id}">${label}<input id="${id}" value="${esc(val)}" ${x}></label>`;
+const sel=(id,label,o,val,first)=>`<label for="${id}">${label}<select id="${id}">${opts(o,val,first)}</select></label>`;
+const val=id=>$(id).value.trim()||null;
+function form(title,html,{onSave,onDelete,extra=''}){
+  const d=$('dlg');opener=document.activeElement;
+  d.innerHTML=`<form id="frm" novalidate><h2 id="dlgH" style="font-size:24px">${esc(title)}</h2>${html}<p class="msg" id="fmsg" role="status"></p><div class="foot"><button class="btn" id="fsave">${t().save}</button><button class="ghost" type="button" id="fcancel">${t().cancel}</button>${extra}<span class="sp"></span>${onDelete?`<button class="ghost danger" type="button" id="fdel">${t().del}</button>`:''}</div></form>`;
+  const run=async(fn,ok)=>{const b=[...d.querySelectorAll('button')];$('fmsg').textContent='';b.forEach(x=>x.disabled=true);
+    try{await fn();d.close();render();toast(ok)}catch(e){if(e.status===401){d.close();return end(t().ended)}if($('fmsg'))$('fmsg').textContent=e.form?e.message:t().saveErr+e.message}finally{b.forEach(x=>x.disabled=false)}};
+  $('frm').onsubmit=e=>{e.preventDefault();run(onSave,t().saved)};
+  $('fcancel').onclick=()=>d.close();
+  if(onDelete)$('fdel').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t().delSure;return}run(onDelete,t().deleted)};
+  d.showModal();
+}
+const bad=m=>{throw Object.assign(new Error(m),{form:true})};
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30).replace(/-$/,'');
+
+function pollForm(id){
+  const p=D.polls.find(x=>x.id===id),voted=new Set(D.votes.filter(v=>v.poll_id===id).map(v=>v.option_id));
+  let os=p?p.options.map(o=>({...o})):[{},{},{}];
+  const draw=()=>{$('os').innerHTML=os.map((o,i)=>`<div class="opt"><div class="head" style="margin:0"><b>${t().answer} ${L[i]}</b>${voted.has(o.id)||os.length<3?'':`<button type="button" class="link danger" data-rm="${i}">${t().rmOpt}</button>`}</div><div class="f2">${LANGS.map(([l,n])=>`<label for="o${i}${l}">${n}<input id="o${i}${l}" data-i="${i}" data-l="${l}" maxlength="120" value="${esc(o[l])}"></label>`).join('')}</div>${voted.has(o.id)?`<p class="note" style="margin-top:8px">${t().votedOpt}</p>`:''}</div>`).join('');$('addo').hidden=os.length>=6};
+  form(p?t().pollH:t().newPoll,`<p class="note">${t().liveNow}</p>${LANGS.map(([l,n])=>fld('q_'+l,`${t().q} (${n})`,p?.['q_'+l],`maxlength="200"${l==='es'||l==='en'?' required':''}`)).join('')}${p?'':fld('slug',t().slug,'','maxlength="30"')+`<p class="note">${t().slugP}</p>`}<fieldset><legend>${t().options}</legend><div id="os"></div><button type="button" class="link" id="addo">${t().addOpt}</button></fieldset><label class="check" for="act"><input type="checkbox" id="act"${p?.active?' checked':''}>${t().show}</label>`,
+  {onSave:async()=>{
+    const row={active:$('act').checked};for(const [l] of LANGS)row['q_'+l]=val('q_'+l);
+    if(!row.q_es||!row.q_en)bad(t().req);
+    const clean=os.map(o=>{const r={...o};LANGS.forEach(([l])=>{const s=(o[l]||'').trim();s?r[l]=s:delete r[l]});return r}).filter(o=>LANGS.some(([l])=>o[l])||voted.has(o.id));
+    if(clean.length<2||clean.some(o=>!o.es||!o.en))bad(t().twoOpts);
+    const used=new Set(clean.map(o=>o.id).filter(Boolean));
+    clean.forEach(o=>{if(o.id)return;const b=slug(o.es)||'r';let k=b,n=2;while(used.has(k))k=b+'-'+n++;used.add(k);o.id=k});
+    row.options=clean;
+    if(!p){row.id=slug(val('slug')||row.q_es);if(!row.id||(val('slug')&&row.id!==val('slug'))||D.polls.some(x=>x.id===row.id))bad(t().badSlug);row.sort=Math.max(0,...D.polls.map(x=>x.sort))+1}
+    await save('polls',row,p?.id)}});
+  draw();
+  $('os').oninput=e=>{const x=e.target.dataset;if(x.l)os[x.i][x.l]=e.target.value};
+  $('os').onclick=e=>{const i=e.target.dataset.rm;if(i!=null){os.splice(i,1);draw()}};
+  $('addo').onclick=()=>{os.push({});draw();$(`o${os.length-1}es`).focus()};
+}
+/* X counts every link as 23 characters */
+const count=(s,ch)=>[...(ch==='x'?s.replace(/https?:\/\/\S+/g,'x'.repeat(23)):s)].length;
+function postForm(id){
+  const p=D.posts.find(x=>String(x.id)===id);
+  form(p?t().postH:t().newPost,`<div class="f2">${sel('pch',t().channel,chNames(),p?.channel||'instagram')}${sel('pst',t().status,t().ps,p?.status||'idea')}${fld('pdue',t().date,p?.due_at?dkey(p.due_at)+'T'+hm(p.due_at):'','type="datetime-local"')}${sel('ppoll',t().poll,Object.fromEntries(D.polls.map(x=>[x.id,Q(x)])),p?.poll_id,t().noPoll)}</div><label for="pbody">${t().text}<textarea id="pbody" rows="8" maxlength="5000" required>${esc(p?.body)}</textarea></label><p class="note" id="pn"></p><p class="note">${t().postNote}</p>`,
+  {extra:`<button class="ghost" type="button" id="pcopy">${t().copy}</button>`,
+   onSave:async()=>{const body=val('pbody');if(!body)bad(t().req);const d=$('pdue').value;await save('posts',{channel:$('pch').value,status:$('pst').value,due_at:d?new Date(d).toISOString():null,poll_id:val('ppoll'),body},p?.id)},
+   onDelete:p&&(()=>remove('posts',p.id))});
+  const cnt=()=>{const c=$('pch').value,n=count($('pbody').value,c);$('pn').textContent=t().chars(n,CH[c][1]);$('pn').classList.toggle('danger',n>CH[c][1])};
+  $('pbody').oninput=$('pch').onchange=cnt;cnt();
+  $('pcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('pbody').value);$('pcopy').textContent=t().copied}catch{$('pbody').select()}};
+}
+function contactForm(id){
+  const c=D.contacts.find(x=>String(x.id)===id);
+  form(c?t().cH:t().newC,`<div class="f2">${fld('cven',t().venue+' *',c?.venue,'maxlength="120" required')}${sel('ckind',t().kind,t().ks,c?.kind||'bar')}${fld('ccity',t().city,c?.city,'maxlength="80"')}${fld('cper',t().person,c?.person,'maxlength="100"')}${fld('cig',t().ig,c?.instagram,'maxlength="60"')}${fld('cem',t().email,c?.email,'type="email" maxlength="160"')}${fld('cph',t().phone,c?.phone,'type="tel" maxlength="30"')}${sel('cst',t().status,t().cs,c?.status||'new')}${sel('cor',t().origin+' *',t().os,c?.origin,t().choose)}${sel('cmay',t().may,t().ms,c?.may_contact||'not_asked')}${fld('clast',t().last,c?.last_contact,'type="date"')}${fld('cnext',t().nextD,c?.next_date,'type="date"')}</div>${fld('cstep',t().nextS,c?.next_step,'maxlength="200"')}<label for="cnote">${t().notes}<textarea id="cnote" rows="4" maxlength="4000">${esc(c?.notes)}</textarea></label>`,
+  {onSave:async()=>{const row={venue:val('cven'),kind:$('ckind').value,city:val('ccity'),person:val('cper'),instagram:val('cig')?.replace(/^@/,'')||null,email:val('cem'),phone:val('cph'),status:$('cst').value,origin:val('cor'),may_contact:$('cmay').value,last_contact:val('clast'),next_date:val('cnext'),next_step:val('cstep'),notes:val('cnote')};
+    if(!row.venue||!row.origin||!$('cem').checkValidity())bad(t().req);await save('contacts',row,c?.id)},
+   onDelete:c&&(()=>remove('contacts',c.id))});
+}
+
+function csv(){
+  /* a leading = + - @ would run as a formula in Excel */
+  const cell=s=>{s=String(s??'');return '"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replace(/"/g,'""')+'"'},by=Object.fromEntries(D.polls.map(p=>[p.id,p]));
+  const rows=D.votes.filter(v=>!F.prov||(v.region||'-')===F.prov).map(v=>{const p=by[v.poll_id],o=p?.options.find(x=>x.id===v.option_id);return [dkey(v.created_at),p?Q(p):v.poll_id,o?O(o):v.option_id,v.voter_type==='owner'?t().o1:t().c1,prov(v.region)]});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[t().csvV,...rows].map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='covoz-'+addDays(0)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* ---------- session ---------- */
+function screen(app){$('login').hidden=app;$('app').hidden=!app;if(app)$('mail').textContent=session?.user?.email||'';render()}
+function wipe(){for(const k in D)D[k]=[];$('main').innerHTML='';F.q=''}
+function end(msg=''){setSession(null);wipe();if($('dlg').open)$('dlg').close();screen(false);$('loginMsg').textContent=msg}
+async function open(){
+  try{await load();screen(true)}
+  catch(e){console.warn(e.message);
+    if(e.noAdmin)return end(t().noAdmin);if(e.status===401)return end(t().ended);if(e.code==='PGRST205'||e.code==='42P01')return end(t().setup);
+    if($('app').hidden)end(t().netErr);else toast(t().netErr)}
+}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginMsg').textContent='';if(!LIVE)return open();
+  $('enter').disabled=true;
+  try{const r=await raw('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})});
+    if(r.ok){setSession(await r.json());$('pw').value='';await open()}else $('loginMsg').textContent=r.status<429?t().badLogin:t().netErr}
+  catch{$('loginMsg').textContent=t().netErr}finally{$('enter').disabled=false}};
+$('logout').onclick=async()=>{if(LIVE)await raw('/auth/v1/logout',{method:'POST'}).catch(()=>{});end()};
+document.addEventListener('click',async e=>{
+  const l=e.target.closest('[data-lang]');if(l){lang=l.dataset.lang;store.set('cv_lang',lang);return render()}
+  const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id;
+  switch(b.dataset.act){
+    case'refresh':b.disabled=true;await open();toast(t().refresh+' ✓');break;
+    case'csv':csv();break;case'poll':pollForm(id);break;case'post':postForm(id);break;case'contact':contactForm(id);break;
+    case'main':b.disabled=true;try{await save('polls',{sort:Math.min(...D.polls.map(p=>p.sort))-1},id);render();toast(t().saved)}catch(x){if(x.status===401)end(t().ended);else{b.disabled=false;toast(t().saveErr+x.message)}}
+  }});
+$('main').addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||f==='q')return;F[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;const id=e.target.id;render();$(id)?.focus()});
+$('main').addEventListener('input',e=>{if(e.target.dataset.f==='q'){F.q=e.target.value;$('clist').innerHTML=clist()}});
+$('dlg').addEventListener('close',()=>{$('dlg').innerHTML='';if(opener?.isConnected)opener.focus()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+document.querySelectorAll('[data-logo]').forEach(e=>e.insertAdjacentHTML('afterbegin','<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#fff" fill-opacity=".16"/><path d="M11 13h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2l-5 2 1.6-2.6A3 3 0 0 1 8 22v-6a3 3 0 0 1 3-3z" fill="#ff6a4d"/><path d="M21 7h2a3 3 0 0 1 3 3v12a3 3 0 0 1-1.6 2.4L26 27l-5-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#fff"/></svg>'));
+if(!LIVE){$('demo').hidden=false;$('creds').hidden=true}
+(async()=>{render();if(LIVE){try{session=JSON.parse(store.get('cv_admin',sessionStorage))}catch{}if(session)return open()}screen(false)})();
+}
+</script>
+</body>
+</html>

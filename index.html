@@ -132,6 +132,59 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 .banner{background:var(--red);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+/* ---- motion. Everything below is drawn in its final state; it only moves when <html> has class "mo" (set by script, never when the device asks for reduced motion) ---- */
+.talk{display:flex;align-items:flex-end;gap:8px;height:92px;margin:0 0 20px;padding:0 12px 12px;border:0;background:none;color:inherit;width:100%;text-align:start}
+.tk{position:relative;height:62px;width:min(172px,calc(50% - 4px));border-radius:16px;font-weight:750;font-size:15px;line-height:1.2}
+.tk::after{content:"";position:absolute;bottom:-11px;width:24px;height:24px;background:inherit}
+.tk1{background:var(--coral);color:var(--oncoral)}.tk1::after{left:-9px;clip-path:polygon(38% 0,100% 54%,0 100%)}
+.tk2{background:#fff;color:#1b1446;height:80px}.tk2::after{right:-9px;clip-path:polygon(62% 0,100% 100%,0 54%)}
+.tk .in{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.tk .tx{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px}
+.tk2 .tx{padding-top:16px}
+.dots{position:absolute;top:11px;left:13px;display:flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:#4535f0}
+.feat.hasScene .poll{border-radius:0 0 18px 18px}
+.scene{border-radius:18px 18px 0 0;overflow:hidden;background:#2a1fb0}.scene svg{display:block;width:100%;height:auto}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+.bub{position:relative;border-radius:18px;padding:14px 14px 16px}
+.bub::after{content:"";position:absolute;bottom:-13px;width:28px;height:28px;background:inherit}
+.bub.ow{background:#4535f0;color:#fff}.bub.ow::after{left:-2px;clip-path:polygon(8% 0,100% 50%,0 100%)}
+.bub.cu{background:var(--coral);color:var(--oncoral)}.bub.cu::after{right:-2px;clip-path:polygon(92% 0,100% 100%,0 50%)}
+.bub h4{margin:0;font-size:17px;font-weight:800;line-height:1.2}.bub .n{margin:0 0 12px;font-size:13px}
+.bub .ro+.ro{margin-top:12px}
+.bub .big{display:block;font-size:clamp(28px,8vw,38px);font-weight:850;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bub .lb{display:block;font-size:14px;font-weight:650;line-height:1.25;margin:3px 0 6px}
+.bub .track{display:block;height:10px;border-radius:5px;overflow:hidden;background:rgb(255 255 255/.25)}.bub.cu .track{background:rgb(27 20 70/.18)}
+.bub .track i{display:block;height:100%;border-radius:5px;background:#fff}.bub.cu .track i{background:var(--oncoral)}
+.bub .you{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;margin:0 0 5px;background:#fff;color:#1b1446}
+.mo .reveal .bub.ow{animation:popL .42s cubic-bezier(.2,1.3,.4,1) both;transform-origin:0 100%}
+.mo .reveal .bub.cu{animation:popR .42s .16s cubic-bezier(.2,1.3,.4,1) both;transform-origin:100% 100%}
+@keyframes popL{from{opacity:0;transform:translateX(-18px) scale(.8)}}
+@keyframes popR{from{opacity:0;transform:translateX(18px) scale(.8)}}
+.mo .talk.play .tk1{animation:hop .4s .1s both,tkw .4s .6s cubic-bezier(.3,1.2,.5,1) both}
+.mo .talk.play .tk2{animation:hop .4s .25s both,tkw .4s 2.3s cubic-bezier(.3,1.2,.5,1) both}
+.mo .talk.play .tx{animation:fadein .25s .85s both}.mo .talk.play .tk2 .tx{animation-delay:2.55s}
+.mo .talk.play .dots i{animation:dot .45s 1.35s ease-in-out 2}
+.mo .talk.play .dots i:nth-child(2){animation-delay:1.47s}.mo .talk.play .dots i:nth-child(3){animation-delay:1.59s}
+@keyframes hop{from{opacity:0;transform:translateY(16px) scale(.7)}}
+@keyframes tkw{from{width:46px}}
+@keyframes fadein{from{opacity:0}}
+@keyframes dot{50%{transform:translateY(-6px)}}
+.scene .wh{transform-box:fill-box;transform-origin:center}.scene .vend{transform-box:fill-box}.scene .hatch{transform-box:fill-box;transform-origin:50% 0}
+.mo .scene.wait .truck{transform:translateX(420px)}.mo .scene.wait .bulb,.mo .scene.wait .glow{opacity:.2}
+.mo .scene.play .truck{animation:drive 1.7s .2s cubic-bezier(.16,.7,.3,1) both}
+.mo .scene.play .wh{animation:roll 1.7s .2s cubic-bezier(.16,.7,.3,1) both}
+.mo .scene.play .body{animation:brake .5s 1.55s ease-out both}
+.mo .scene.play .hatch{animation:lift .4s 2.05s cubic-bezier(.3,1.4,.5,1) both}
+.mo .scene.play .glow{animation:dim .3s 2.05s both}
+.mo .scene.play .vend{animation:up .4s 2.3s cubic-bezier(.3,1.4,.5,1) both}
+.mo .scene.play .bulb{animation:dim .2s calc(.3s + var(--i)*.12s) both,tw .9s calc(1.8s + var(--i)*.17s) ease-in-out 4}
+@keyframes drive{from{transform:translateX(420px)}}
+@keyframes roll{from{transform:rotate(1100deg)}}
+@keyframes brake{0%{transform:none}35%{transform:translateX(-5px) rotate(-1deg)}70%{transform:translateX(2px)}100%{transform:none}}
+@keyframes lift{from{transform:scaleY(0)}}
+@keyframes dim{from{opacity:.2}}
+@keyframes up{from{transform:translateY(46px)}}
+@keyframes tw{50%{opacity:.3}}
 /* poll dialog for the polls in the side panel */
 .pdlg{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%;max-height:92vh;overflow:visible}
 .pdlg::backdrop{background:rgb(10 12 30/.55)}
@@ -201,6 +254,7 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 <main id="top">
 <div class="hero"><div class="wrap">
   <div>
+    <div class="talk" id="talk" aria-hidden="true"><div class="tk tk1"><span class="in"><span class="tx" data-i18n="talk1"></span></span></div><div class="tk tk2"><span class="in"><span class="tx" data-i18n="talk2"></span></span><span class="dots"><i></i><i></i><i></i></span></div></div>
     <h1 data-i18n="heroTitle"></h1>
     <p class="lead" data-i18n="heroLead"></p>
     <div class="who">
@@ -218,7 +272,7 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
       <div><b>0</b><span data-i18n="f3"></span></div>
     </div>
   </div>
-  <div id="featured"></div>
+  <div class="feat" id="feat"><div class="scene" id="scene" aria-hidden="true" hidden></div><div id="featured"></div></div>
 </div></div>
 
 <div class="wrap why">
@@ -310,7 +364,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store={get(k,d){try{const v=localStorage.getItem('cv_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('cv_'+k,JSON.stringify(v))}catch{}}};
 
 const T={
-es:{demo:'Vista previa: los votos y las altas no se guardan. Las cifras son de ejemplo.',
+es:{talk1:'¿Cobráis el pan?',talk2:'¿Y tú, lo pagarías?',yourVote:'Tu voto',
+demo:'Vista previa: los votos y las altas no se guardan. Las cifras son de ejemplo.',
 navPolls:'Encuestas',navResults:'Resultados',navJoin:'Panel de dueños',navPrivacy:'Privacidad',
 heroTitle:'Dos lados de la barra. Un solo sitio para los datos.',
 heroLead:'Covoz hace las mismas preguntas a quienes llevan bares y restaurantes y a quienes los visitan. Cada lado vota por separado y los resultados se ven lado a lado, abiertos para todos.',
@@ -354,7 +409,8 @@ doneDemo:'Vista previa: el formulario funciona, pero no se ha guardado nada.',
 doneOther:'¡Gracias por tu interés! De momento el panel es solo para dueños, socios y gerentes. Puedes seguir votando en las encuestas abiertas.',
 foot2:'Independiente: sin marcas, sin publicidad, para los dos lados de la barra.',
 blank:'pendiente de completar'},
-en:{demo:'Preview: votes and sign-ups are not saved. Figures are sample data.',
+en:{talk1:'Do you charge for bread?',talk2:'Would you pay for it?',yourVote:'Your vote',
+demo:'Preview: votes and sign-ups are not saved. Figures are sample data.',
 navPolls:'Polls',navResults:'Results',navJoin:'Owners’ panel',navPrivacy:'Privacy',
 heroTitle:'Two sides of the bar. One place for the data.',
 heroLead:'Covoz asks the same questions to the people who run bars and restaurants and to the people who go to them. Each side votes separately and the results are shown side by side, open to everyone.',
@@ -404,7 +460,8 @@ const COUNTRIES=[['ES','España','Spain'],['PT','Portugal','Portugal'],['IT','It
 
 /* Built-in polls, used in preview mode and if the database has none. Same wording for both sides. */
 const plural=(l,n,f)=>f[{one:0,few:1}[new Intl.PluralRules(l).select(n)]??2];
-T.ru=Object.assign({},T.en,{demo:'Предпросмотр: голоса не сохраняются. Цифры примерные.',
+T.ru=Object.assign({},T.en,{talk1:'Хлеб у вас платный?',talk2:'А вы бы платили?',yourVote:'Ваш голос',
+demo:'Предпросмотр: голоса не сохраняются. Цифры примерные.',
 navPolls:'Опросы',navResults:'Результаты',navJoin:'Панель владельцев',navPrivacy:'Конфиденциальность',
 heroTitle:'Две стороны барной стойки. Одно место для данных.',
 heroLead:'Covoz задаёт одни и те же вопросы тем, кто управляет барами и ресторанами, и тем, кто в них ходит. Каждая сторона голосует отдельно, а результаты показываются рядом и открыты для всех.',
@@ -423,7 +480,8 @@ morePolls:'Другие вопросы',morePollsLead:'Каждый голос �
 resTitle:'Результаты обеих сторон',resNote:'Владельцы и клиенты считаются отдельно и никогда не суммируются. Открытые онлайн-опросы, не репрезентативные.',
 sideOwners:'Владельцы',sideCustomers:'Клиенты',nOf:n=>`${n.toLocaleString('ru-RU')} ${plural('ru',n,['ответ','ответа','ответов'])}`,noVotes:'С этой стороны пока нет голосов.',
 foot2:'Независимо: без брендов и рекламы, для обеих сторон стойки.',blank:'будет заполнено'});
-T.uk=Object.assign({},T.en,{demo:'Попередній перегляд: голоси не зберігаються. Цифри наведено для прикладу.',
+T.uk=Object.assign({},T.en,{talk1:'Хліб у вас платний?',talk2:'А ви б платили?',yourVote:'Ваш голос',
+demo:'Попередній перегляд: голоси не зберігаються. Цифри наведено для прикладу.',
 navPolls:'Опитування',navResults:'Результати',navJoin:'Панель власників',navPrivacy:'Конфіденційність',
 heroTitle:'Два боки барної стійки. Одне місце для даних.',
 heroLead:'Covoz ставить однакові запитання тим, хто керує барами й ресторанами, і тим, хто до них ходить. Кожна сторона голосує окремо, а результати показуються поруч і відкриті для всіх.',
@@ -499,11 +557,14 @@ function pollCard(p,featured){
   const t=T[lang],q=pq(p),my=mine[p.id],done=!!my;
   const sd=done?my.w:who,list=optsFor(p,sd),ix=(s2,o)=>optsFor(p,s2).indexOf(o);
   const ow=tally(p,'owner'),cu=tally(p,'customer');
-  const mini=(cls,name,tl,i)=>i<0?'':`<span class="mini ${cls}"><span>${esc(name)}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span><span class="v">${tl.tot?tl.pct(i)+'%':'–'}</span></span>`;
+  const mini=(cls,name,tl,i)=>i<0?'':`<span class="mini ${cls}"><span>${esc(name)}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span><span class="v"${tl.tot?` data-pct="${tl.pct(i)}"`:''}>${tl.tot?tl.pct(i)+'%':'–'}</span></span>`;
   const opts=list.map((o,i)=>`<button type="button" class="opt${done&&my.o===o.id?' mine':''}" data-p="${esc(p.id)}" data-o="${esc(o.id)}"${done?' disabled':''}>
       <span class="row"><span class="ltr" aria-hidden="true">${L[i]}</span><span>${esc(po(o))}</span></span>${done?`<span class="minis">${mini('ow',t.sideOwners,ow,ix('owner',o))}${mini('cu',t.sideCustomers,cu,ix('customer',o))}</span>`:''}</button>`).join('');
+  /* polls where each side has its own answers: both sides in two bubbles after voting */
+  const bub=(cls,name,sideKey,tl)=>`<div class="bub ${cls}"><h4>${esc(name)}</h4><p class="n">${esc(tl.tot?t.nOf(tl.tot):t.noVotes)}</p>${optsFor(p,sideKey).map((o,i)=>`<div class="ro"><span class="big" data-pct="${tl.pct(i)}">${tl.pct(i)}%</span><span class="lb">${esc(po(o))}</span>${my.o===o.id?`<span class="you">✓ ${esc(t.yourVote)}</span>`:''}<span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('')}</div>`;
+  const duel=done&&p.options.some(o=>o.side)?`<div class="duel">${bub('ow',t.sideOwners,'owner',ow)}${bub('cu',t.sideCustomers,'customer',cu)}</div>`:'';
   return `<div class="poll" id="poll-${esc(p.id)}">${featured?`<span class="tag">${esc(t.tag)}</span>`:''}
-    <h3>${esc(q)}</h3><div class="opts">${opts}</div>
+    <h3>${esc(q)}</h3>${duel||`<div class="opts">${opts}</div>`}
     <p class="msg" role="status">${done?esc(t.voted):''}</p>
     <p class="note">${done?esc(t.split(ow.tot,cu.tot))+' · ':''}${esc(t.quickNote)}</p></div>`;
 }
@@ -610,7 +671,7 @@ function render(){
   LANGS.forEach(l=>$('lang-'+l).setAttribute('aria-pressed',lang===l));$('langSel').value=lang;
   document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));
   const cs=$('country'),cv=cs.value||'ES';cs.innerHTML=COUNTRIES.map(c=>`<option value="${c[0]}">${esc(lang==='es'?c[1]:c[2])}</option>`).join('');cs.value=cv;
-  $('featured').innerHTML=polls[0]?pollCard(polls[0],true):'';
+  $('featured').innerHTML=polls[0]?pollCard(polls[0],true):'';setScene();
   if($('pollDlg').open&&openPid)fillDlg();
   $('rlist').innerHTML=results();
   sidePanel();
@@ -673,7 +734,7 @@ async function vote(pid,oid,btn){
   card.querySelectorAll('.opt').forEach(b=>b.disabled=true);
   try{
     if(LIVE)await api('/rest/v1/votes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({poll_id:pid,option_id:oid,voter_type:who,region:region||null})});
-    mine[pid]={o:oid,w:who};store.set('votes',mine);setCount(pid,oid,who,1);render();
+    mine[pid]={o:oid,w:who};store.set('votes',mine);setCount(pid,oid,who,1);render();reveal(pid);
   }catch(e){card.querySelectorAll('.opt').forEach(b=>b.disabled=false);msg.textContent=t.errVote}
 }
 
@@ -706,6 +767,57 @@ $('joinForm').addEventListener('submit',async e=>{
   }catch(err){m.textContent=t.errSend}
   finally{btn.disabled=false;btn.textContent=t.send;render()}
 });
+
+/* ============ MOTION ============ */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const setMotion=()=>document.documentElement.classList.toggle('mo',!calm.matches);
+setMotion();calm.addEventListener('change',setMotion);
+const moving=()=>document.documentElement.classList.contains('mo');
+function replay(el){el.classList.remove('wait','play');void el.getBoundingClientRect();el.classList.add('play')}
+/* 1. the vote moment: bars grow and percentages count up, once, only in the card just voted */
+function reveal(pid){
+  const card=[$('poll-'+pid),$('dlgBody').querySelector('.poll')].find(c=>c&&c.id==='poll-'+pid);
+  if(!card||!moving())return;
+  card.classList.add('reveal');
+  const items=[...card.querySelectorAll('[data-pct]')].map(v=>({v,to:+v.dataset.pct,bar:v.parentElement.querySelector('.track i'),wait:v.closest('.cu')?480:300}));
+  items.forEach(x=>{x.v.textContent='0%';x.bar.style.transition='none';x.bar.style.width='0%'});
+  const t0=performance.now(),dur=1000;
+  const step=now=>{let more=false;
+    for(const x of items){const k=Math.min(1,Math.max(0,(now-t0-x.wait)/dur)),n=x.to*(1-(1-k)**3);if(k<1)more=true;
+      x.v.textContent=Math.round(n)+'%';x.bar.style.width=n+'%'}
+    if(more&&card.isConnected)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+/* 3. a small scene above the main poll. Key = poll id; a poll without a scene shows none */
+const BULBS=[[38,29],[88,41],[142,45],[198,41],[246,29],[360,29],[410,41],[466,45],[522,41],[592,27]];
+const SCENES={mercado:()=>`<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg">
+<rect width="640" height="250" fill="#2a1fb0"/>
+<g fill="#4535f0"><path d="M14 196C40 110 96 74 176 80c-36 20-52 58-56 116z"/><path d="M190 196c44-60 132-60 176 0z"/><path d="M428 128h196v10H428z"/>${[432,464,496,528,560,592,616].map(x=>`<path d="M${x} 130h7v66h-7z"/>`).join('')}</g>
+<g fill="none" stroke="#4535f0" stroke-width="7">${[436,468,500,532,564,596].map(x=>`<path d="M${x} 130q14-22 28 0"/>`).join('')}</g>
+<rect y="196" width="640" height="54" fill="#1b1280"/>
+<path d="M0 14Q160 74 304 14Q470 78 640 10" fill="none" stroke="#a9a2f5" stroke-width="2"/>
+${BULBS.map((b,i)=>`<circle class="bulb" style="--i:${i}" cx="${b[0]}" cy="${b[1]+5}" r="6.5" fill="#ffd27a"/>`).join('')}
+<g><path d="M34 104h164v116H34z" fill="#17123a"/><path d="M46 124h140v54H46z" fill="#ffc56b"/><circle cx="84" cy="146" r="12" fill="#17123a"/><path d="M69 178v-8a13 13 0 0 1 13-13h4a13 13 0 0 1 13 13v8z" fill="#17123a"/>
+<g stroke="#b5651d" stroke-width="6" stroke-linecap="round"><path d="M128 174v-26M142 174v-32M156 174v-24"/></g><path d="M118 162h48l-6 16h-36z" fill="#fff"/>
+${[0,1,2,3,4,5].map(i=>`<path d="M${26+i*30} 82h30v26a15 13 0 0 1-30 0z" fill="${i%2?'#fff':'#ff6a4d'}"/>`).join('')}
+<text x="116" y="207" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="#ffc56b">CHURROS</text></g>
+<g><path d="M249 206h12v14h-12z" fill="#17123a"/><path d="M255 84l28 52h-13l24 44h-13l20 30h-92l20-30h-13l24-44h-13z" fill="#2db574"/><circle class="bulb" style="--i:4" cx="255" cy="82" r="8" fill="#ffd27a"/></g>
+<g class="truck"><g class="body"><path d="M352 98h250a16 16 0 0 1 16 16v82a14 14 0 0 1-14 14H336a14 14 0 0 1-14-14v-50a48 48 0 0 1 30-48z" fill="#ff6a4d"/><path d="M362 114h32v42h-56v-8a36 36 0 0 1 24-34z" fill="#d6d1ff"/><rect x="322" y="184" width="12" height="12" rx="3" fill="#ffd27a"/>
+<svg x="418" y="114" width="180" height="52" viewBox="0 0 180 52"><rect width="180" height="52" rx="4" fill="#8f3a35"/><rect class="glow" width="180" height="52" rx="4" fill="#ffc56b"/><g class="vend" fill="#17123a"><circle cx="58" cy="22" r="12"/><path d="M43 54v-8a13 13 0 0 1 13-13h4a13 13 0 0 1 13 13v8z"/></g></svg>
+<g class="hatch"><path d="M412 106h192l8 17H404z" fill="#fff"/><path d="M404 123h208v3H404z" fill="#d6d1ff"/></g>
+<text x="508" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="#fff">FOOD TRUCK</text></g>
+${[372,566].map(x=>`<g class="wh"><circle cx="${x}" cy="212" r="21" fill="#17123a"/><circle cx="${x}" cy="212" r="9" fill="#d6d1ff"/><path d="M${x-15} 212h30M${x} 197v30" stroke="#d6d1ff" stroke-width="3"/></g>`).join('')}</g>
+</svg>`};
+let sceneId='';
+const sceneSeen=new IntersectionObserver(es=>{if(es[0].isIntersecting){sceneSeen.disconnect();replay($('scene'))}},{threshold:.5});
+function setScene(){
+  const id=polls[0]&&SCENES[polls[0].id]?polls[0].id:'';if(id===sceneId)return;sceneId=id;
+  const s=$('scene');s.hidden=!id;$('feat').classList.toggle('hasScene',!!id);s.innerHTML=id?SCENES[id]():'';s.className='scene wait';
+  sceneSeen.disconnect();if(id)sceneSeen.observe(s);
+}
+/* 2. the two logo bubbles talk once when the page opens */
+$('talk').classList.add('play');
+/* ============ END MOTION ============ */
 
 render();load().then(fromHash);
 }

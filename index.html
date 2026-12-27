@@ -27,17 +27,19 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
 .logo{font-weight:900;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
 .logo svg{flex:none}
-nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
-nav a{text-decoration:none;font-weight:600;color:var(--mute)}nav a:hover{color:var(--ink)}
+header nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
+header nav a{text-decoration:none;font-weight:600;color:var(--mute)}header nav a:hover{color:var(--ink)}
 .lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:var(--pick);color:var(--ink);font:700 14px/1 inherit;padding:10px 14px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:700px){nav{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:700px){header nav{display:none}.lang{margin-inline-start:auto}}
 button,input,select,textarea{font:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hero{background:#4535f0;color:var(--onblue);overflow-x:clip}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,72px)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);row-gap:0;padding-block:22px 36px}
+/* phones and tablets: the question comes right after choosing a side; the longer text and the facts follow it */
+.hero .intro{display:contents}.hero .who{margin-top:6px}.hero .feat{margin-top:22px}.hero .intro>.lead{order:1;margin:26px 0 0}.hero .intro>.facts{order:2}}
 .hero p.lead{font-size:18px;max-width:34em;opacity:.95}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
 .facts b{display:block;font-size:34px;font-weight:850;line-height:1}
@@ -200,6 +202,17 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 .dsides [aria-pressed=true]::before{content:"✓ "}
 .dsides [aria-pressed=true][data-dside=owner]{background:var(--blue);color:#fff}.dsides [aria-pressed=true][data-dside=customer]{background:var(--coral);color:var(--oncoral)}
 .sgrp .star{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;display:block}
+/* newest headlines above the main question: three side by side, only the newest one on a phone */
+.ntop{border-bottom:1px solid var(--line)}
+.ntop .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:0 clamp(18px,2.4vw,32px);align-items:center;padding-block:12px}
+.ntop a{text-decoration:none}
+.ntop .nt{display:block;padding:4px 0}
+.ntop .nt small{display:block;font-size:13px;font-weight:650;color:var(--mute);line-height:1.4}
+.ntop .nt small b{color:var(--red);font-weight:800}
+.ntop .nt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:750;line-height:1.25}
+.ntop .nt:hover span{text-decoration:underline;text-underline-offset:3px}
+.ntop .all{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.ntop .wrap{grid-template-columns:minmax(0,1fr) auto;padding-block:7px}.ntop .nt~.nt{display:none}}
 /* news feed, one block per day */
 .nday{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px clamp(20px,4vw,56px);border-top:3px solid var(--ink);padding:18px 0 34px}
 .nday h3{margin:0;font-size:22px;font-weight:820;position:sticky;top:78px;align-self:start}
@@ -273,8 +286,9 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 <aside class="spanel" id="side" hidden aria-labelledby="sideTitle"><button type="button" class="sideClose" id="sideClose" aria-label="×">×</button><h2 id="sideTitle" data-i18n="sideTitle"></h2><p class="sub" data-i18n="sideSub"></p><div id="sideList"></div></aside><div class="sideShade" id="sideShade" hidden></div>
 <dialog class="pdlg" id="pollDlg" aria-labelledby="dlgQ"><button type="button" class="dlgX" id="dlgX">×</button><div id="dlgBody"></div></dialog>
 <main id="top">
+<nav class="ntop" id="newsTop" aria-labelledby="navNews" hidden></nav>
 <div class="hero"><div class="wrap">
-  <div>
+  <div class="intro">
     <div class="talk" id="talk" aria-hidden="true"><span id="chC"></span><div class="says"><div class="sy sy1" data-i18n="talk1"></div><div class="sy sy2" data-i18n="talk2"></div></div><span id="chD"></span></div>
     <h1 data-i18n="heroTitle"></h1>
     <p class="lead" data-i18n="heroLead"></p>
@@ -392,7 +406,7 @@ const store={get(k,d){try{const v=localStorage.getItem('cv_'+k);return v==null?d
 const T={
 es:{talk1:'¿Cobráis el pan?',talk2:'¿Y tú, lo pagarías?',yourVote:'Tu voto',
 demo:'Vista previa: los votos y las altas no se guardan. Las cifras son de ejemplo.',
-navNews:'Noticias',newsTitle:'Noticias de bares, día a día',newsNote:'Resumidas por Covoz a partir de medios y fuentes del sector. La fecha es la de publicación de cada fuente.',newsMore:'Ver días anteriores',newsVote:'Vota',newsSrc:'Fuente',today:'Hoy',yesterday:'Ayer',navPolls:'Encuestas',navResults:'Resultados',navJoin:'Panel de dueños',navPrivacy:'Privacidad',
+navNews:'Noticias',newsTitle:'Noticias de bares, día a día',newsNote:'Resumidas por Covoz a partir de medios y fuentes del sector. La fecha es la de publicación de cada fuente.',newsMore:'Ver días anteriores',newsAll:'Todas',newsVote:'Vota',newsSrc:'Fuente',today:'Hoy',yesterday:'Ayer',navPolls:'Encuestas',navResults:'Resultados',navJoin:'Panel de dueños',navPrivacy:'Privacidad',
 heroTitle:'Dos lados de la barra. Un solo sitio para los datos.',
 heroLead:'Covoz hace las mismas preguntas a quienes llevan bares y restaurantes y a quienes los visitan. Cada lado vota por separado y los resultados se ven lado a lado, abiertos para todos.',
 dlgClose:'Cerrar',sideBtn:'Encuestas',sideTitle:'Encuestas',sideSub:'Elige tu lado y la pregunta. Las mismas preguntas para los dos lados, para comparar.',sideCur:'tu lado',sideDone:'votado',
@@ -437,7 +451,7 @@ foot2:'Independiente: sin marcas, sin publicidad, para los dos lados de la barra
 blank:'pendiente de completar'},
 en:{talk1:'Do you charge for bread?',talk2:'Would you pay for it?',yourVote:'Your vote',
 demo:'Preview: votes and sign-ups are not saved. Figures are sample data.',
-navNews:'News',newsTitle:'Bar news, day by day',newsNote:'Summarised by Covoz from the press and trade sources. Each date is when the source published it.',newsMore:'Show earlier days',newsVote:'Vote',newsSrc:'Source',today:'Today',yesterday:'Yesterday',navPolls:'Polls',navResults:'Results',navJoin:'Owners’ panel',navPrivacy:'Privacy',
+navNews:'News',newsTitle:'Bar news, day by day',newsNote:'Summarised by Covoz from the press and trade sources. Each date is when the source published it.',newsMore:'Show earlier days',newsAll:'All news',newsVote:'Vote',newsSrc:'Source',today:'Today',yesterday:'Yesterday',navPolls:'Polls',navResults:'Results',navJoin:'Owners’ panel',navPrivacy:'Privacy',
 heroTitle:'Two sides of the bar. One place for the data.',
 heroLead:'Covoz asks the same questions to the people who run bars and restaurants and to the people who go to them. Each side votes separately and the results are shown side by side, open to everyone.',
 dlgClose:'Close',sideBtn:'Polls',sideTitle:'Polls',sideSub:'Pick your side and a question. Both sides get the same questions, so they can be compared.',sideCur:'your side',sideDone:'voted',
@@ -488,7 +502,7 @@ const COUNTRIES=[['ES','España','Spain'],['PT','Portugal','Portugal'],['IT','It
 const plural=(l,n,f)=>f[{one:0,few:1}[new Intl.PluralRules(l).select(n)]??2];
 T.ru=Object.assign({},T.en,{talk1:'Хлеб у вас платный?',talk2:'А вы бы платили?',yourVote:'Ваш голос',
 demo:'Предпросмотр: голоса не сохраняются. Цифры примерные.',
-navNews:'Новости',newsTitle:'Новости баров по дням',newsNote:'Краткий пересказ Covoz по материалам прессы и отраслевых источников. Дата — день публикации источника.',newsMore:'Показать предыдущие дни',newsVote:'Голосовать',newsSrc:'Источник',today:'Сегодня',yesterday:'Вчера',navPolls:'Опросы',navResults:'Результаты',navJoin:'Панель владельцев',navPrivacy:'Конфиденциальность',
+navNews:'Новости',newsTitle:'Новости баров по дням',newsNote:'Краткий пересказ Covoz по материалам прессы и отраслевых источников. Дата — день публикации источника.',newsMore:'Показать предыдущие дни',newsAll:'Все',newsVote:'Голосовать',newsSrc:'Источник',today:'Сегодня',yesterday:'Вчера',navPolls:'Опросы',navResults:'Результаты',navJoin:'Панель владельцев',navPrivacy:'Конфиденциальность',
 heroTitle:'Две стороны барной стойки. Одно место для данных.',
 heroLead:'Covoz задаёт одни и те же вопросы тем, кто управляет барами и ресторанами, и тем, кто в них ходит. Каждая сторона голосует отдельно, а результаты показываются рядом и открыты для всех.',
 dlgClose:'Закрыть',sideBtn:'Опросы',sideTitle:'Опросы',sideSub:'Выберите свою сторону и вопрос. У обеих сторон одни и те же вопросы, чтобы их можно было сравнить.',sideCur:'ваша сторона',sideDone:'голос учтён',
@@ -508,7 +522,7 @@ sideOwners:'Владельцы',sideCustomers:'Клиенты',nOf:n=>`${n.toLoc
 foot2:'Независимо: без брендов и рекламы, для обеих сторон стойки.',blank:'будет заполнено'});
 T.uk=Object.assign({},T.en,{talk1:'Хліб у вас платний?',talk2:'А ви б платили?',yourVote:'Ваш голос',
 demo:'Попередній перегляд: голоси не зберігаються. Цифри наведено для прикладу.',
-navNews:'Новини',newsTitle:'Новини барів за днями',newsNote:'Короткий переказ Covoz за матеріалами преси та галузевих джерел. Дата — день публікації джерела.',newsMore:'Показати попередні дні',newsVote:'Голосувати',newsSrc:'Джерело',today:'Сьогодні',yesterday:'Вчора',navPolls:'Опитування',navResults:'Результати',navJoin:'Панель власників',navPrivacy:'Конфіденційність',
+navNews:'Новини',newsTitle:'Новини барів за днями',newsNote:'Короткий переказ Covoz за матеріалами преси та галузевих джерел. Дата — день публікації джерела.',newsMore:'Показати попередні дні',newsAll:'Усі',newsVote:'Голосувати',newsSrc:'Джерело',today:'Сьогодні',yesterday:'Вчора',navPolls:'Опитування',navResults:'Результати',navJoin:'Панель власників',navPrivacy:'Конфіденційність',
 heroTitle:'Два боки барної стійки. Одне місце для даних.',
 heroLead:'Covoz ставить однакові запитання тим, хто керує барами й ресторанами, і тим, хто до них ходить. Кожна сторона голосує окремо, а результати показуються поруч і відкриті для всіх.',
 dlgClose:'Закрити',sideBtn:'Опитування',sideTitle:'Опитування',sideSub:'Оберіть свою сторону й запитання. Обидві сторони мають однакові запитання, щоб їх можна було порівняти.',sideCur:'ваша сторона',sideDone:'голос враховано',
@@ -776,8 +790,12 @@ function newsFeed(){
     const wd=f(d,{weekday:'long'}),full=f(d,{day:'numeric',month:'long',...(d.slice(0,4)===now.slice(0,4)?{}:{year:'numeric'})}),rel=d===now?t.today:d===ago?t.yesterday:'';
     return `<div class="nday"><h3><time datetime="${esc(d)}">${esc(full)}</time><small>${esc(rel?rel+', '+wd:wd[0].toUpperCase()+wd.slice(1))}</small></h3><ul>${news.filter(n=>n.date===d).map(n=>{
       const x=tr(n.t),p=n.poll&&polls.find(q=>q.id===n.poll),ok=/^https:\/\//.test(n.url);
-      return `<li><p class="nplace">${esc(tr(n.place))}</p><h4>${esc(x.title)}</h4><p class="ntext">${esc(x.text)}</p><div class="nlinks">${p?`<button type="button" class="nvote" data-news-poll="${esc(p.id)}">${esc(t.newsVote)}: ${esc(pq(p))}</button>`:''}${ok?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(t.newsSrc)}: ${esc(n.source)}</a>`:''}</div></li>`}).join('')}</ul></div>`}).join('');
+      return `<li id="noticia-${esc(n.id)}"><p class="nplace">${esc(tr(n.place))}</p><h4>${esc(x.title)}</h4><p class="ntext">${esc(x.text)}</p><div class="nlinks">${p?`<button type="button" class="nvote" data-news-poll="${esc(p.id)}">${esc(t.newsVote)}: ${esc(pq(p))}</button>`:''}${ok?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(t.newsSrc)}: ${esc(n.source)}</a>`:''}</div></li>`}).join('')}</ul></div>`}).join('');
   $('newsMore').hidden=days.length<=newsDays;
+  /* the three newest, with their real date unless it is today or yesterday */
+  const top=[...news].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+  $('newsTop').hidden=!top.length;
+  $('newsTop').innerHTML=`<div class="wrap">${top.map(n=>`<a class="nt" href="#noticia-${esc(n.id)}"><small><b>${esc(n.date===now?t.today:n.date===ago?t.yesterday:f(n.date,{day:'numeric',month:'long'}))}</b> · ${esc(tr(n.place))}</small><span>${esc(tr(n.t).title)}</span></a>`).join('')}<a class="all" href="#noticias">${esc(t.newsAll)}</a></div>`;
 }
 $('newsMore').addEventListener('click',()=>{const n=newsDays;newsDays+=7;newsFeed();const h=document.querySelectorAll('.nday')[n];if(h){const a=h.querySelector('a,button');if(a)a.focus({preventScroll:true})}});
 $('newsList').addEventListener('click',e=>{const b=e.target.closest('[data-news-poll]');if(b)openPoll(b.dataset.newsPoll)});

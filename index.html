@@ -124,6 +124,7 @@ input:focus,select:focus{border-color:var(--blue)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done{background:var(--soft);border-radius:12px;padding:16px;font-weight:600}
+.tsbox:not(:empty){margin-top:10px}
 .privacy{max-width:860px}
 .privacy h3{margin-top:1.4em}
 .privacy table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
@@ -389,12 +390,13 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 const CFG={
   supabaseUrl:'https://uwmhiutbgvurpcgqwtwy.supabase.co',        // e.g. https://abcd1234.supabase.co  (EU region)
   supabaseKey:'sb_publishable_E6FIjA2OTzjOHVyVYrGE0A_QJrNeBjB',        // the project's publishable / anon key (safe to publish)
+  turnstileKey:'',       // Cloudflare Turnstile site key (public). Votes need it: the database checks the robot test
   controllerName:'',     // full name of the data controller (your partner)
   contactEmail:'covoz.eu@gmail.com',       // the page's own email, e.g. hola@covoz.eu
   postalAddress:'',      // optional: apartado de correos, never your home; leave empty to hide
   panel:false,           // true shows the owners' panel sign-up (needs name of controller + full privacy notice)
   hosting:'Cloudflare Pages (Cloudflare, Inc.)',
-  privacyVersion:'2026-12-25'
+  privacyVersion:'2026-12-27'
 };
 /* =================================================================== */
 
@@ -418,7 +420,7 @@ w2t:'Lado a lado, nunca sumados',w2:'Cada lado tiene su propio resultado. No mez
 w3t:'Independiente',w3:'No somos de ninguna marca, plataforma ni asociación. No es dueños contra clientes: es escuchar a los dos.',
 tag:'Pregunta de la semana',split:(a,b)=>`${a.toLocaleString('es-ES')} ${a===1?'dueño':'dueños'} · ${b.toLocaleString('es-ES')} ${b===1?'cliente':'clientes'}`,
 pickWho:'Primero elige de qué lado estás.',voted:'¡Gracias! Así va cada lado hasta ahora.',
-already:'Ya has votado en esta encuesta.',errVote:'No se ha podido guardar tu voto. Inténtalo de nuevo.',
+already:'Ya has votado en esta encuesta.',checking:'Comprobando y guardando tu voto…',tapBox:'Marca la casilla para confirmar que no eres un robot.',errRobot:'No hemos podido comprobar que no eres un robot. Inténtalo de nuevo o prueba con otro navegador.',errLimit:'Demasiados votos desde esta conexión hoy. Inténtalo mañana o con los datos móviles.',errClosed:'Esta encuesta ya no está abierta. Actualiza la página.',errVote:'No se ha podido guardar tu voto. Inténtalo de nuevo.',
 quickNote:'Encuesta online abierta, no representativa.',
 morePolls:'Más preguntas',morePollsLead:'Cada voto es anónimo: no pedimos nombre ni email para votar.',
 resTitle:'Resultados, lado a lado',resNote:'Dueños y clientes se cuentan por separado y nunca se suman. Encuestas online abiertas, no representativas.',
@@ -463,7 +465,7 @@ w2t:'Side by side, never added up',w2:'Each side has its own result. We never mi
 w3t:'Independent',w3:'We belong to no brand, platform or association. It is not owners against customers: it is listening to both.',
 tag:'Question of the week',split:(a,b)=>`${a.toLocaleString('en-GB')} ${a===1?'owner':'owners'} · ${b.toLocaleString('en-GB')} ${b===1?'customer':'customers'}`,
 pickWho:'First choose your side.',voted:'Thanks! Here is how each side is answering so far.',
-already:'You have already voted in this poll.',errVote:'Your vote could not be saved. Please try again.',
+already:'You have already voted in this poll.',checking:'Checking and saving your vote…',tapBox:'Tick the box to confirm you are not a robot.',errRobot:'We could not confirm that you are not a robot. Try again or use another browser.',errLimit:'Too many votes from this connection today. Try again tomorrow or use mobile data.',errClosed:'This poll is no longer open. Please refresh the page.',errVote:'Your vote could not be saved. Please try again.',
 quickNote:'Open online poll, not representative.',
 morePolls:'More questions',morePollsLead:'Every vote is anonymous: we don’t ask for a name or email to vote.',
 resTitle:'Results, side by side',resNote:'Owners and customers are counted separately and never added together. Open online polls, not representative.',
@@ -514,7 +516,7 @@ w2t:'Рядом, но никогда не вместе',w2:'У каждой ст
 w3t:'Независимо',w3:'Мы не принадлежим ни бренду, ни платформе, ни ассоциации. Это не владельцы против клиентов: мы слушаем обе стороны.',
 tag:'Вопрос недели',split:(a,b)=>`${a.toLocaleString('ru-RU')} ${plural('ru',a,['владелец','владельца','владельцев'])} · ${b.toLocaleString('ru-RU')} ${plural('ru',b,['клиент','клиента','клиентов'])}`,
 pickWho:'Сначала выберите свою сторону.',voted:'Спасибо! Вот как пока отвечает каждая сторона.',
-already:'Вы уже голосовали в этом опросе.',errVote:'Не удалось сохранить голос. Попробуйте ещё раз.',
+already:'Вы уже голосовали в этом опросе.',checking:'Проверяем и сохраняем ваш голос…',tapBox:'Поставьте галочку, чтобы подтвердить, что вы не робот.',errRobot:'Не удалось подтвердить, что вы не робот. Попробуйте ещё раз или откройте сайт в другом браузере.',errLimit:'Сегодня с этого подключения слишком много голосов. Попробуйте завтра или через мобильный интернет.',errClosed:'Этот опрос уже закрыт. Обновите страницу.',errVote:'Не удалось сохранить голос. Попробуйте ещё раз.',
 quickNote:'Открытый онлайн-опрос, не репрезентативный.',
 morePolls:'Другие вопросы',morePollsLead:'Каждый голос анонимен: для голосования мы не спрашиваем имя или email.',
 resTitle:'Результаты обеих сторон',resNote:'Владельцы и клиенты считаются отдельно и никогда не суммируются. Открытые онлайн-опросы, не репрезентативные.',
@@ -534,7 +536,7 @@ w2t:'Поруч, але ніколи разом',w2:'Кожна сторона �
 w3t:'Незалежно',w3:'Ми не належимо жодному бренду, платформі чи асоціації. Це не власники проти клієнтів: ми слухаємо обидві сторони.',
 tag:'Питання тижня',split:(a,b)=>`${a.toLocaleString('uk-UA')} ${plural('uk',a,['власник','власники','власників'])} · ${b.toLocaleString('uk-UA')} ${plural('uk',b,['клієнт','клієнти','клієнтів'])}`,
 pickWho:'Спершу оберіть свою сторону.',voted:'Дякуємо! Ось як поки відповідає кожна сторона.',
-already:'Ви вже голосували в цьому опитуванні.',errVote:'Не вдалося зберегти голос. Спробуйте ще раз.',
+already:'Ви вже голосували в цьому опитуванні.',checking:'Перевіряємо та зберігаємо ваш голос…',tapBox:'Поставте позначку, щоб підтвердити, що ви не робот.',errRobot:'Не вдалося підтвердити, що ви не робот. Спробуйте ще раз або відкрийте сайт в іншому браузері.',errLimit:'Сьогодні з цього підключення забагато голосів. Спробуйте завтра або через мобільний інтернет.',errClosed:'Це опитування вже закрите. Оновіть сторінку.',errVote:'Не вдалося зберегти голос. Спробуйте ще раз.',
 quickNote:'Відкрите онлайн-опитування, не репрезентативне.',
 morePolls:'Інші запитання',morePollsLead:'Кожен голос анонімний: для голосування ми не питаємо ім’я чи email.',
 resTitle:'Результати обох сторін',resNote:'Власники й клієнти рахуються окремо й ніколи не додаються. Відкриті онлайн-опитування, не репрезентативні.',
@@ -681,7 +683,8 @@ function privacyPolls(){
 <p class="note">Versión ${esc(CFG.privacyVersion)}</p>
 <p>Covoz es un proyecto independiente de datos: sin actividad comercial, sin ingresos y sin publicidad.</p>
 <h3>Responsable y contacto</h3><p>Covoz · ${e}</p>
-<h3>Votar</h3><p>Para votar no pedimos nombre, email ni ningún otro dato personal. Guardamos solo la opción elegida, el lado que indicas (dueño/a o cliente), la fecha y la provincia si decides indicarla. No usamos cookies de seguimiento ni herramientas de analítica. Tu navegador guarda en su almacenamiento local el idioma, tu lado, tu provincia y en qué encuestas has votado, para que no votes dos veces; puedes borrarlo desde tu navegador.</p>
+<h3>Votar</h3><p>Para votar no pedimos nombre, email ni ningún otro dato personal. Guardamos solo la opción elegida, el lado que indicas (dueño/a o cliente), la fecha y la provincia si decides indicarla. No usamos cookies de seguimiento ni herramientas de analítica. Tu navegador guarda en su almacenamiento local el idioma, tu lado, tu provincia y en qué encuestas has votado, con un código aleatorio distinto para cada encuesta, para que no votes dos veces; puedes borrarlo desde tu navegador. Guardamos ese código aparte, sin tu respuesta ni la hora.</p>
+<h3>Protección contra votos repetidos y robots</h3><p>Al votar, Cloudflare Turnstile comprueba que no eres un robot. Para ello recibe tu dirección IP y datos técnicos de tu navegador; Cloudflare explica su uso en su <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">política de Turnstile</a>. Además, limitamos los votos por encuesta y día desde una misma conexión. Para contarlos guardamos tu dirección IP solo seudonimizada, transformada con una clave que cambia cada día, sin unirla a tu respuesta, y la borramos al terminar el día. Base legal: interés legítimo en evitar votos fraudulentos (art. 6.1.f RGPD). Puedes oponerte escribiendo a ${e}.</p>
 <h3>Datos técnicos</h3><p>Como en cualquier web, al visitarla tu navegador envía tu dirección IP y datos técnicos (tipo de navegador, hora) a nuestros proveedores: Cloudflare (alojamiento web) y Supabase (base de datos alojada en la UE, Irlanda). Pueden guardarlos durante un tiempo breve en sus registros de seguridad y funcionamiento. No los usamos para identificarte ni los unimos a tu voto. Base legal: interés legítimo en que la web funcione y sea segura (art. 6.1.f RGPD). Si hubiera acceso desde fuera del EEE, se ampara en las cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.</p>
 <h3>Resultados</h3><p>Solo publicamos totales por respuesta y por lado. Nunca se venden ni se ceden datos.</p>
 <h3>Tus derechos</h3><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${e}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
@@ -690,7 +693,8 @@ function privacyPolls(){
 <p class="note">Версия ${esc(CFG.privacyVersion)}</p>
 <p>Covoz — независимый проект по сбору данных: без коммерческой деятельности, без доходов и без рекламы.</p>
 <h3>Ответственный и контакт</h3><p>Covoz · ${e}</p>
-<h3>Голосование</h3><p>Для голосования мы не спрашиваем имя, email или другие личные данные. Мы сохраняем только выбранный вариант, указанную вами сторону (владелец или клиент), дату и провинцию, если вы решите её указать. Мы не используем cookie для отслеживания и инструменты аналитики. Ваш браузер хранит в локальном хранилище язык, вашу сторону, провинцию и опросы, в которых вы голосовали, чтобы вы не проголосовали дважды; это можно удалить в настройках браузера.</p>
+<h3>Голосование</h3><p>Для голосования мы не спрашиваем имя, email или другие личные данные. Мы сохраняем только выбранный вариант, указанную вами сторону (владелец или клиент), дату и провинцию, если вы решите её указать. Мы не используем cookie для отслеживания и инструменты аналитики. Ваш браузер хранит в локальном хранилище язык, вашу сторону, провинцию и опросы, в которых вы голосовали, со случайным кодом, разным для каждого опроса, чтобы вы не проголосовали дважды; это можно удалить в настройках браузера. Мы храним этот код отдельно, без вашего ответа и времени.</p>
+<h3>Защита от повторных голосов и роботов</h3><p>При голосовании Cloudflare Turnstile проверяет, что вы не робот. Для этого сервис получает ваш IP-адрес и технические данные браузера; подробности — в <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">политике Turnstile</a>. Мы также ограничиваем число голосов в день в каждом опросе с одного подключения. Для подсчёта мы храним ваш IP-адрес только в зашифрованном виде с ключом, который меняется каждый день, не связываем его с вашим ответом и удаляем по окончании дня. Правовое основание: законный интерес в предотвращении накрутки голосов (ст. 6(1)(f) GDPR). Вы можете возразить, написав на ${e}.</p>
 <h3>Технические данные</h3><p>Как и на любом сайте, при посещении ваш браузер передаёт IP-адрес и технические данные (тип браузера, время) нашим поставщикам: Cloudflare (хостинг сайта) и Supabase (база данных в ЕС, Ирландия). Они могут недолго хранить их в журналах безопасности и работы. Мы не используем их, чтобы установить вашу личность, и не связываем с вашим голосом. Правовое основание: законный интерес в работающем и безопасном сайте (ст. 6(1)(f) GDPR). Доступ из-за пределов ЕЭЗ, если он есть, основан на стандартных договорных условиях или Рамочной программе защиты данных ЕС–США.</p>
 <h3>Результаты</h3><p>Мы публикуем только итоги по каждому ответу и по каждой стороне. Данные никогда не продаются и не передаются.</p>
 <h3>Ваши права</h3><p>Вы можете воспользоваться правами на доступ, исправление, удаление, возражение, ограничение и переносимость, написав на ${e}. Вы также можете подать жалобу в Испанское агентство по защите данных (aepd.es) или в орган вашей страны.</p>
@@ -700,7 +704,8 @@ function privacyPolls(){
 <p class="note">Версія ${esc(CFG.privacyVersion)}</p>
 <p>Covoz — незалежний проєкт зі збору даних: без комерційної діяльності, без доходів і без реклами.</p>
 <h3>Відповідальна особа й контакт</h3><p>Covoz · ${e}</p>
-<h3>Голосування</h3><p>Для голосування ми не питаємо ім’я, email чи інші особисті дані. Ми зберігаємо лише обраний варіант, вказану вами сторону (власник або клієнт), дату й провінцію, якщо ви вирішите її вказати. Ми не використовуємо cookie для відстеження та інструменти аналітики. Ваш браузер зберігає в локальному сховищі мову, вашу сторону, провінцію й опитування, у яких ви голосували, щоб ви не проголосували двічі; це можна видалити в налаштуваннях браузера.</p>
+<h3>Голосування</h3><p>Для голосування ми не питаємо ім’я, email чи інші особисті дані. Ми зберігаємо лише обраний варіант, вказану вами сторону (власник або клієнт), дату й провінцію, якщо ви вирішите її вказати. Ми не використовуємо cookie для відстеження та інструменти аналітики. Ваш браузер зберігає в локальному сховищі мову, вашу сторону, провінцію й опитування, у яких ви голосували, з випадковим кодом, різним для кожного опитування, щоб ви не проголосували двічі; це можна видалити в налаштуваннях браузера. Ми зберігаємо цей код окремо, без вашої відповіді та часу.</p>
+<h3>Захист від повторних голосів і роботів</h3><p>Під час голосування Cloudflare Turnstile перевіряє, що ви не робот. Для цього сервіс отримує вашу IP-адресу й технічні дані браузера; подробиці — у <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">політиці Turnstile</a>. Ми також обмежуємо кількість голосів на день у кожному опитуванні з одного підключення. Для підрахунку ми зберігаємо вашу IP-адресу лише в зашифрованому вигляді з ключем, який змінюється щодня, не пов’язуємо її з вашою відповіддю та видаляємо наприкінці дня. Правова підстава: законний інтерес у запобіганні накрутці голосів (ст. 6(1)(f) GDPR). Ви можете заперечити, написавши на ${e}.</p>
 <h3>Технічні дані</h3><p>Як і на будь-якому сайті, під час відвідування ваш браузер передає IP-адресу й технічні дані (тип браузера, час) нашим постачальникам: Cloudflare (хостинг сайту) і Supabase (база даних в ЄС, Ірландія). Вони можуть недовго зберігати їх у журналах безпеки й роботи. Ми не використовуємо їх, щоб встановити вашу особу, і не пов’язуємо з вашим голосом. Правова підстава: законний інтерес у працюючому й безпечному сайті (ст. 6(1)(f) GDPR). Доступ з-поза меж ЄЕЗ, якщо він є, ґрунтується на стандартних договірних умовах або Рамковій програмі захисту даних ЄС–США.</p>
 <h3>Результати</h3><p>Ми публікуємо лише підсумки за кожною відповіддю й кожною стороною. Дані ніколи не продаються й не передаються.</p>
 <h3>Ваші права</h3><p>Ви можете скористатися правами на доступ, виправлення, видалення, заперечення, обмеження й перенесення, написавши на ${e}. Ви також можете подати скаргу до Іспанського агентства із захисту даних (aepd.es) або до органу вашої країни.</p>
@@ -710,7 +715,8 @@ function privacyPolls(){
 <p class="note">Version ${esc(CFG.privacyVersion)}</p>
 <p>Covoz is an independent data project: no commercial activity, no revenue and no advertising.</p>
 <h3>Controller and contact</h3><p>Covoz · ${e}</p>
-<h3>Voting</h3><p>To vote we ask for no name, email or other personal data. We store only the option chosen, the side you pick (owner or customer), the date, and your province if you choose to give it. We use no tracking cookies or analytics tools. Your browser keeps your language, side, province and the polls you voted in in its local storage, so you don’t vote twice; you can clear it in your browser.</p>
+<h3>Voting</h3><p>To vote we ask for no name, email or other personal data. We store only the option chosen, the side you pick (owner or customer), the date, and your province if you choose to give it. We use no tracking cookies or analytics tools. Your browser keeps your language, side, province and the polls you voted in in its local storage, with a random code that is different for each poll, so you don’t vote twice; you can clear it in your browser. We keep that code separately, without your answer or the time.</p>
+<h3>Protection against repeat votes and robots</h3><p>When you vote, Cloudflare Turnstile checks that you are not a robot. For this it receives your IP address and technical data from your browser; Cloudflare explains its use in its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile policy</a>. We also limit the votes per poll and day from one connection. To count them we store your IP address only in scrambled form, with a key that changes every day, never linked to your answer, and we delete it when the day ends. Legal basis: legitimate interest in preventing fraudulent votes (Art. 6(1)(f) GDPR). You can object by writing to ${e}.</p>
 <h3>Technical data</h3><p>As with any website, your browser sends your IP address and technical data (browser type, time) to our providers: Cloudflare (web hosting) and Supabase (database hosted in the EU, Ireland). They may keep it briefly in their security and operations logs. We do not use it to identify you or link it to your vote. Legal basis: legitimate interest in a working, secure website (Art. 6(1)(f) GDPR). Any access from outside the EEA relies on standard contractual clauses or the EU-US Data Privacy Framework.</p>
 <h3>Results</h3><p>We only publish totals per answer and per side. Data is never sold or shared.</p>
 <h3>Your rights</h3><p>You can exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to ${e}. You can also complain to the Spanish Data Protection Agency (aepd.es) or the authority in your country.</p>
@@ -833,15 +839,43 @@ $('navPolls').addEventListener('click',e=>{e.preventDefault();if(wide.matches){c
 function fromHash(){const id=decodeURIComponent(location.hash.slice(1));if(id&&polls.some(x=>x.id===id))openPoll(id)}
 window.addEventListener('hashchange',fromHash);
 
+/* Robot check (Cloudflare Turnstile). Loaded only when someone votes; shows a box only if Cloudflare has doubts. */
+const newCode=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return[...b].map((x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join('')};
+let tsScript;
+function loadTurnstile(){
+  return tsScript??=new Promise((ok,no)=>{const s=document.createElement('script');
+    s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.onload=()=>ok(window.turnstile);s.onerror=()=>{tsScript=null;s.remove();no(new Error('robot'))};document.head.append(s)});
+}
+async function humanToken(card,onBox){
+  const ts=await loadTurnstile(),box=document.createElement('div');box.className='tsbox';card.querySelector('.msg').after(box);
+  let id,timer;
+  try{return await new Promise((ok,no)=>{
+    const fail=()=>no(new Error('robot'));timer=setTimeout(fail,20000);
+    id=ts.render(box,{sitekey:CFG.turnstileKey,action:'vote',appearance:'interaction-only',language:lang,callback:ok,
+      'before-interactive-callback':()=>{clearTimeout(timer);onBox()},'error-callback':fail,'timeout-callback':fail,'unsupported-callback':fail});
+  })}finally{clearTimeout(timer);if(id!==undefined)ts.remove(id);box.remove()}
+}
+
 async function vote(pid,oid,btn){
   const t=T[lang],card=btn.closest('.poll'),msg=card.querySelector('.msg');
   if(mine[pid]){msg.textContent=t.already;return}
   if(!who){msg.textContent=t.pickWho;const d=card.querySelector('.dsides button');(d||$('who').querySelector('button')).focus();return}
   card.querySelectorAll('.opt').forEach(b=>b.disabled=true);
   try{
-    if(LIVE)await api('/rest/v1/votes',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({poll_id:pid,option_id:oid,voter_type:who,region:region||null})});
-    mine[pid]={o:oid,w:who};store.set('votes',mine);setCount(pid,oid,who,1);render();reveal(pid);
-  }catch(e){card.querySelectorAll('.opt').forEach(b=>b.disabled=false);msg.textContent=t.errVote}
+    const side=who,saved={o:oid,w:side};
+    if(LIVE){
+      msg.textContent=t.checking;
+      const token=await humanToken(card,()=>{msg.textContent=t.tapBox});
+      msg.textContent=t.checking;
+      /* One random code per poll, kept before sending: if the answer gets lost, trying again can't count twice. */
+      const codes=store.get('codes',{}),sent=codes[pid]??={k:newCode(),o:oid,w:side};store.set('codes',codes);
+      const res=await api('/rest/v1/rpc/cast_vote',{method:'POST',body:JSON.stringify({p_poll:pid,p_option:oid,p_side:side,p_region:region||null,p_code:sent.k,p_token:token})});
+      if(res==='duplicate'){mine[pid]={o:sent.o,w:sent.w};store.set('votes',mine);await load();return}
+      if(res!=='ok'){delete codes[pid];store.set('codes',codes);throw new Error(res)}
+    }
+    mine[pid]=saved;store.set('votes',mine);setCount(pid,saved.o,saved.w,1);render();reveal(pid);
+  }catch(e){card.querySelectorAll('.opt').forEach(b=>b.disabled=false);msg.textContent={robot:t.errRobot,limit:t.errLimit,closed:t.errClosed}[e.message]||t.errVote}
 }
 
 document.addEventListener('click',e=>{

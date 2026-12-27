@@ -7,6 +7,7 @@
 <title>Covoz · Dos lados de la barra</title>
 <meta name="claude:search" content="Covoz, a bilingual Spanish and English poll site where bar and restaurant owners and their customers answer the same short questions. Results show both sides side by side, never as one total. Owners can join a verified panel through a sign-up form with GDPR consent boxes and a full privacy notice. Bold indigo and white design with coral accents and a two speech-bubble logo.">
 <meta name="description" content="Covoz: dos lados de la barra. Dueños de bares y restaurantes y sus clientes responden las mismas preguntas y ven los datos lado a lado. The same short polls for bar owners and their customers, results side by side.">
+<script>/* winter look: on until the day below (first day of spring), then the page goes back to normal by itself */if(new Date()<new Date('2027-03-20T00:00:00+01:00'))document.documentElement.classList.add('winter')</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#101216);--ink:light-dark(#111318,#f2f3f6);--mute:light-dark(#555b66,#a9afbb);
@@ -192,6 +193,21 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 @keyframes dim{from{opacity:.2}}
 @keyframes up{from{transform:translateY(46px)}}
 @keyframes tw{50%{opacity:.3}}
+/* ---- winter look: only when <html> has class "winter" ---- */
+.snow,.street,.cap{display:none}
+.winter{--soft:light-dark(#e4eefb,#141c2c);--line:light-dark(#d3dfef,#2a3446);--bar:light-dark(#dbe5f3,#263146)}
+.winter .cap{display:inline}
+.winter .hero{position:relative;background:linear-gradient(#2a1fb0,#4535f0 75%)}
+.winter .hero>.wrap{position:relative;padding-bottom:28px}
+.winter .snow{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;left:0;right:0;top:-1260px;bottom:0}
+.snow i:first-child{opacity:.4;background:radial-gradient(circle at 40px 60px,#fff 2px,transparent 2.6px),radial-gradient(circle at 190px 150px,#fff 1.6px,transparent 2.2px),radial-gradient(circle at 110px 260px,#fff 2.2px,transparent 2.8px),radial-gradient(circle at 260px 350px,#fff 1.6px,transparent 2.2px);background-size:310px 420px}
+.snow i:last-child{opacity:.6;background:radial-gradient(circle at 70px 90px,#fff 3.4px,transparent 4.2px),radial-gradient(circle at 330px 240px,#fff 3px,transparent 3.8px),radial-gradient(circle at 210px 520px,#fff 3.6px,transparent 4.4px);background-size:430px 630px}
+.mo .snow i{animation:snow 34s cubic-bezier(.25,.45,.5,1) both}.mo .snow i:last-child{animation-duration:24s}
+@keyframes snow{from{transform:none}to{transform:translateY(1260px)}}
+.winter .street{display:block;position:relative;width:100%;height:clamp(104px,12vw,160px);margin-bottom:-1px}
+.street .hill{fill:light-dark(#c3cdfb,#343b66)}.street .front{fill:var(--bg)}
+.scene .ch{overflow:visible}
 /* poll dialog for the polls in the side panel */
 .pdlg{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%;max-height:92vh;overflow:visible}
 .pdlg::backdrop{background:rgb(10 12 30/.55)}
@@ -265,7 +281,7 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 <div class="banner" id="demoBanner" hidden data-i18n="demo"></div>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="Covoz">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#4535f0"/><path d="M11 13h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2l-5 2 1.6-2.6A3 3 0 0 1 8 22v-6a3 3 0 0 1 3-3z" fill="#ff6a4d"/><path d="M21 7h2a3 3 0 0 1 3 3v12a3 3 0 0 1-1.6 2.4L26 27l-5-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="20.3" cy="10.6" r=".9" fill="#4535f0"/><circle cx="22" cy="10.6" r=".9" fill="#4535f0"/><circle cx="23.7" cy="10.6" r=".9" fill="#4535f0"/></svg>
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#4535f0"/><path d="M11 13h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2l-5 2 1.6-2.6A3 3 0 0 1 8 22v-6a3 3 0 0 1 3-3z" fill="#ff6a4d"/><path d="M21 7h2a3 3 0 0 1 3 3v12a3 3 0 0 1-1.6 2.4L26 27l-5-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="20.3" cy="10.6" r=".9" fill="#4535f0"/><circle cx="22" cy="10.6" r=".9" fill="#4535f0"/><circle cx="23.7" cy="10.6" r=".9" fill="#4535f0"/><path class="cap" d="M0 9a9 9 0 0 1 9-9h16a9 9 0 0 1 9 9c0 3-4 3-4.5 0-.5-2-3.5-2-4 0-.7 4-5.5 4-6 0-.4-2-3.5-2-4 0-.6 2.5-4.5 2.5-5 0-.5-2-3-2-3.5 0C6.5 12.5 0 13 0 9z" fill="#fff" stroke="#b9c8ee"/></svg>
     covoz</a>
   <nav>
     <a href="#" id="navPolls" data-i18n="navPolls"></a>
@@ -288,7 +304,7 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 <dialog class="pdlg" id="pollDlg" aria-labelledby="dlgQ"><button type="button" class="dlgX" id="dlgX">×</button><div id="dlgBody"></div></dialog>
 <main id="top">
 <nav class="ntop" id="newsTop" aria-labelledby="navNews" hidden></nav>
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="snow" aria-hidden="true"><i></i><i></i></div><div class="wrap">
   <div class="intro">
     <div class="talk" id="talk" aria-hidden="true"><span id="chC"></span><div class="says"><div class="sy sy1" data-i18n="talk1"></div><div class="sy sy2" data-i18n="talk2"></div></div><span id="chD"></span></div>
     <h1 data-i18n="heroTitle"></h1>
@@ -309,7 +325,7 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
     </div>
   </div>
   <div class="feat" id="feat"><div class="scene" id="scene" aria-hidden="true" hidden></div><div id="featured"></div></div>
-</div></div>
+</div><svg class="street" id="street" viewBox="0 0 1600 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
 
 <div class="wrap why">
   <div><h3 data-i18n="w1t"></h3><p data-i18n="w1"></p></div>
@@ -598,6 +614,14 @@ function tally(p,side){const c=counts[p.id]||{};let tot=0;const v=optsFor(p,side
 /* Coral (c, the customer) and Blanco (d, the owner), drawn as inline SVG. mood: look x/y, brow tilt, inner hand x/y, outer hand x/y */
 const CAST={c:{W:290,H:410,fill:'#ff6a4d',arm:'#e9512f',eye:'#fff',dir:1},d:{W:280,H:540,fill:'#fff',arm:'#cfc9ff',eye:'#dcd8ff',dir:-1}};
 const MOOD={talk:[.9,-.1,-5,190,-255,-178,-120],you:[0,-.1,-5,190,-330,-190,-330]};
+const WINTER=document.documentElement.classList.contains('winter');
+/* knitted hat and scarf, drawn over the body */
+function woolly(who){
+  if(!WINTER)return '';
+  const H=CAST[who].H,W=CAST[who].W/2,c=who==='c'?'#ffd27a':'#2db574',k=who==='c'?'#e0a63c':'#1c8a55',y=who==='c'?-152:-292,q=who==='c'?-1:1;
+  return `<path d="M${q*50-26} ${y+20}h52l${q*8} 112h-56z" fill="${k}"/><path d="M${-W-5} ${y+4}Q0 ${y+38} ${W+5} ${y+4}V${y+44}Q0 ${y+80} ${-W-5} ${y+44}z" fill="${c}"/>
+<path d="M${-W+12} ${-H+8}Q${-W+14} ${-H-112} 0 ${-H-112}T${W-12} ${-H+8}z" fill="${c}"/><path d="M-62 ${-H}Q-58 ${-H-70} -26 ${-H-106}M0 ${-H}V${-H-108}M62 ${-H}Q58 ${-H-70} 26 ${-H-106}" fill="none" stroke="${k}" stroke-width="9"/><circle cy="${-H-116}" r="32" fill="#fff"/><rect x="${-W-4}" y="${-H-14}" width="${2*W+8}" height="46" rx="23" fill="#fff"/>`;
+}
 function chr(who,mood,attrs){
   const a=CAST[who],[lx,ly,bt,ix,iy,ox,oy]=MOOD[mood],{W,H,dir:D}=a,k='#1b1446',f=n=>Math.round(n),fx=f(24*lx*D),ey=-H+130,sy=-H+(who==='d'?275:235),up=who==='d'?-130:0;
   const eye=x=>`<g class="eye"><circle cx="${fx+x}" cy="${ey}" r="34" fill="${a.eye}"/><circle cx="${f(fx+x+D*lx*13)}" cy="${f(ey+ly*13)}" r="16" fill="${k}"/><circle cx="${f(fx+x+D*lx*13+5)}" cy="${f(ey+ly*13-6)}" r="5" fill="#fff"/></g>`;
@@ -607,9 +631,9 @@ function chr(who,mood,attrs){
   const body=who==='c'?`${top}Q${W/2} -20 ${W/2-70} -20H${-W/2+80}L${-W/2-50} 14L${-W/2+8} -62Q${-W/2} -75 ${-W/2} -90${end}`:`${top}Q${W/2} -75 ${W/2-8} -62L${W/2+50} 14L${W/2-80} -20H${-W/2+70}Q${-W/2} -20 ${-W/2} -90${end}`;
   const apron=who==='d'?`<path d="M-140 -235H140V-90Q140 -20 70 -20H-70Q-140 -20 -140 -90z" fill="${k}"/><g fill="#fff"><circle cx="-34" cy="-150" r="12"/><circle cy="-150" r="12"/><circle cx="34" cy="-150" r="12"/></g>`:'';
   const m=ey+78;
-  return `<svg class="ch ${who}" ${attrs}>${hand(ox,oy,-1)}<path d="${body}" fill="${a.fill}"/>${apron}${eye(-44)}${eye(44)}${brow(-44,1)}${brow(44,-1)}<path class="mth" d="M${fx-38} ${m}Q${fx} ${m+14} ${fx+38} ${m}Q${fx} ${m+66} ${fx-38} ${m}z" fill="${k}" stroke="${k}" stroke-width="9" stroke-linejoin="round"/>${hand(ix,iy,1)}</svg>`;
+  return `<svg class="ch ${who}" ${attrs}>${hand(ox,oy,-1)}<path d="${body}" fill="${a.fill}"/>${apron}${woolly(who)}${eye(-44)}${eye(44)}${brow(-44,1)}${brow(44,-1)}<path class="mth" d="M${fx-38} ${m}Q${fx} ${m+14} ${fx+38} ${m}Q${fx} ${m+66} ${fx-38} ${m}z" fill="${k}" stroke="${k}" stroke-width="9" stroke-linejoin="round"/>${hand(ix,iy,1)}</svg>`;
 }
-const peek=who=>`<div class="peek ${who==='c'?'cu':'ow'}" aria-hidden="true">${chr(who,'you',`viewBox="-230 ${who==='c'?-430:-560} 460 288"`)}</div>`;
+const peek=who=>`<div class="peek ${who==='c'?'cu':'ow'}" aria-hidden="true">${chr(who,'you',WINTER?`viewBox="-290 ${who==='c'?-568:-698} 580 363"`:`viewBox="-230 ${who==='c'?-430:-560} 460 288"`)}</div>`;
 
 function pollCard(p,featured){
   const t=T[lang],q=pq(p),my=mine[p.id],done=!!my;
@@ -936,19 +960,19 @@ const SCENES={mercado:()=>`<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2
 <rect width="640" height="250" fill="#2a1fb0"/>
 <g fill="#4535f0"><path d="M14 196C40 110 96 74 176 80c-36 20-52 58-56 116z"/><path d="M190 196c44-60 132-60 176 0z"/><path d="M428 128h196v10H428z"/>${[432,464,496,528,560,592,616].map(x=>`<path d="M${x} 130h7v66h-7z"/>`).join('')}</g>
 <g fill="none" stroke="#4535f0" stroke-width="7">${[436,468,500,532,564,596].map(x=>`<path d="M${x} 130q14-22 28 0"/>`).join('')}</g>
-<rect y="196" width="640" height="54" fill="#1b1280"/>
+${WINTER?`<path d="M0 190Q90 178 200 188T420 186T640 190V250H0z" fill="#e8edff"/><path d="M0 232Q170 216 340 230T640 226V250H0z" fill="#c3cdfb"/><g fill="#fff">${[[20,60],[70,30],[118,72],[178,22],[222,64],[286,34],[318,76],[346,48],[384,84],[436,20],[500,66],[556,24],[612,70],[300,120],[222,108]].map((f,i)=>`<circle cx="${f[0]}" cy="${f[1]}" r="${i%3?2:3}"/>`).join('')}</g>`:'<rect y="196" width="640" height="54" fill="#1b1280"/>'}
 <path d="M0 14Q160 74 304 14Q470 78 640 10" fill="none" stroke="#a9a2f5" stroke-width="2"/>
 ${BULBS.map((b,i)=>`<circle class="bulb" style="--i:${i}" cx="${b[0]}" cy="${b[1]+5}" r="6.5" fill="#ffd27a"/>`).join('')}
 <g><path d="M34 104h164v116H34z" fill="#17123a"/><path d="M46 124h140v54H46z" fill="#ffc56b"/><circle cx="84" cy="146" r="12" fill="#17123a"/><path d="M69 178v-8a13 13 0 0 1 13-13h4a13 13 0 0 1 13 13v8z" fill="#17123a"/>
 <g stroke="#b5651d" stroke-width="6" stroke-linecap="round"><path d="M128 174v-26M142 174v-32M156 174v-24"/></g><path d="M118 162h48l-6 16h-36z" fill="#fff"/>
 ${[0,1,2,3,4,5].map(i=>`<path d="M${26+i*30} 82h30v26a15 13 0 0 1-30 0z" fill="${i%2?'#fff':'#ff6a4d'}"/>`).join('')}
-<text x="116" y="207" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="#ffc56b">CHURROS</text></g>
-<g><path d="M249 206h12v14h-12z" fill="#17123a"/><path d="M255 84l28 52h-13l24 44h-13l20 30h-92l20-30h-13l24-44h-13z" fill="#2db574"/><circle class="bulb" style="--i:4" cx="255" cy="82" r="8" fill="#ffd27a"/></g>
+<text x="116" y="207" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="#ffc56b">CHURROS</text>${WINTER?'<path d="M22 86Q20 68 44 70Q70 58 100 68Q134 56 162 68Q212 62 210 86Q204 96 194 86Q180 80 170 88Q158 98 148 86Q120 80 108 88Q94 98 84 86Q66 80 54 88Q30 98 22 86z" fill="#fff"/>':''}</g>
+<g><path d="M249 206h12v14h-12z" fill="#17123a"/><path d="M255 84l28 52h-13l24 44h-13l20 30h-92l20-30h-13l24-44h-13z" fill="#2db574"/>${WINTER?'<path d="M255 84l18 34q-9 7-18 0q-9 7-18 0zM236 146q9 8 19 1q10 7 19-1l10 19q-14 9-29 1q-15 8-29-1z" fill="#fff"/>':''}<circle class="bulb" style="--i:4" cx="255" cy="82" r="8" fill="#ffd27a"/></g>
 <g class="visitor"><g class="hop">${chr('c','talk','x="208" y="112" width="86" height="112" viewBox="-230 -580 460 600"')}</g></g>
 <g class="truck"><g class="body"><path d="M352 98h250a16 16 0 0 1 16 16v82a14 14 0 0 1-14 14H336a14 14 0 0 1-14-14v-50a48 48 0 0 1 30-48z" fill="#ff6a4d"/><path d="M362 114h32v42h-56v-8a36 36 0 0 1 24-34z" fill="#d6d1ff"/><rect x="322" y="184" width="12" height="12" rx="3" fill="#ffd27a"/>
-<svg x="418" y="114" width="180" height="52" viewBox="0 0 180 52"><rect width="180" height="52" rx="4" fill="#8f3a35"/><rect class="glow" width="180" height="52" rx="4" fill="#ffc56b"/><g class="vend">${chr('d','talk','x="34" y="4" width="77" height="100" viewBox="-230 -580 460 600"')}</g></svg>
+<svg x="418" y="114" width="180" height="52" viewBox="0 0 180 52"><rect width="180" height="52" rx="4" fill="#8f3a35"/><rect class="glow" width="180" height="52" rx="4" fill="#ffc56b"/><g class="vend">${chr('d','talk',WINTER?'x="38" y="1" width="69" height="108" viewBox="-230 -700 460 720"':'x="34" y="4" width="77" height="100" viewBox="-230 -580 460 600"')}</g></svg>
 <g class="hatch"><path d="M412 106h192l8 17H404z" fill="#fff"/><path d="M404 123h208v3H404z" fill="#d6d1ff"/></g>
-<text x="508" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="#fff">FOOD TRUCK</text></g>
+<text x="508" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="#fff">FOOD TRUCK</text>${WINTER?'<path d="M344 102Q346 88 370 90Q420 80 470 88Q530 78 580 88Q620 86 620 106Q612 116 602 106Q560 100 540 107Q524 114 508 105Q440 100 420 106Q404 114 390 104Q352 114 344 102z" fill="#fff"/>':''}</g>
 ${[372,566].map(x=>`<g class="wh"><circle cx="${x}" cy="212" r="21" fill="#17123a"/><circle cx="${x}" cy="212" r="9" fill="#d6d1ff"/><path d="M${x-15} 212h30M${x} 197v30" stroke="#d6d1ff" stroke-width="3"/></g>`).join('')}</g>
 </svg>`};
 let sceneId='';
@@ -958,6 +982,16 @@ function setScene(){
   const s=$('scene');s.hidden=!id;$('feat').classList.toggle('hasScene',!!id);s.innerHTML=id?SCENES[id]():'';s.className='scene wait';
   sceneSeen.disconnect();if(id)sceneSeen.observe(s);
 }
+/* winter street at the foot of the first block: bars with lit windows, drawn once */
+if(WINTER)$('street').innerHTML=(()=>{
+  const lit='#ffd27a',wall=['#1b1280','#21168f','#170f6e'],sign={2:'BAR',5:'CAFÉ',7:'TAPAS',9:'BAR',12:'CAFÉ'};let x=-10,o='';
+  [118,92,104,130,84,108,96,122,88,112,134,94,106,120,90].forEach((h,i)=>{
+    const w=108,t=160-h,mid=x+w/2;
+    o+=`<path d="M${x} 160V${t+20}L${mid} ${t-8}L${x+w} ${t+20}V160z" fill="${wall[i%3]}"/><path d="M${x-6} ${t+24}Q${x-4} ${t+14} ${mid} ${t-15}Q${x+w+4} ${t+14} ${x+w+6} ${t+24}Q${x+w-8} ${t+30} ${x+w-18} ${t+18}L${mid} ${t+2}L${x+18} ${t+18}Q${x+8} ${t+30} ${x-6} ${t+24}z" fill="#eef1ff"/>`;
+    if(sign[i])o+=`<text x="${mid}" y="${t+43}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#fff">${sign[i]}</text><path d="M${x+14} ${t+52}h80v34h-80z" fill="${lit}"/><path d="M${x+40} ${t+52}v34M${x+68} ${t+52}v34" stroke="${wall[i%3]}" stroke-width="4"/>`;
+    else o+=[[22,36],[66,36],[22,64],[66,64]].map(([a,b],n)=>`<rect x="${x+a}" y="${t+b}" width="20" height="18" rx="2" fill="${(i*3+n)%5<2?lit:'#4a3fd0'}"/>`).join('');
+    x+=w});
+  return o+'<path class="hill" d="M0 132Q170 112 380 130T800 126T1220 132T1600 122V160H0z"/><path class="front" d="M0 146Q260 126 560 146T1080 144T1600 142V160H0z"/>'})();
 /* 2. Coral and Blanco talk once when the page opens */
 $('chC').innerHTML=chr('c','talk','viewBox="-230 -580 460 600"');$('chD').innerHTML=chr('d','talk','viewBox="-230 -580 460 600"');
 $('talk').classList.add('play');

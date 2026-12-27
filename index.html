@@ -200,6 +200,22 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 .dsides [aria-pressed=true]::before{content:"✓ "}
 .dsides [aria-pressed=true][data-dside=owner]{background:var(--blue);color:#fff}.dsides [aria-pressed=true][data-dside=customer]{background:var(--coral);color:var(--oncoral)}
 .sgrp .star{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;display:block}
+/* news feed, one block per day */
+.nday{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px clamp(20px,4vw,56px);border-top:3px solid var(--ink);padding:18px 0 34px}
+.nday h3{margin:0;font-size:22px;font-weight:820;position:sticky;top:78px;align-self:start}
+.nday h3 small{display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--mute);margin-top:4px}
+.nday ul{list-style:none;margin:0;padding:0}
+.nday li+li{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.nplace{margin:0 0 3px;font-size:14px;font-weight:700;color:var(--red)}
+.nday h4{margin:0 0 5px;font-size:20px;line-height:1.22;font-weight:780;letter-spacing:-.01em;text-wrap:balance}
+.nday li>p{max-width:66ch}.ntext{margin:0}
+.nlinks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:8px 0 0;font-size:15px}
+.nlinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:3px}
+.nvote{border:2px solid var(--blue);background:var(--pick);color:var(--ink);border-radius:18px;min-height:44px;padding:8px 16px;font-weight:700;text-align:start;line-height:1.3;cursor:pointer}
+.nvote:hover{background:light-dark(#e2e5ff,#30365a)}
+.nmore{border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;min-height:48px;padding:10px 22px;font-weight:750;cursor:pointer}
+#noticias .note{margin-bottom:26px;font-size:15px}
+@media(max-width:760px){.nday{grid-template-columns:minmax(0,1fr);gap:14px}.nday h3{position:static}}
 /* side panel: polls grouped by side */
 .sideBtn{display:none;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--pick);color:var(--ink);font:700 14px/1 inherit;padding:10px 14px;min-height:40px;border-radius:999px;cursor:pointer}
 .sideBtn svg{flex:none}
@@ -239,6 +255,7 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
     covoz</a>
   <nav>
     <a href="#" id="navPolls" data-i18n="navPolls"></a>
+    <a href="#noticias" id="navNews" data-i18n="navNews" hidden></a>
     <a href="#resultados" data-i18n="navResults"></a>
     <a href="#unete" id="navJoin" data-i18n="navJoin"></a>
     <a href="#privacidad" data-i18n="navPrivacy"></a>
@@ -285,6 +302,11 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
   <div><h3 data-i18n="w3t"></h3><p data-i18n="w3"></p></div>
 </div>
 
+<section id="noticias" hidden><div class="wrap">
+  <h2 data-i18n="newsTitle"></h2><p class="note" data-i18n="newsNote"></p>
+  <div id="newsList"></div>
+  <button type="button" class="nmore" id="newsMore" data-i18n="newsMore"></button>
+</div></section>
 
 <section class="results" id="resultados"><div class="wrap">
   <div class="rhead">
@@ -370,7 +392,7 @@ const store={get(k,d){try{const v=localStorage.getItem('cv_'+k);return v==null?d
 const T={
 es:{talk1:'¿Cobráis el pan?',talk2:'¿Y tú, lo pagarías?',yourVote:'Tu voto',
 demo:'Vista previa: los votos y las altas no se guardan. Las cifras son de ejemplo.',
-navPolls:'Encuestas',navResults:'Resultados',navJoin:'Panel de dueños',navPrivacy:'Privacidad',
+navNews:'Noticias',newsTitle:'Noticias de bares, día a día',newsNote:'Resumidas por Covoz a partir de medios y fuentes del sector. La fecha es la de publicación de cada fuente.',newsMore:'Ver días anteriores',newsVote:'Vota',newsSrc:'Fuente',today:'Hoy',yesterday:'Ayer',navPolls:'Encuestas',navResults:'Resultados',navJoin:'Panel de dueños',navPrivacy:'Privacidad',
 heroTitle:'Dos lados de la barra. Un solo sitio para los datos.',
 heroLead:'Covoz hace las mismas preguntas a quienes llevan bares y restaurantes y a quienes los visitan. Cada lado vota por separado y los resultados se ven lado a lado, abiertos para todos.',
 dlgClose:'Cerrar',sideBtn:'Encuestas',sideTitle:'Encuestas',sideSub:'Elige tu lado y la pregunta. Las mismas preguntas para los dos lados, para comparar.',sideCur:'tu lado',sideDone:'votado',
@@ -415,7 +437,7 @@ foot2:'Independiente: sin marcas, sin publicidad, para los dos lados de la barra
 blank:'pendiente de completar'},
 en:{talk1:'Do you charge for bread?',talk2:'Would you pay for it?',yourVote:'Your vote',
 demo:'Preview: votes and sign-ups are not saved. Figures are sample data.',
-navPolls:'Polls',navResults:'Results',navJoin:'Owners’ panel',navPrivacy:'Privacy',
+navNews:'News',newsTitle:'Bar news, day by day',newsNote:'Summarised by Covoz from the press and trade sources. Each date is when the source published it.',newsMore:'Show earlier days',newsVote:'Vote',newsSrc:'Source',today:'Today',yesterday:'Yesterday',navPolls:'Polls',navResults:'Results',navJoin:'Owners’ panel',navPrivacy:'Privacy',
 heroTitle:'Two sides of the bar. One place for the data.',
 heroLead:'Covoz asks the same questions to the people who run bars and restaurants and to the people who go to them. Each side votes separately and the results are shown side by side, open to everyone.',
 dlgClose:'Close',sideBtn:'Polls',sideTitle:'Polls',sideSub:'Pick your side and a question. Both sides get the same questions, so they can be compared.',sideCur:'your side',sideDone:'voted',
@@ -466,7 +488,7 @@ const COUNTRIES=[['ES','España','Spain'],['PT','Portugal','Portugal'],['IT','It
 const plural=(l,n,f)=>f[{one:0,few:1}[new Intl.PluralRules(l).select(n)]??2];
 T.ru=Object.assign({},T.en,{talk1:'Хлеб у вас платный?',talk2:'А вы бы платили?',yourVote:'Ваш голос',
 demo:'Предпросмотр: голоса не сохраняются. Цифры примерные.',
-navPolls:'Опросы',navResults:'Результаты',navJoin:'Панель владельцев',navPrivacy:'Конфиденциальность',
+navNews:'Новости',newsTitle:'Новости баров по дням',newsNote:'Краткий пересказ Covoz по материалам прессы и отраслевых источников. Дата — день публикации источника.',newsMore:'Показать предыдущие дни',newsVote:'Голосовать',newsSrc:'Источник',today:'Сегодня',yesterday:'Вчера',navPolls:'Опросы',navResults:'Результаты',navJoin:'Панель владельцев',navPrivacy:'Конфиденциальность',
 heroTitle:'Две стороны барной стойки. Одно место для данных.',
 heroLead:'Covoz задаёт одни и те же вопросы тем, кто управляет барами и ресторанами, и тем, кто в них ходит. Каждая сторона голосует отдельно, а результаты показываются рядом и открыты для всех.',
 dlgClose:'Закрыть',sideBtn:'Опросы',sideTitle:'Опросы',sideSub:'Выберите свою сторону и вопрос. У обеих сторон одни и те же вопросы, чтобы их можно было сравнить.',sideCur:'ваша сторона',sideDone:'голос учтён',
@@ -486,7 +508,7 @@ sideOwners:'Владельцы',sideCustomers:'Клиенты',nOf:n=>`${n.toLoc
 foot2:'Независимо: без брендов и рекламы, для обеих сторон стойки.',blank:'будет заполнено'});
 T.uk=Object.assign({},T.en,{talk1:'Хліб у вас платний?',talk2:'А ви б платили?',yourVote:'Ваш голос',
 demo:'Попередній перегляд: голоси не зберігаються. Цифри наведено для прикладу.',
-navPolls:'Опитування',navResults:'Результати',navJoin:'Панель власників',navPrivacy:'Конфіденційність',
+navNews:'Новини',newsTitle:'Новини барів за днями',newsNote:'Короткий переказ Covoz за матеріалами преси та галузевих джерел. Дата — день публікації джерела.',newsMore:'Показати попередні дні',newsVote:'Голосувати',newsSrc:'Джерело',today:'Сьогодні',yesterday:'Вчора',navPolls:'Опитування',navResults:'Результати',navJoin:'Панель власників',navPrivacy:'Конфіденційність',
 heroTitle:'Два боки барної стійки. Одне місце для даних.',
 heroLead:'Covoz ставить однакові запитання тим, хто керує барами й ресторанами, і тим, хто до них ходить. Кожна сторона голосує окремо, а результати показуються поруч і відкриті для всіх.',
 dlgClose:'Закрити',sideBtn:'Опитування',sideTitle:'Опитування',sideSub:'Оберіть свою сторону й запитання. Обидві сторони мають однакові запитання, щоб їх можна було порівняти.',sideCur:'ваша сторона',sideDone:'голос враховано',
@@ -695,7 +717,7 @@ function render(){
   $('featured').innerHTML=polls[0]?pollCard(polls[0],true):'';setScene();
   if($('pollDlg').open&&openPid)fillDlg();
   $('rlist').innerHTML=results();
-  sidePanel();
+  sidePanel();newsFeed();
   $('privacyText').innerHTML=privacy();
   $('layer1').innerHTML=layer1();
   {const rs=$('region');rs.innerHTML=`<option value="">${esc(t.whereAny)}</option>`+PROV.map(x=>`<option>${esc(x)}</option>`).join('')+`<option value="fuera">${esc(t.whereOut)}</option>`;rs.value=region;}
@@ -735,6 +757,30 @@ function sidePanel(){
     return `<div class="sgrp ${cls}${who===side?' cur':''}"><h3 data-cur="${esc(t.sideCur)}">${esc(name)}</h3><ul>${items}</ul></div>`};
   $('sideList').innerHTML=grp('owner','ow',t.whoOwner)+grp('customer','cu',t.whoCustomer);
 }
+/* News by day. Items live in news.json (newest first is not required). An item can name a poll: its button opens it.
+   Only items approved by the owner of the site go into that file. */
+let news=[],newsDays=4;
+const madridDay=d=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(d)}catch(e){return''}};
+async function loadNews(){
+  try{const r=await fetch('/news.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);const l=await r.json();if(Array.isArray(l))news=l}
+  catch(e){console.warn('news failed',e)}
+  newsFeed();if(location.hash==='#noticias'&&news.length)$('noticias').scrollIntoView();
+}
+function newsFeed(){
+  const t=T[lang],loc={es:'es-ES',en:'en-GB',ru:'ru-RU',uk:'uk-UA'}[lang],tr=o=>(o||{})[lang]||(o||{}).en||(o||{}).es||'';
+  const days=[...new Set(news.map(n=>n.date))].sort().reverse();
+  $('noticias').hidden=$('navNews').hidden=!days.length;
+  const now=madridDay(new Date()),ago=madridDay(new Date(Date.now()-864e5));
+  const f=(d,o)=>new Intl.DateTimeFormat(loc,{timeZone:'UTC',...o}).format(new Date(d+'T12:00:00Z'));
+  $('newsList').innerHTML=days.slice(0,newsDays).map(d=>{
+    const wd=f(d,{weekday:'long'}),full=f(d,{day:'numeric',month:'long',...(d.slice(0,4)===now.slice(0,4)?{}:{year:'numeric'})}),rel=d===now?t.today:d===ago?t.yesterday:'';
+    return `<div class="nday"><h3><time datetime="${esc(d)}">${esc(full)}</time><small>${esc(rel?rel+', '+wd:wd[0].toUpperCase()+wd.slice(1))}</small></h3><ul>${news.filter(n=>n.date===d).map(n=>{
+      const x=tr(n.t),p=n.poll&&polls.find(q=>q.id===n.poll),ok=/^https:\/\//.test(n.url);
+      return `<li><p class="nplace">${esc(tr(n.place))}</p><h4>${esc(x.title)}</h4><p class="ntext">${esc(x.text)}</p><div class="nlinks">${p?`<button type="button" class="nvote" data-news-poll="${esc(p.id)}">${esc(t.newsVote)}: ${esc(pq(p))}</button>`:''}${ok?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(t.newsSrc)}: ${esc(n.source)}</a>`:''}</div></li>`}).join('')}</ul></div>`}).join('');
+  $('newsMore').hidden=days.length<=newsDays;
+}
+$('newsMore').addEventListener('click',()=>{const n=newsDays;newsDays+=7;newsFeed();const h=document.querySelectorAll('.nday')[n];if(h){const a=h.querySelector('a,button');if(a)a.focus({preventScroll:true})}});
+$('newsList').addEventListener('click',e=>{const b=e.target.closest('[data-news-poll]');if(b)openPoll(b.dataset.newsPoll)});
 const wide=matchMedia('(min-width:1200px)');
 function sideOpen(open){$('side').hidden=!open;$('sideShade').hidden=!open;$('sideBtn').setAttribute('aria-expanded',open);if(open)$('sideClose').focus()}
 document.body.classList.add('hasSide');
@@ -863,7 +909,7 @@ $('chC').innerHTML=chr('c','talk','viewBox="-230 -580 460 600"');$('chD').innerH
 $('talk').classList.add('play');
 /* ============ END MOTION ============ */
 
-render();load().then(fromHash);
+render();load().then(fromHash);loadNews();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#joinForm input,#joinForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

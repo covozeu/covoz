@@ -704,11 +704,26 @@ function render(){
   if($('sendBtn').disabled)$('sendBtn').textContent=t.sending;
 }
 
+/* Side panel by date (Madrid): the polls of that day's Instagram posts first, filled up to 3 by sort order.
+   The main poll (lowest sort, set from the panel) is never repeated. Dates not listed: the 3 polls after the main one. */
+const SIDE_PLAN={
+ '2026-12-27':['sobremesa','pan','festivo'],
+ '2026-12-28':['pan','menu','festivo'],
+ '2026-12-29':['grupos','menu','festivo'],
+ '2026-12-30':['nochevieja','grupos','festivo'],
+ '2026-12-31':['nochevieja','festivo','pan']
+};
+function sideList(){
+  const main=polls[0],rest=polls.slice(1);let day='';
+  try{day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date())}catch(e){}
+  const out=[];(SIDE_PLAN[day]||[]).forEach(id=>{const p=rest.find(x=>x.id===id);if(p&&!out.includes(p))out.push(p)});
+  for(const p of rest){if(out.length>=3)break;if(!out.includes(p))out.push(p)}
+  return out.slice(0,3)}
 /* Side panel: the 3 polls after the main one (by sort). Other active polls stay open through their own links (#id). */
 /* Side panel. A poll can later carry audience 'owner' or 'customer' to show on one side only; default is both. */
 function sidePanel(){
   const t=T[lang];
-  const grp=(side,cls,name)=>{const list=polls.slice(1,4).filter(p=>!p.audience||p.audience==='both'||p.audience===side);
+  const grp=(side,cls,name)=>{const list=sideList().filter(p=>!p.audience||p.audience==='both'||p.audience===side);
     const items=list.map(p=>{const my=mine[p.id],done=my&&my.w===side;
       return `<li><button type="button" class="${done?'done':''}" data-side="${side}" data-goto="${esc(p.id)}"><span class="dot" aria-hidden="true"></span><span>${esc(pq(p))}</span>${done?`<span class="chk">✓ ${esc(t.sideDone)}</span>`:''}</button></li>`}).join('');
     return `<div class="sgrp ${cls}${who===side?' cur':''}"><h3 data-cur="${esc(t.sideCur)}">${esc(name)}</h3><ul>${items}</ul></div>`};

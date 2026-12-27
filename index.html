@@ -133,19 +133,19 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 /* ---- motion. Everything below is drawn in its final state; it only moves when <html> has class "mo" (set by script, never when the device asks for reduced motion) ---- */
-.talk{display:flex;align-items:flex-end;gap:8px;height:92px;margin:0 0 20px;padding:0 12px 12px;border:0;background:none;color:inherit;width:100%;text-align:start}
-.tk{position:relative;height:62px;width:min(172px,calc(50% - 4px));border-radius:16px;font-weight:750;font-size:15px;line-height:1.2}
-.tk::after{content:"";position:absolute;bottom:-11px;width:24px;height:24px;background:inherit}
-.tk1{background:var(--coral);color:var(--oncoral)}.tk1::after{left:-9px;clip-path:polygon(38% 0,100% 54%,0 100%)}
-.tk2{background:#fff;color:#1b1446;height:80px}.tk2::after{right:-9px;clip-path:polygon(62% 0,100% 100%,0 54%)}
-.tk .in{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
-.tk .tx{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px}
-.tk2 .tx{padding-top:16px}
-.dots{position:absolute;top:11px;left:13px;display:flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:#4535f0}
+.talk{display:grid;grid-template-columns:88px minmax(0,1fr) 88px;gap:8px;align-items:end;max-width:460px;height:132px;margin:0 0 18px}
+.talk .ch{display:block;width:88px;height:115px;overflow:visible}
+.says{display:grid;gap:8px;align-content:end;height:132px;padding-bottom:26px}
+.sy{position:relative;border-radius:14px;padding:8px 12px;font-weight:750;font-size:15px;line-height:1.2;width:fit-content;max-width:100%}
+.sy1{background:var(--coral);color:var(--oncoral);border-bottom-left-radius:3px}.sy2{background:#fff;color:#1b1446;justify-self:end;border-bottom-right-radius:3px}
 .feat.hasScene .poll{border-radius:0 0 18px 18px}
 .scene{border-radius:18px 18px 0 0;overflow:hidden;background:#2a1fb0}.scene svg{display:block;width:100%;height:auto}
 .duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 26px}
-.bub{position:relative;border-radius:18px;padding:14px 14px 16px}
+.col{display:flex;flex-direction:column}.col .bub{flex:1}
+.peek{height:84px;overflow:hidden;border-radius:18px 18px 0 0;display:flex;justify-content:center;align-items:flex-end;background:light-dark(#a89dff,#2f2a6b)}.peek.cu{background:light-dark(#ffdcd3,#5a2c25)}
+.peek svg{display:block;width:134px;height:84px;flex:none}
+.bub{position:relative;border-radius:0 0 18px 18px;padding:14px 14px 16px}
+.duel.head{margin:18px 0 30px}.duel.head .bub{padding:10px 14px 12px}.duel.head .n{margin:0}
 .bub::after{content:"";position:absolute;bottom:-13px;width:28px;height:28px;background:inherit}
 .bub.ow{background:#4535f0;color:#fff}.bub.ow::after{left:-2px;clip-path:polygon(8% 0,100% 50%,0 100%)}
 .bub.cu{background:var(--coral);color:var(--oncoral)}.bub.cu::after{right:-2px;clip-path:polygon(92% 0,100% 100%,0 50%)}
@@ -156,19 +156,21 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 .bub .track{display:block;height:10px;border-radius:5px;overflow:hidden;background:rgb(255 255 255/.25)}.bub.cu .track{background:rgb(27 20 70/.18)}
 .bub .track i{display:block;height:100%;border-radius:5px;background:#fff}.bub.cu .track i{background:var(--oncoral)}
 .bub .you{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;margin:0 0 5px;background:#fff;color:#1b1446}
-.mo .reveal .bub.ow{animation:popL .42s cubic-bezier(.2,1.3,.4,1) both;transform-origin:0 100%}
-.mo .reveal .bub.cu{animation:popR .42s .16s cubic-bezier(.2,1.3,.4,1) both;transform-origin:100% 100%}
+.mo .reveal .col{animation:popL .42s cubic-bezier(.2,1.3,.4,1) both;transform-origin:0 100%}
+.mo .reveal .col+.col{animation-name:popR;animation-delay:.16s;transform-origin:100% 100%}
+.mo .reveal .peek svg{animation:peek .5s .4s cubic-bezier(.3,1.5,.5,1) both}.mo .reveal .peek.cu svg{animation-delay:.58s}
+@keyframes peek{from{transform:translateY(84px)}}
+.ch .eye,.ch .mth,.ch .arm{transform-box:fill-box;transform-origin:center}
+.mo .reveal .ch .arm,.mo .talk.play .ch .arm{animation:wave .34s 1s ease-in-out 4}.mo .reveal .ch .mth{animation:chat .2s .9s 5}
+.mo .play .ch .eye,.mo .reveal .ch .eye{animation:blink .16s 2.2s 2}.mo .play .d .eye{animation-delay:3.4s}
+@keyframes wave{50%{transform:translateY(-14px)}}@keyframes chat{50%{transform:scaleY(.35)}}@keyframes blink{50%{transform:scaleY(.08)}}
 @keyframes popL{from{opacity:0;transform:translateX(-18px) scale(.8)}}
 @keyframes popR{from{opacity:0;transform:translateX(18px) scale(.8)}}
-.mo .talk.play .tk1{animation:hop .4s .1s both,tkw .4s .6s cubic-bezier(.3,1.2,.5,1) both}
-.mo .talk.play .tk2{animation:hop .4s .25s both,tkw .4s 2.3s cubic-bezier(.3,1.2,.5,1) both}
-.mo .talk.play .tx{animation:fadein .25s .85s both}.mo .talk.play .tk2 .tx{animation-delay:2.55s}
-.mo .talk.play .dots i{animation:dot .45s 1.35s ease-in-out 2}
-.mo .talk.play .dots i:nth-child(2){animation-delay:1.47s}.mo .talk.play .dots i:nth-child(3){animation-delay:1.59s}
-@keyframes hop{from{opacity:0;transform:translateY(16px) scale(.7)}}
-@keyframes tkw{from{width:46px}}
-@keyframes fadein{from{opacity:0}}
-@keyframes dot{50%{transform:translateY(-6px)}}
+.mo .talk.play .c{animation:inL .6s cubic-bezier(.2,1.2,.4,1) both}.mo .talk.play .d{animation:inR .6s .15s cubic-bezier(.2,1.2,.4,1) both}
+.mo .talk.play .sy1{animation:say .3s .7s cubic-bezier(.3,1.5,.5,1) both;transform-origin:0 100%}.mo .talk.play .sy2{animation:say .3s 1.9s cubic-bezier(.3,1.5,.5,1) both;transform-origin:100% 100%}
+.mo .talk.play .c .mth{animation:chat .2s .75s 5}.mo .talk.play .d .mth{animation:chat .2s 1.95s 5}
+.mo .talk.play .c .arm{animation-delay:.7s}.mo .talk.play .d .arm{animation-delay:1.9s}
+@keyframes inL{from{transform:translateX(-140px);opacity:0}}@keyframes inR{from{transform:translateX(140px);opacity:0}}@keyframes say{from{transform:scale(0)}}
 .scene .wh{transform-box:fill-box;transform-origin:center}.scene .vend{transform-box:fill-box}.scene .hatch{transform-box:fill-box;transform-origin:50% 0}
 .mo .scene.wait .truck{transform:translateX(420px)}.mo .scene.wait .bulb,.mo .scene.wait .glow{opacity:.2}
 .mo .scene.play .truck{animation:drive 1.7s .2s cubic-bezier(.16,.7,.3,1) both}
@@ -177,6 +179,8 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 .mo .scene.play .hatch{animation:lift .4s 2.05s cubic-bezier(.3,1.4,.5,1) both}
 .mo .scene.play .glow{animation:dim .3s 2.05s both}
 .mo .scene.play .vend{animation:up .4s 2.3s cubic-bezier(.3,1.4,.5,1) both}
+.mo .scene.play .visitor{animation:visit 1.6s 2.6s cubic-bezier(.2,.8,.4,1) both}.mo .scene.play .visitor .hop{animation:hopv .32s 2.6s ease-in-out 5}
+@keyframes visit{from{transform:translateX(-330px)}}@keyframes hopv{50%{transform:translateY(-9px)}}
 .mo .scene.play .bulb{animation:dim .2s calc(.3s + var(--i)*.12s) both,tw .9s calc(1.8s + var(--i)*.17s) ease-in-out 4}
 @keyframes drive{from{transform:translateX(420px)}}
 @keyframes roll{from{transform:rotate(1100deg)}}
@@ -254,7 +258,7 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-bet
 <main id="top">
 <div class="hero"><div class="wrap">
   <div>
-    <div class="talk" id="talk" aria-hidden="true"><div class="tk tk1"><span class="in"><span class="tx" data-i18n="talk1"></span></span></div><div class="tk tk2"><span class="in"><span class="tx" data-i18n="talk2"></span></span><span class="dots"><i></i><i></i><i></i></span></div></div>
+    <div class="talk" id="talk" aria-hidden="true"><span id="chC"></span><div class="says"><div class="sy sy1" data-i18n="talk1"></div><div class="sy sy2" data-i18n="talk2"></div></div><span id="chD"></span></div>
     <h1 data-i18n="heroTitle"></h1>
     <p class="lead" data-i18n="heroLead"></p>
     <div class="who">
@@ -553,6 +557,22 @@ async function load(){
 function optsFor(p,side){return side?p.options.filter(o=>!o.side||o.side===side):p.options}
 function tally(p,side){const c=counts[p.id]||{};let tot=0;const v=optsFor(p,side).map(o=>{const n=(c[o.id]||{})[side]||0;tot+=n;return n});return{v,tot,pct:i=>tot?Math.round(v[i]*100/tot):0}}
 
+/* Coral (c, the customer) and Blanco (d, the owner), drawn as inline SVG. mood: look x/y, brow tilt, inner hand x/y, outer hand x/y */
+const CAST={c:{W:290,H:410,fill:'#ff6a4d',arm:'#e9512f',eye:'#fff',dir:1},d:{W:280,H:540,fill:'#fff',arm:'#cfc9ff',eye:'#dcd8ff',dir:-1}};
+const MOOD={talk:[.9,-.1,-5,190,-255,-178,-120],you:[0,-.1,-5,190,-330,-190,-330]};
+function chr(who,mood,attrs){
+  const a=CAST[who],[lx,ly,bt,ix,iy,ox,oy]=MOOD[mood],{W,H,dir:D}=a,k='#1b1446',f=n=>Math.round(n),fx=f(24*lx*D),ey=-H+130,sy=-H+(who==='d'?275:235),up=who==='d'?-130:0;
+  const eye=x=>`<g class="eye"><circle cx="${fx+x}" cy="${ey}" r="34" fill="${a.eye}"/><circle cx="${f(fx+x+D*lx*13)}" cy="${f(ey+ly*13)}" r="16" fill="${k}"/><circle cx="${f(fx+x+D*lx*13+5)}" cy="${f(ey+ly*13-6)}" r="5" fill="#fff"/></g>`;
+  const brow=(x,q)=>`<path d="M${fx+x-26} ${ey-58-q*bt}L${fx+x+26} ${ey-58+q*bt}" stroke="${k}" stroke-width="12" stroke-linecap="round"/>`;
+  const hand=(x,y,q)=>{x*=D;y+=mood==='you'?up:0;const sx=q*D*(W/2-14);return `<g class="arm"><path d="M${sx} ${sy}Q${f((sx+x)/2+q*D*26)} ${Math.max(sy,y)+30} ${x} ${y}" fill="none" stroke="${a.arm}" stroke-width="32" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="28" fill="${a.arm}"/></g>`};
+  const top=`M${-W/2+70} ${-H}H${W/2-70}Q${W/2} ${-H} ${W/2} ${-H+70}V-90`,end=`V${-H+70}Q${-W/2} ${-H} ${-W/2+70} ${-H}z`;
+  const body=who==='c'?`${top}Q${W/2} -20 ${W/2-70} -20H${-W/2+80}L${-W/2-50} 14L${-W/2+8} -62Q${-W/2} -75 ${-W/2} -90${end}`:`${top}Q${W/2} -75 ${W/2-8} -62L${W/2+50} 14L${W/2-80} -20H${-W/2+70}Q${-W/2} -20 ${-W/2} -90${end}`;
+  const apron=who==='d'?`<path d="M-140 -235H140V-90Q140 -20 70 -20H-70Q-140 -20 -140 -90z" fill="${k}"/><g fill="#fff"><circle cx="-34" cy="-150" r="12"/><circle cy="-150" r="12"/><circle cx="34" cy="-150" r="12"/></g>`:'';
+  const m=ey+78;
+  return `<svg class="ch ${who}" ${attrs}>${hand(ox,oy,-1)}<path d="${body}" fill="${a.fill}"/>${apron}${eye(-44)}${eye(44)}${brow(-44,1)}${brow(44,-1)}<path class="mth" d="M${fx-38} ${m}Q${fx} ${m+14} ${fx+38} ${m}Q${fx} ${m+66} ${fx-38} ${m}z" fill="${k}" stroke="${k}" stroke-width="9" stroke-linejoin="round"/>${hand(ix,iy,1)}</svg>`;
+}
+const peek=who=>`<div class="peek ${who==='c'?'cu':'ow'}" aria-hidden="true">${chr(who,'you',`viewBox="-230 ${who==='c'?-430:-560} 460 288"`)}</div>`;
+
 function pollCard(p,featured){
   const t=T[lang],q=pq(p),my=mine[p.id],done=!!my;
   const sd=done?my.w:who,list=optsFor(p,sd),ix=(s2,o)=>optsFor(p,s2).indexOf(o);
@@ -560,11 +580,12 @@ function pollCard(p,featured){
   const mini=(cls,name,tl,i)=>i<0?'':`<span class="mini ${cls}"><span>${esc(name)}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span><span class="v"${tl.tot?` data-pct="${tl.pct(i)}"`:''}>${tl.tot?tl.pct(i)+'%':'–'}</span></span>`;
   const opts=list.map((o,i)=>`<button type="button" class="opt${done&&my.o===o.id?' mine':''}" data-p="${esc(p.id)}" data-o="${esc(o.id)}"${done?' disabled':''}>
       <span class="row"><span class="ltr" aria-hidden="true">${L[i]}</span><span>${esc(po(o))}</span></span>${done?`<span class="minis">${mini('ow',t.sideOwners,ow,ix('owner',o))}${mini('cu',t.sideCustomers,cu,ix('customer',o))}</span>`:''}</button>`).join('');
-  /* polls where each side has its own answers: both sides in two bubbles after voting */
-  const bub=(cls,name,sideKey,tl)=>`<div class="bub ${cls}"><h4>${esc(name)}</h4><p class="n">${esc(tl.tot?t.nOf(tl.tot):t.noVotes)}</p>${optsFor(p,sideKey).map((o,i)=>`<div class="ro"><span class="big" data-pct="${tl.pct(i)}">${tl.pct(i)}%</span><span class="lb">${esc(po(o))}</span>${my.o===o.id?`<span class="you">✓ ${esc(t.yourVote)}</span>`:''}<span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('')}</div>`;
-  const duel=done&&p.options.some(o=>o.side)?`<div class="duel">${bub('ow',t.sideOwners,'owner',ow)}${bub('cu',t.sideCustomers,'customer',cu)}</div>`:'';
+  /* after voting, Blanco and Coral present their side. Polls where each side has its own answers show them inside the two bubbles; the others keep paired bars below */
+  const sided=p.options.some(o=>o.side);
+  const bub=(cls,name,sideKey,tl)=>`<div class="col">${peek(sideKey==='owner'?'d':'c')}<div class="bub ${cls}"><h4>${esc(name)}</h4><p class="n">${esc(tl.tot?t.nOf(tl.tot):t.noVotes)}</p>${sideKey&&!sided?'':optsFor(p,sideKey).map((o,i)=>`<div class="ro"><span class="big" data-pct="${tl.pct(i)}">${tl.pct(i)}%</span><span class="lb">${esc(po(o))}</span>${my.o===o.id?`<span class="you">✓ ${esc(t.yourVote)}</span>`:''}<span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('')}</div></div>`;
+  const duel=done?`<div class="duel${sided?'':' head'}">${bub('ow',t.sideOwners,'owner',ow)}${bub('cu',t.sideCustomers,'customer',cu)}</div>`:'';
   return `<div class="poll" id="poll-${esc(p.id)}">${featured?`<span class="tag">${esc(t.tag)}</span>`:''}
-    <h3>${esc(q)}</h3>${duel||`<div class="opts">${opts}</div>`}
+    <h3>${esc(q)}</h3>${duel}${duel&&sided?'':`<div class="opts">${opts}</div>`}
     <p class="msg" role="status">${done?esc(t.voted):''}</p>
     <p class="note">${done?esc(t.split(ow.tot,cu.tot))+' · ':''}${esc(t.quickNote)}</p></div>`;
 }
@@ -779,7 +800,7 @@ function reveal(pid){
   const card=[$('poll-'+pid),$('dlgBody').querySelector('.poll')].find(c=>c&&c.id==='poll-'+pid);
   if(!card||!moving())return;
   card.classList.add('reveal');
-  const items=[...card.querySelectorAll('[data-pct]')].map(v=>({v,to:+v.dataset.pct,bar:v.parentElement.querySelector('.track i'),wait:v.closest('.cu')?480:300}));
+  const items=[...card.querySelectorAll('[data-pct]')].map(v=>({v,to:+v.dataset.pct,bar:v.parentElement.querySelector('.track i'),wait:v.closest('.cu')?780:600}));
   items.forEach(x=>{x.v.textContent='0%';x.bar.style.transition='none';x.bar.style.width='0%'});
   const t0=performance.now(),dur=1000;
   const step=now=>{let more=false;
@@ -802,8 +823,9 @@ ${BULBS.map((b,i)=>`<circle class="bulb" style="--i:${i}" cx="${b[0]}" cy="${b[1
 ${[0,1,2,3,4,5].map(i=>`<path d="M${26+i*30} 82h30v26a15 13 0 0 1-30 0z" fill="${i%2?'#fff':'#ff6a4d'}"/>`).join('')}
 <text x="116" y="207" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="#ffc56b">CHURROS</text></g>
 <g><path d="M249 206h12v14h-12z" fill="#17123a"/><path d="M255 84l28 52h-13l24 44h-13l20 30h-92l20-30h-13l24-44h-13z" fill="#2db574"/><circle class="bulb" style="--i:4" cx="255" cy="82" r="8" fill="#ffd27a"/></g>
+<g class="visitor"><g class="hop">${chr('c','talk','x="208" y="112" width="86" height="112" viewBox="-230 -580 460 600"')}</g></g>
 <g class="truck"><g class="body"><path d="M352 98h250a16 16 0 0 1 16 16v82a14 14 0 0 1-14 14H336a14 14 0 0 1-14-14v-50a48 48 0 0 1 30-48z" fill="#ff6a4d"/><path d="M362 114h32v42h-56v-8a36 36 0 0 1 24-34z" fill="#d6d1ff"/><rect x="322" y="184" width="12" height="12" rx="3" fill="#ffd27a"/>
-<svg x="418" y="114" width="180" height="52" viewBox="0 0 180 52"><rect width="180" height="52" rx="4" fill="#8f3a35"/><rect class="glow" width="180" height="52" rx="4" fill="#ffc56b"/><g class="vend" fill="#17123a"><circle cx="58" cy="22" r="12"/><path d="M43 54v-8a13 13 0 0 1 13-13h4a13 13 0 0 1 13 13v8z"/></g></svg>
+<svg x="418" y="114" width="180" height="52" viewBox="0 0 180 52"><rect width="180" height="52" rx="4" fill="#8f3a35"/><rect class="glow" width="180" height="52" rx="4" fill="#ffc56b"/><g class="vend">${chr('d','talk','x="34" y="4" width="77" height="100" viewBox="-230 -580 460 600"')}</g></svg>
 <g class="hatch"><path d="M412 106h192l8 17H404z" fill="#fff"/><path d="M404 123h208v3H404z" fill="#d6d1ff"/></g>
 <text x="508" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="23" fill="#fff">FOOD TRUCK</text></g>
 ${[372,566].map(x=>`<g class="wh"><circle cx="${x}" cy="212" r="21" fill="#17123a"/><circle cx="${x}" cy="212" r="9" fill="#d6d1ff"/><path d="M${x-15} 212h30M${x} 197v30" stroke="#d6d1ff" stroke-width="3"/></g>`).join('')}</g>
@@ -815,7 +837,8 @@ function setScene(){
   const s=$('scene');s.hidden=!id;$('feat').classList.toggle('hasScene',!!id);s.innerHTML=id?SCENES[id]():'';s.className='scene wait';
   sceneSeen.disconnect();if(id)sceneSeen.observe(s);
 }
-/* 2. the two logo bubbles talk once when the page opens */
+/* 2. Coral and Blanco talk once when the page opens */
+$('chC').innerHTML=chr('c','talk','viewBox="-230 -580 460 600"');$('chD').innerHTML=chr('d','talk','viewBox="-230 -580 460 600"');
 $('talk').classList.add('play');
 /* ============ END MOTION ============ */
 

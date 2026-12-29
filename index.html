@@ -64,6 +64,35 @@ button,input,select,textarea{font:inherit}
 .poll{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 50px rgb(0 0 0/.22)}
 .poll .tag{display:inline-block;background:var(--coral);color:var(--oncoral);font-weight:700;font-size:13px;border-radius:6px;padding:3px 9px;margin-bottom:10px}
 .poll h3{font-size:clamp(21px,2.4vw,26px)}
+.poll .pbg{margin:0 0 10px;font-size:15px;line-height:1.45;color:var(--mute)}
+/* one-poll mode: a single question, owners and customers side by side, no side to pick first */
+body.one .spanel,body.one .sideBtn,body.one .sideShade,body.one .who>p,body.one #who,body.one .who .hint,body.one #navPolls{display:none!important}
+body.one{padding-inline-start:0!important}
+body.one .hero .wrap{grid-template-columns:minmax(0,1fr);align-items:start}
+body.one .intro{max-width:760px}
+body.one .facts,body.one .talk,body.one .lead{display:none}
+body.one .hero h1{font-size:clamp(26px,3.4vw,40px);margin-bottom:10px}
+body.one .who{margin-top:6px}body.one .where{max-width:420px}
+body.one .hero .wrap{row-gap:14px;padding-block:clamp(20px,3vw,36px)}
+.duo{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(16px,2.6vw,26px);box-shadow:0 18px 50px rgb(0 0 0/.22)}
+.duo .dbg{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:var(--mute)}
+.duo .dbg b{color:var(--ink)}
+.duo .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.duo .pair{grid-template-columns:minmax(0,1fr)}}
+.duo .poll{box-shadow:none;border:2px solid var(--line);border-radius:14px;padding:16px}
+.duo .poll.ow{border-color:#4535f0}.duo .poll.cu{border-color:var(--coral)}
+.duo .poll .who2{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.duo .poll.ow .who2{background:#4535f0;color:#fff}.duo .poll.cu .who2{background:var(--coral);color:var(--oncoral,#1b1b1b)}
+.duo .poll h3{font-size:clamp(18px,2vw,21px);margin:0 0 12px}
+.duo .rr{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:2px 8px;align-items:center;margin:0 0 8px;font-size:14.5px}
+.duo .rr .track{grid-column:1/-1;background:var(--bar);height:9px;border-radius:3px;overflow:hidden}
+.duo .rr .track i{display:block;height:100%;border-radius:3px}
+.duo .poll.ow .rr .track i{background:#4535f0}.duo .poll.cu .rr .track i{background:var(--coral)}
+.duo .rr .v{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
+.duo .rr.mine span:first-child{font-weight:800}
+.duo .dsrc{margin:12px 0 0;font-size:12.5px;color:var(--mute)}.duo .dsrc a{color:inherit}
+.duo .dnote{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.poll .psrc{margin:6px 0 0;font-size:12.5px;color:var(--mute)}.poll .psrc a{color:inherit}
 .opts{display:grid;gap:10px;margin:16px 0 8px}
 .opt{position:relative;display:block;width:100%;text-align:start;border:2px solid light-dark(#cfd3f5,#3a4060);background:var(--pick);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:50px;font-weight:650;cursor:pointer;overflow:hidden}
 .opt:hover:not([disabled]){border-color:var(--blue);background:light-dark(#e2e5ff,#30365a)}
@@ -561,6 +590,22 @@ foot2:'Незалежно: без брендів і реклами, для об�
 const LANGS=['es','en','ru','uk'];
 /* poll text in the visitor's language; falls back to English, then Spanish, when a poll has no translation */
 const pq=p=>p['q_'+lang]||p.q_en||p.q_es, po=o=>o[lang]||o.en||o.es;
+/* optional polls.extra: {bg:{es,en,..}, q_owner:{..}, q_customer:{..}, src:{url, es, en,..}} */
+const px=(p,k)=>{const x=p.extra&&p.extra[k];return x?(x[lang]||x.en||x.es||''):''};
+/* One-poll mode: only this poll is on the page until the date (Madrid), owners and customers side by side.
+   Old links to other polls (#id) still open them in the pop-up, so published posts keep working. Set id:'' to turn it off. */
+const ONE={id:'subida',until:'2027-01-14'};
+function onePoll(){if(!ONE.id)return null;let d='';try{d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date())}catch(e){}
+  return d&&d>=ONE.until?null:polls.find(p=>p.id===ONE.id)||null}
+function duoCard(p){
+  const t=T[lang],my=mine[p.id],done=!!my,bg=px(p,'bg'),su=p.extra&&p.extra.src&&/^https:\/\//.test(p.extra.src.url||'')?p.extra.src.url:'',st=px(p,'src');
+  const box=(side,cls,label)=>{const tl=tally(p,side),list=optsFor(p,side),q=px(p,'q_'+side)||pq(p);
+    const body=done?list.map((o,i)=>`<div class="rr${my.o===o.id&&my.w===side?' mine':''}"><span>${esc(po(o))}</span><span class="v">${tl.tot?tl.pct(i)+'%':'–'}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('')+`<p class="dnote">${esc(t.nOf(tl.tot))}</p>`
+      :`<div class="opts">${list.map((o,i)=>`<button type="button" class="opt" data-p="${esc(p.id)}" data-o="${esc(o.id)}" data-side="${side}"><span class="row"><span class="ltr" aria-hidden="true">${L[i]}</span><span>${esc(po(o))}</span></span></button>`).join('')}</div>`;
+    return `<div class="poll ${cls}" id="poll-${esc(p.id)}-${side}"><span class="who2">${esc(label)}</span><h3>${esc(q)}</h3>${body}<p class="msg" role="status">${done&&my.w===side?esc(t.voted):''}</p></div>`};
+  return `<div class="duo" id="poll-${esc(p.id)}">${bg?`<p class="dbg">${esc(bg)}</p>`:''}<div class="pair">${box('owner','ow',t.whoOwner)}${box('customer','cu',t.whoCustomer)}</div>
+    <p class="dnote">${esc(t.quickNote)}</p>${su&&st?`<p class="dsrc"><a href="${esc(su)}" target="_blank" rel="noopener">${esc(st)}</a></p>`:''}</div>`;
+}
 
 const SAMPLE=[
  {id:'precios-2026',sort:1,q_es:'¿Han subido los precios de la carta este año?',q_en:'Have menu prices gone up this year?',q_ru:'Выросли ли цены в меню в этом году?',q_uk:'Чи зросли ціни в меню цього року?',
@@ -636,8 +681,9 @@ function chr(who,mood,attrs){
 const peek=who=>`<div class="peek ${who==='c'?'cu':'ow'}" aria-hidden="true">${chr(who,'you',WINTER?`viewBox="-290 ${who==='c'?-568:-698} 580 363"`:`viewBox="-230 ${who==='c'?-430:-560} 460 288"`)}</div>`;
 
 function pollCard(p,featured){
-  const t=T[lang],q=pq(p),my=mine[p.id],done=!!my;
-  const sd=done?my.w:who,list=optsFor(p,sd),ix=(s2,o)=>optsFor(p,s2).indexOf(o);
+  const t=T[lang],my=mine[p.id],done=!!my;
+  const sd=done?my.w:who,q=(sd&&px(p,'q_'+sd))||pq(p),bg=px(p,'bg'),su=p.extra&&p.extra.src&&/^https:\/\//.test(p.extra.src.url||'')?p.extra.src.url:'',st=px(p,'src');
+  const list=optsFor(p,sd),ix=(s2,o)=>optsFor(p,s2).indexOf(o);
   const ow=tally(p,'owner'),cu=tally(p,'customer');
   const mini=(cls,name,tl,i)=>i<0?'':`<span class="mini ${cls}"><span>${esc(name)}</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span><span class="v"${tl.tot?` data-pct="${tl.pct(i)}"`:''}>${tl.tot?tl.pct(i)+'%':'–'}</span></span>`;
   const opts=list.map((o,i)=>`<button type="button" class="opt${done&&my.o===o.id?' mine':''}" data-p="${esc(p.id)}" data-o="${esc(o.id)}"${done?' disabled':''}>
@@ -647,16 +693,16 @@ function pollCard(p,featured){
   const bub=(cls,name,sideKey,tl)=>`<div class="col">${peek(sideKey==='owner'?'d':'c')}<div class="bub ${cls}"><h4>${esc(name)}</h4><p class="n">${esc(tl.tot?t.nOf(tl.tot):t.noVotes)}</p>${sideKey&&!sided?'':optsFor(p,sideKey).map((o,i)=>`<div class="ro"><span class="big" data-pct="${tl.pct(i)}">${tl.pct(i)}%</span><span class="lb">${esc(po(o))}</span>${my.o===o.id?`<span class="you">✓ ${esc(t.yourVote)}</span>`:''}<span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('')}</div></div>`;
   const duel=done?`<div class="duel${sided?'':' head'}">${bub('ow',t.sideOwners,'owner',ow)}${bub('cu',t.sideCustomers,'customer',cu)}</div>`:'';
   return `<div class="poll" id="poll-${esc(p.id)}">${featured?`<span class="tag">${esc(t.tag)}</span>`:''}
-    <h3>${esc(q)}</h3>${duel}${duel&&sided?'':`<div class="opts">${opts}</div>`}
+    ${bg?`<p class="pbg">${esc(bg)}</p>`:''}<h3>${esc(q)}</h3>${duel}${duel&&sided?'':`<div class="opts">${opts}</div>`}
     <p class="msg" role="status">${done?esc(t.voted):''}</p>
-    <p class="note">${done?esc(t.split(ow.tot,cu.tot))+' · ':''}${esc(t.quickNote)}</p></div>`;
+    <p class="note">${done?esc(t.split(ow.tot,cu.tot))+' · ':''}${esc(t.quickNote)}</p>${su&&st?`<p class="psrc"><a href="${esc(su)}" target="_blank" rel="noopener">${esc(st)}</a></p>`:''}</div>`;
 }
 function results(){
   const t=T[lang];
   const side=(p,key,cls,name)=>{const tl=tally(p,key);
     const rows=optsFor(p,key).map((o,i)=>`<div class="rrow"><span><span class="ltr" aria-hidden="true">${L[i]}</span>${esc(po(o))}</span><span class="v">${tl.pct(i)}%</span><span class="track"><i style="width:${tl.pct(i)}%"></i></span></div>`).join('');
     return `<div class="side ${cls}"><h4><i class="k ${cls}"></i>${esc(name)}</h4><p class="n">${esc(t.nOf(tl.tot))}</p>${tl.tot?rows:`<p class="empty">${esc(t.noVotes)}</p>`}</div>`};
-  return polls.map(p=>`<div class="rbox"><h3>${esc(pq(p))}</h3><div class="sides">${side(p,'owner','ow',t.sideOwners)}${side(p,'customer','cu',t.sideCustomers)}</div></div>`).join('');
+  const one=onePoll();return (one?[one]:polls).map(p=>`<div class="rbox"><h3>${esc(pq(p))}</h3><div class="sides">${side(p,'owner','ow',t.sideOwners)}${side(p,'customer','cu',t.sideCustomers)}</div></div>`).join('');
 }
 function privacy(){
   if(!CFG.panel)return privacyPolls();
@@ -758,7 +804,8 @@ function render(){
   LANGS.forEach(l=>$('lang-'+l).setAttribute('aria-pressed',lang===l));$('langSel').value=lang;
   document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));
   const cs=$('country'),cv=cs.value||'ES';cs.innerHTML=COUNTRIES.map(c=>`<option value="${c[0]}">${esc(lang==='es'?c[1]:c[2])}</option>`).join('');cs.value=cv;
-  $('featured').innerHTML=polls[0]?pollCard(polls[0],true):'';setScene();
+  const one=onePoll();document.body.classList.toggle('one',!!one);document.body.classList.toggle('hasSide',!one);
+  $('featured').innerHTML=one?duoCard(one):polls[0]?pollCard(polls[0],true):'';if(one){$('scene').hidden=true;$('feat').classList.remove('hasScene');sceneId='';}else setScene();
   if($('pollDlg').open&&openPid)fillDlg();
   $('rlist').innerHTML=results();
   sidePanel();newsFeed();
@@ -854,7 +901,7 @@ function fillDlg(){const t=T[lang],p=polls.find(x=>x.id===openPid);if(!p)return;
   const chooser=done?'':`<div class="dsides"><p>${esc(t.whoQ)}</p>${SIDES.map(sd=>`<button type="button" data-dside="${sd}" aria-pressed="${who===sd}">${esc(sd==='owner'?t.whoOwner:t.whoCustomer)}</button>`).join('')}</div>`;
   $('dlgBody').innerHTML=pollCard(p,false).replace('<h3>','<h3 id="dlgQ">').replace('<div class="opts">',chooser+'<div class="opts">');
   $('dlgX').setAttribute('aria-label',t.dlgClose)}
-function openPoll(pid){const i=polls.findIndex(x=>x.id===pid);if(i<0)return;if(i===0){showMain();return}
+function openPoll(pid){const i=polls.findIndex(x=>x.id===pid);if(i<0)return;const one=onePoll();if(one&&one.id===pid){const c=$('poll-'+pid);if(c)c.scrollIntoView({block:'center'});return}if(!one&&i===0){showMain();return}
   openPid=pid;fillDlg();if(!$('pollDlg').open)$('pollDlg').showModal();
   history.replaceState(null,'','#'+pid);const f=$('dlgBody').querySelector('.opt:not([disabled])');if(f)f.focus()}
 $('dlgX').addEventListener('click',()=>$('pollDlg').close());
@@ -905,7 +952,7 @@ async function vote(pid,oid,btn){
 }
 
 document.addEventListener('click',e=>{
-  const o=e.target.closest('.opt');if(o&&!o.disabled){vote(o.dataset.p,o.dataset.o,o);return}
+  const o=e.target.closest('.opt');if(o&&!o.disabled){if(o.dataset.side&&SIDES.includes(o.dataset.side)){who=o.dataset.side;store.set('who',who)}vote(o.dataset.p,o.dataset.o,o);return}
   const w=e.target.closest('#who button');if(w){who=w.dataset.who;store.set('who',who);render();return}
   });
 $('region').addEventListener('change',e=>{region=e.target.value;store.set('region',region)});

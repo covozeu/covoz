@@ -868,7 +868,7 @@ function newsFeed(){
   $('newsList').innerHTML=days.slice(0,newsDays).map(d=>{
     const wd=f(d,{weekday:'long'}),full=f(d,{day:'numeric',month:'long',...(d.slice(0,4)===now.slice(0,4)?{}:{year:'numeric'})}),rel=d===now?t.today:d===ago?t.yesterday:'';
     return `<div class="nday"><h3><time datetime="${esc(d)}">${esc(full)}</time><small>${esc(rel?rel+', '+wd:wd[0].toUpperCase()+wd.slice(1))}</small></h3><ul>${news.filter(n=>n.date===d).map(n=>{
-      const x=tr(n.t),p=n.poll&&polls.find(q=>q.id===n.poll),ok=/^https:\/\//.test(n.url);
+      const x=tr(n.t),p=n.poll&&polls.find(q=>q.id===n.poll&&(!onePoll()||onePoll().id===q.id)),ok=/^https:\/\//.test(n.url);
       return `<li id="noticia-${esc(n.id)}"><p class="nplace">${esc(tr(n.place))}</p><h4>${esc(x.title)}</h4><p class="ntext">${esc(x.text)}</p><div class="nlinks">${p?`<button type="button" class="nvote" data-news-poll="${esc(p.id)}">${esc(t.newsVote)}: ${esc(pq(p))}</button>`:''}${ok?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(t.newsSrc)}: ${esc(n.source)}</a>`:''}</div></li>`}).join('')}</ul></div>`}).join('');
   $('newsMore').hidden=days.length<=newsDays;
   /* the three newest, with their real date unless it is today or yesterday */
